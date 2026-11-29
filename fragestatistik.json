@@ -312,6 +312,22 @@
       "lan": {
         "ovrigt": 1
       }
+    },
+    "2026-11-28": {
+      "fragor": 3,
+      "modellen_svarade": 3,
+      "svar": {
+        "traffar": 1,
+        "bred": 1,
+        "opensverige": 1
+      },
+      "modellfel": {},
+      "omrade": {},
+      "typ": {},
+      "erbjuder": {
+        "ovrigt": 1
+      },
+      "lan": {}
     }
   },
   "luckor": [
