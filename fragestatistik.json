@@ -342,6 +342,21 @@
       "lan": {
         "ovrigt": 1
       }
+    },
+    "2026-12-01": {
+      "fragor": 2,
+      "modellen_svarade": 2,
+      "svar": {
+        "traffar": 1,
+        "bred": 1
+      },
+      "modellfel": {},
+      "omrade": {},
+      "typ": {},
+      "erbjuder": {},
+      "lan": {
+        "ovrigt": 1
+      }
     }
   },
   "luckor": [
