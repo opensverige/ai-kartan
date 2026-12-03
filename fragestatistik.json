@@ -357,6 +357,25 @@
       "lan": {
         "ovrigt": 1
       }
+    },
+    "2026-12-02": {
+      "fragor": 9,
+      "modellen_svarade": 9,
+      "svar": {
+        "tomt": 5,
+        "bred": 1,
+        "traffar": 1,
+        "utanfor": 2
+      },
+      "modellfel": {},
+      "omrade": {
+        "ovrigt": 1
+      },
+      "typ": {},
+      "erbjuder": {},
+      "lan": {
+        "ovrigt": 1
+      }
     }
   },
   "luckor": [
@@ -728,6 +747,11 @@
     {
       "fran": "2026-11-05T10:37:55.749Z",
       "till": "2026-11-05T17:24:31.022Z",
+      "orsak": "lagring"
+    },
+    {
+      "fran": "2026-12-02T07:45:18.485Z",
+      "till": "2026-12-02T10:28:49.962Z",
       "orsak": "lagring"
     }
   ]
