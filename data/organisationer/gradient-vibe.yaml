@@ -1,0 +1,116 @@
+id: gradient-vibe
+
+name:
+  value: Gradient Vibe
+  status: claimed
+  source_url: https://www.gradientvibe.se/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+legal_name:
+  value: Gradient Vibe AB
+  status: confirmed
+  source_url: https://www.allabolag.se/5595534800
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595534800
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+org_number:
+  value: "559553-4800"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595534800
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+website: https://www.gradientvibe.se
+
+description:
+  value: Bygger AI-agenter och interna verktyg åt företag och håller AI-utbildningar. Publicerar fallbeskrivningar av byggda agentpipelines och av schemalagda agenter i det egna verktyget Crewrig.
+  status: claimed
+  source_url: https://www.gradientvibe.se/sv/insikter/ai-agent-video-pipeline
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+offers:
+  value: [utveckling, utbildning, produkt]
+  status: claimed
+  source_url: https://www.gradientvibe.se/sv/insikter
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+areas:
+  value: [agenter_automation, utbildning]
+  status: claimed
+  source_url: https://www.gradientvibe.se/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+kommun:
+  value: "0180"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595534800
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Kommunsäte Stockholm enligt allabolag.
+
+coordinates:
+  value: { lat: 59.3275, lng: 18.0547 }
+  status: claimed
+  source_url: https://github.com/opensverige/ai-kartan/blob/main/data/geo/kommuner.json
+  source_type: infra_dataset
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Registeradressen har lägenhetsnummer och används inte för exakt position. Kommunens mittpunkt enligt kartans geo-data.
+
+founded:
+  value: 2025
+  status: confirmed
+  source_url: https://www.allabolag.se/5595534800
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Registreringsdatum 2025-11-07 enligt allabolag.
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595534800
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Status aktiv enligt allabolag.
+
+evidence:
+  - url: https://www.gradientvibe.se/sv/insikter/ai-agent-video-pipeline
+    kind: case
+    title: Fallbeskrivning av en AI-agentpipeline för videoredigering
+    status: claimed
+    verified_at: 2026-12-03
+    verified_by: agent
+  - url: https://www.gradientvibe.se/sv/insikter/ai-loopar
+    kind: case
+    title: Fallbeskrivning av schemalagda AI-agenter i Crewrig
+    status: claimed
+    verified_at: 2026-12-03
+    verified_by: agent
+
+links:
+  linkedin: https://se.linkedin.com/company/gradient-vibe
+
+self_submitted: true
+record_created_at: 2026-12-03
+record_updated_at: 2026-12-03
