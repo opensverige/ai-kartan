@@ -376,6 +376,25 @@
       "lan": {
         "ovrigt": 1
       }
+    },
+    "2026-12-03": {
+      "fragor": 8,
+      "modellen_svarade": 8,
+      "svar": {
+        "bred": 5,
+        "traffar": 3
+      },
+      "modellfel": {},
+      "omrade": {},
+      "typ": {
+        "ovrigt": 1
+      },
+      "erbjuder": {
+        "ovrigt": 1
+      },
+      "lan": {
+        "ovrigt": 2
+      }
     }
   },
   "luckor": [
