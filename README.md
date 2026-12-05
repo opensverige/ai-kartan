@@ -18,7 +18,7 @@ Kartor över svensk AI är ofta kurerade: man ansöker och en grupp väljer. Den
 **Varje uppgift har källa, datum och status.** Inget rankas, och ingen kan köpa en plats. Koden och datan är öppna, och vem som helst kan lägga till sig själv med en pull request. Byggt av [OpenSverige](https://opensverige.se), med samma metod som [infra.opensverige.se](https://infra.opensverige.se). Oberoende och inte statlig.
 
 → **Sajten:** [karta.opensverige.se](https://karta.opensverige.se)<br>
-→ **Lägg till en organisation:** [tre fält i ett formulär](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) · [kriterierna](kriterier.md)<br>
+→ **Lägg till en organisation:** [tre fält i ett formulär](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) · [kriterierna](kriterier.md) · bearbetas automatiskt av [tips-bot](docs/tips-bot.md)<br>
 → **Diskutera:** [Discord](https://discord.gg/ZbV4qB34um)
 
 ## Principer
