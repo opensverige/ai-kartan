@@ -241,7 +241,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
   import type { Map as MapLibreMap, Popup, Marker, GeoJSONSource, ExpressionSpecification, MapLayerMouseEvent, PaddingOptions } from 'maplibre-gl';
   import { ikon, type IkonNamn } from '../lib/ikoner';
   import { urvalSomCsv } from '../lib/csv';
-  import { grupperaPerPlats, platsEfterUtzoomning, platsmitt, zoomgranser, ZOOM_KOMMUN, ZOOM_POSTER, type Platsgrupp } from '../lib/platsgrupper';
+  import { grupperaPerPlats, hemmaPoster, platsEfterUtzoomning, platsmitt, zoomgranser, ZOOM_KOMMUN, ZOOM_POSTER, type Platsgrupp } from '../lib/platsgrupper';
   import { arPaskagg, cirkel, type Medlemsvy } from '../lib/medlemmar';
   import { kommunytor } from '../lib/kommunyta';
   import { delaAdresser, type Adressplats } from '../lib/sammaadress';
@@ -260,7 +260,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
   type Post = {
     id: string; n: string; t: string; o: string[]; a: string[]; k: string | null; kn: string | null;
     l: string | null; ln: string | null; lat: number | null; lng: number | null; pt: string | null;
-    d: string; s: string | null; c: number; f: number; w: string; i: string | null;
+    ak: string | null; d: string; s: string | null; c: number; f: number; w: string; i: string | null;
     ds: Kartpost['ds']; dv: Kartpost['dv'];
   };
   /** Post med förberedd söktext: nn är namnet, ns allt som går att söka på. */
@@ -1485,7 +1485,8 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
       if (!karta) return;
       sattZoomgolv();
       const f = lasFilter();
-      const p = urval.filter((o) => o.lat !== null && o.lng !== null);
+      // Ett kontor i en annan kommun än sätet drar inte med sig kartan dit. Se hemmaPoster.
+      const p = hemmaPoster(urval.filter((o) => o.lat !== null && o.lng !== null), f.kommun ? 'kommun' : 'lan');
       if ((!f.lan && !f.kommun) || !p.length) {
         karta.fitBounds(SVERIGE, { padding: kartMarginal() }, AV_KOD);
         return;
