@@ -68,7 +68,7 @@ Syns på sidan Bidra och under Rätta eller ta bort.
 | `vag/discord` | Skriv till oss på Discord | Pratbubbla. Använd inte Discords logotyp utan att läsa deras regler. |
 | `vag/github` | Lägg till via GitHub | Förgrening. Samma förbehåll för GitHubs logotyp. |
 | `vag/epost` | E-post, kommer snart | Kuvert |
-| `vag/formular` | Formulär, kommer snart | Blankett |
+| `vag/formular` | Formulär på sajten, utan konto | Blankett |
 | `atgard/lagg-till` | Lägg till en organisation | Plus |
 | `atgard/ratta` | Rätta en uppgift | Penna |
 | `atgard/ta-bort` | Ta bort en post | Papperskorg |

@@ -45,7 +45,7 @@ test('ikryssade ger bara de rutor som är ikryssade', () => {
 
 test('formuläret på GitHub och läsaren är överens om rubrikerna', () => {
   // Bygger ärendetexten ur den riktiga mallen, så som GitHub gör: en rubrik per fält.
-  const svar = { namn: 'Mallbolaget', webbplats: 'https://mallbolaget.se', belagg: 'https://mallbolaget.se/demo', organisationsnummer: '556677-8899' };
+  const svar = { namn: 'Mallbolaget', webbplats: 'https://mallbolaget.se', belagg: 'https://mallbolaget.se/demo', adress: 'Storgatan 1, Helsingborg', organisationsnummer: '556677-8899' };
   const falt = YAML.parse(fs.readFileSync(MALL, 'utf8')).body.filter((b) => b.type !== 'markdown');
   const kropp = falt
     .map((b) => `### ${b.attributes.label}\n\n${b.type === 'checkboxes' ? b.attributes.options.map((o) => `- [x] ${o.label}`).join('\n') : svar[b.id]}\n`)

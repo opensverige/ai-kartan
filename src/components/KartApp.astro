@@ -62,7 +62,7 @@ const titt = tittext({
 const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 100);
 ---
 
-<div class="app" data-lage={lage} data-api={kartdata} data-orgbas={url('/organisation/')} data-bidra={url('/bidra')} data-csv={url('/api/data.csv')} data-infra={SAJT.infra} data-infralogo={url('/ai-infra.png')} data-worker={url('/vendor/maplibre/maplibre-gl-worker.mjs')} data-kartbas={url('/')} data-kraftan={kraftan} data-metod={url('/metod')} data-kommuner={antalKommuner}>
+<div class="app" data-lage={lage} data-api={kartdata} data-orgbas={url('/organisation/')} data-bidra={url('/lagg-till')} data-csv={url('/api/data.csv')} data-infra={SAJT.infra} data-infralogo={url('/ai-infra.png')} data-worker={url('/vendor/maplibre/maplibre-gl-worker.mjs')} data-kartbas={url('/')} data-kraftan={kraftan} data-metod={url('/metod')} data-kommuner={antalKommuner}>
   {lage === 'lista' && <Filterrad />}
 
   <section class="panel" id="panel" data-blad="titt" aria-label="Organisationer">
@@ -98,7 +98,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
           <Veckopuls form="rad" />
           <p class="panel__text" id="ingress">
             Drivs ideellt av föreningen OpenSverige, inget företag. Inget rankas och ingen kan köpa en plats.
-            <a href={url('/bidra')}>Lägg till dig själv.</a>
+            <a href={url('/lagg-till')}>Lägg till dig själv.</a>
           </p>
           <Fragerad plats="panel" />
         </header>
@@ -152,7 +152,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
         ))}
       </ol>
 
-      <p class="lista__saknas">Saknas någon? <a href={url('/bidra')}>Lägg till en organisation</a></p>
+      <p class="lista__saknas">Saknas någon? <a href={url('/lagg-till')}>Lägg till en organisation</a></p>
 
       {lage === 'karta' && (
         <p class="panel__fakta meta">

@@ -6,7 +6,8 @@
   "regions": ["arn1"],
   "git": { "deploymentEnabled": { "statistik": false } },
   "functions": {
-    "api/fraga.ts": { "maxDuration": 15, "includeFiles": "{src/lib/**/*.ts,scripts/lib/marknadsord.mjs}" }
+    "api/fraga.ts": { "maxDuration": 15, "includeFiles": "{src/lib/**/*.ts,scripts/lib/marknadsord.mjs}" },
+    "api/tips.ts": { "maxDuration": 20, "includeFiles": "src/lib/**/*.ts" }
   },
   "redirects": [
     {
@@ -36,14 +37,14 @@
       ]
     },
     {
-      "source": "/api/((?!fraga$).*)",
+      "source": "/api/((?!fraga$|tips$).*)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]
     },
     {
-      "source": "/api/fraga",
+      "source": "/api/(fraga|tips)",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     },
     {

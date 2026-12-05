@@ -20,11 +20,17 @@ const nyFilUrl = `${SAJT.repo}/new/main/data/organisationer`;
 >
   <h2 id="vagar">Så når du oss</h2>
   <ul class="vagar">
+    <li class="kort vag" id="formular-vag">
+      <p class="kicker">Enklast · inget konto</p>
+      <h3>Formulär</h3>
+      <p>Tre fält här på sajten. Du får en länk och följer ärendet där.</p>
+      <a class="knapp knapp--liten" href={url('/lagg-till')}>Lägg till en organisation</a>
+    </li>
     <li class="kort vag" id="discord">
-      <p class="kicker">Enklast · kräver Discord-konto</p>
+      <p class="kicker">Kräver Discord-konto</p>
       <h3>Discord</h3>
       <p>Gå med och skriv i <a class="kanal" href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a>.</p>
-      <a class="knapp knapp--liten" href={SAJT.discord} rel="noopener">Gå med i Discord</a>
+      <a class="knapp knapp--ghost knapp--liten" href={SAJT.discord} rel="noopener">Gå med i Discord</a>
     </li>
     <li class="kort vag">
       <p class="kicker">Kräver GitHub-konto</p>
@@ -37,16 +43,11 @@ const nyFilUrl = `${SAJT.repo}/new/main/data/organisationer`;
       <h3>E-post</h3>
       <p>Utan konto.</p>
     </li>
-    <li class="kort kort--mjuk vag vag--snart">
-      <p class="kicker">Kommer snart</p>
-      <h3>Formulär</h3>
-      <p>Utan konto, här på sajten.</p>
-    </li>
   </ul>
 
   <h2 id="formular">Det här behöver vi</h2>
   <ul class="uppgifter">
-    <li><strong>Lägga till.</strong> Namn, webbplats och en länk till något ni byggt med AI. Vi skriver posten.</li>
+    <li><strong>Lägga till.</strong> Namn, webbplats och en länk till något ni byggt med AI. Adress och organisationsnummer hjälper, men är valfria. Vi skriver posten.</li>
     <li id="ratta"><strong>Rätta.</strong> Vad som är fel, och en länk som visar det.</li>
     <li id="ta-bort"><strong>Ta bort.</strong> Vilken organisation det gäller. Nedlagd, dubblett eller vill inte vara med räcker som skäl.</li>
   </ul>
@@ -54,9 +55,9 @@ const nyFilUrl = `${SAJT.repo}/new/main/data/organisationer`;
 
   <h2>Mer, om du vill</h2>
   <details class="dragspel" id="varfor">
-    <summary>Varför behövs ett konto?</summary>
+    <summary>Varför sker allt öppet?</summary>
     <div class="dragspel__kropp">
-      <p>OpenSverige är en ideell förening, inget företag. Vi gör det här på fritiden, så det finns ingen kundtjänst. Frågor tas där vi redan arbetar: öppet på Discord och GitHub. Ingen kan köpa en plats eller en snabbare kö.</p>
+      <p>OpenSverige är en ideell förening, inget företag. Vi gör det här på fritiden, så det finns ingen kundtjänst. Allt tas där vi redan arbetar: öppet på Discord och GitHub. Därför blir även formuläret ett öppet ärende. Ingen kan köpa en plats eller en snabbare kö.</p>
     </div>
   </details>
 

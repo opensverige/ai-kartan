@@ -4,7 +4,7 @@ Tack. Kartan blir bara bättre av dem som står på den och av dem som granskar.
 
 ## Lägga till en organisation
 
-**Enklast:** [tre fält](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml): namn, webbplats och en länk till något ni byggt med AI. Ett flöde svarar i ärendet, säger till om organisationen redan finns och tar bort nummer som ser ut som personnummer. Sedan skriver en granskare posten, se [Från tips till post](#från-tips-till-post).
+**Enklast:** [formuläret på sajten](https://karta.opensverige.se/lagg-till), utan konto, eller [samma tre fält på GitHub](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml): namn, webbplats och en länk till något ni byggt med AI. Adress och organisationsnummer är valfria. Formuläret på sajten skapar ärendet åt dig, se [docs/tips-formular.md](docs/tips-formular.md). Ett flöde svarar i ärendet, säger till om organisationen redan finns och tar bort nummer som ser ut som personnummer. Sedan skriver en granskare posten, se [Från tips till post](#från-tips-till-post).
 
 **Hela posten själv, utan git:** [det långa formuläret](https://github.com/opensverige/ai-kartan/issues/new?template=ny-organisation.yml). Ett flöde gör ärendet till en pull request, sätter dig som medförfattare och kommenterar i ärendet om valideringen hittar fel.
 
