@@ -2,7 +2,7 @@
 
 ## Inga hemligheter i repot
 
-Sajten är statisk och behöver inga nycklar. De enda hemligheter som förekommer är valfria och sätts som GitHub-secrets, aldrig i filer: `DISCORD_WEBHOOK_URL` (färskhetslarm till Discord), `BOT_TOKEN` (så att PR:er skapade ur ärenden triggar CI), `VERCEL_TOKEN` (frågestatistiken läser Vercels logg) och `HISTORIK_NYCKEL` (deploy-nyckeln som pushar ändringshistoriken till main). Formuläret på sajten använder GitHub-appens id och nyckel, `TIPS_APP_ID` och `TIPS_APP_NYCKEL`, som sätts hos Vercel. Committa aldrig nycklar, tokens eller personuppgifter.
+Sajten är statisk och behöver inga nycklar. De enda hemligheter som förekommer är valfria och sätts aldrig i filer. Som GitHub-secrets: `DISCORD_WEBHOOK_URL` (färskhetslarm till Discord), `BOT_TOKEN` (så att PR:er skapade ur ärenden triggar CI), `VERCEL_TOKEN` (frågestatistiken läser Vercels logg) och `HISTORIK_NYCKEL` (deploy-nyckeln som pushar ändringshistoriken till main). Hos Vercel: `TIPS_APP_ID` och `TIPS_APP_NYCKEL`, id och nyckel för GitHub-appen bakom formuläret på sajten. Committa aldrig nycklar, tokens eller personuppgifter.
 
 ## Rapportera
 

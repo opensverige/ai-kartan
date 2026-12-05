@@ -10,20 +10,22 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 import { parsa, ikryssade } from './lib/arende.mjs';
-import { bedomTips, skrivSvar } from './lib/tips.mjs';
+import { bedomTips, skrivSvar, FORMULARFRAS } from './lib/tips.mjs';
 
 const SKRIPT = path.join(import.meta.dirname, 'tips.mjs');
 const MALL = path.join(import.meta.dirname, '..', '.github', 'ISSUE_TEMPLATE', '1-lagg-till.yml');
 const ENSKILD_RUTA = 'Det gäller en enskild firma och jag är personen själv.';
 
 /** Ärendetext så som GitHub skriver ut ett ifyllt formulär. */
-function arende({ namn = 'Exempelbolaget', webbplats = 'https://exempelbolaget.se', belagg = 'https://exempelbolaget.se/produkt', orgnr = '_No response_', enskild = false } = {}) {
+function arende({ namn = 'Exempelbolaget', webbplats = 'https://exempelbolaget.se', belagg = 'https://exempelbolaget.se/produkt', adress = '_No response_', orgnr = '_No response_', enskild = false, fot = '' } = {}) {
   return [
     '### Namn', '', namn, '',
     '### Webbplats', '', webbplats, '',
     '### Länk till något ni byggt med AI', '', belagg, '',
+    '### Besöksadress (valfritt)', '', adress, '',
     '### Organisationsnummer (valfritt)', '', orgnr, '',
     '### Enskild firma', '', `- [${enskild ? 'x' : ' '}] ${ENSKILD_RUTA}`, '',
+    ...(fot ? ['---', '', fot, ''] : []),
   ].join('\n');
 }
 
@@ -53,6 +55,7 @@ test('formuläret på GitHub och läsaren är överens om rubrikerna', () => {
   const r = bedomTips(kropp, []);
   assert.deepEqual(r.tips, { namn: 'Mallbolaget', webbplats: 'https://mallbolaget.se', belagg: 'https://mallbolaget.se/demo', orgnr: '', enskild: true });
   assert.ok(r.rensadKropp && !r.rensadKropp.includes('556677-8899'));
+  assert.ok(!r.rensadKropp.includes('Storgatan 1'), 'en enskild firmas adress ska bort ur ärendet');
 });
 
 test('ett komplett tips läses utan anmärkning', () => {
@@ -256,4 +259,40 @@ test('skriptet läser ärendet ur händelsefilen, så att texten aldrig hamnar i
     const text = fs.readFileSync(path.join(import.meta.dirname, '..', '.github', 'workflows', flode), 'utf8');
     assert.doesNotMatch(text, /:\s*\$\{\{\s*github\.event\.issue\.body\s*\}\}/, `${flode} skickar ärendetexten genom env`);
   }
+});
+
+test('ett personnummer i adressfältet tas bort, resten av adressen står kvar', () => {
+  const r = bedomTips(arende({ namn: 'Nytt Bolag', webbplats: 'https://nyttbolag.se', adress: 'Storgatan 1 850101-1234' }), BEFINTLIGA);
+  assert.ok(r.rensadKropp && !r.rensadKropp.includes('850101-1234'));
+  assert.match(r.rensadKropp, /^Storgatan 1 \[borttaget\]$/m);
+  assert.equal(r.adressBort, false);
+});
+
+test('ett bolags besöksadress står kvar i ärendet', () => {
+  const r = bedomTips(arende({ namn: 'Nytt Bolag', webbplats: 'https://nyttbolag.se', adress: 'Storgatan 1, Lund' }), BEFINTLIGA);
+  assert.equal(r.rensadKropp, null);
+  assert.equal(r.fel.length, 0);
+});
+
+test('för en enskild firma tas adressen bort, bara ur adressfältet', () => {
+  const r = bedomTips(arende({ namn: 'Lund AI', webbplats: 'https://lundai.se', adress: 'Lund', enskild: true }), BEFINTLIGA);
+  assert.equal(r.adressBort, true);
+  assert.match(r.rensadKropp, /^### Besöksadress \(valfritt\)\n\n\[borttaget\]$/m);
+  assert.match(r.rensadKropp, /^Lund AI$/m, 'namnet ska stå kvar fast det innehåller samma ord');
+  const svar = skrivSvar(r, LANKAR);
+  assert.match(svar, /Adressen har tagits bort/);
+  assert.doesNotMatch(svar, /personnummer har tagits bort/);
+});
+
+test('svaret på ett tips från sajten ber aldrig om något som kräver ett konto', () => {
+  const fot = `_${FORMULARFRAS} på karta.example/lagg-till._`;
+  const dubblett = bedomTips(arende({ webbplats: 'https://exempelbolaget.se', fot }), BEFINTLIGA);
+  assert.equal(dubblett.formular, true);
+  const fel = bedomTips(arende({ namn: 'Nytt Bolag', webbplats: 'inte en länk', fot }), BEFINTLIGA);
+  for (const svar of [skrivSvar(dubblett, LANKAR), skrivSvar(fel, LANKAR)]) {
+    assert.doesNotMatch(svar, /Redigera ärendet|kommentar|Rätta via GitHub/);
+    assert.match(svar, /behöver inte göra något/);
+  }
+  // Samma tips på GitHub får fortfarande be om en ändring i ärendet.
+  assert.match(skrivSvar(bedomTips(arende({ namn: 'Nytt Bolag', webbplats: 'inte en länk' }), BEFINTLIGA), LANKAR), /Redigera ärendet/);
 });

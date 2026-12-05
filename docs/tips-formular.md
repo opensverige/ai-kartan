@@ -11,7 +11,7 @@ Den som tipsar får länken till ärendet direkt och följer det där. Vi har in
 3. Funktionen prövar allt igen (`src/lib/tipsserver.ts`) och skapar ärendet med en GitHub-app (`src/lib/githubapp.ts`).
 4. Ärendet får etiketten `tips`, och `tips.yml` svarar inom några minuter.
 
-Ärendet står på appen, till exempel `opensverige-kartan[bot]`, inte på den som tipsade. Sist i ärendet står att det kom via formuläret.
+Ärendet står på appen, till exempel `opensverige-kartan[bot]`, inte på den som tipsade. Sist i ärendet står att det kom via formuläret. Boten känner igen den raden och ber då aldrig om något som kräver ett konto, som att redigera ärendet eller skriva en kommentar.
 
 ## Skydd
 
@@ -58,8 +58,9 @@ Görs en gång, av någon som är ägare i organisationen opensverige. Nyckeln h
 Skicka ett tips med ett namn som tydligt är ett test. Kontrollera att:
 
 - sidan visar tacksidan med ärendets nummer och länk,
-- ärendet har etiketten `tips` och står på appen,
-- `tips.yml` svarar i ärendet inom några minuter.
+- ärendet har etiketten `tips` redan när det skapas, inte först när `tips.yml` har lagt till den (syns i ärendets händelser),
+- ärendet står på appen,
+- `tips.yml` svarar i ärendet inom några minuter, utan att be om en ändring eller en kommentar.
 
 Stäng sedan testärendet.
 

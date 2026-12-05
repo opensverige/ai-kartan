@@ -11,6 +11,7 @@ import {
   enRad,
   faltfel,
   formateraOrgnr,
+  FORMULARFRAS,
   githubLank,
   harPersonnummer,
   hittaKand,
@@ -21,7 +22,7 @@ import {
   TOMT,
   valideraAlla,
 } from './tipsform.ts';
-import { bedomTips, hittaDubblett } from '../../scripts/lib/tips.mjs';
+import { bedomTips, hittaDubblett, FORMULARFRAS as BOTENS_FRAS } from '../../scripts/lib/tips.mjs';
 import { personnummerI } from '../../scripts/lib/arende.mjs';
 import { lasOrganisationer } from '../../scripts/lib/organisationer.mjs';
 
@@ -103,11 +104,17 @@ test('ärendet från formuläret läses av tipsboten som ett från GitHub', () =
   assert.deepEqual(r.fel, []);
   assert.deepEqual(r.tips, { namn: 'Helt Nytt Bolag', webbplats: 'https://heltnytt-bolag.se', belagg: 'https://exempelbolaget.se/produkt', orgnr: nummer, enskild: false });
   assert.equal(r.rensadKropp, null);
+  assert.equal(r.formular, true, 'boten ska känna igen ärendet som ett från sajten');
   assert.equal(arendetitel(f), 'Lägg till: Helt Nytt Bolag');
 
   const enskild = bedomTips(arendetext(rensa({ ...ok, enskild: true })), []);
   assert.equal(enskild.tips.enskild, true);
   assert.deepEqual(enskild.fel, []);
+  assert.equal(enskild.rensadKropp, null, 'formuläret skickar varken adress eller nummer för en enskild firma');
+});
+
+test('boten och formuläret använder samma fras för ärenden från sajten', () => {
+  assert.equal(FORMULARFRAS, BOTENS_FRAS);
 });
 
 test('formulärets rubriker är mallens etiketter', () => {

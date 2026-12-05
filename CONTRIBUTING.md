@@ -19,7 +19,7 @@ Kriterierna står i [kriterier.md](kriterier.md). Tre stycken, inga andra.
 
 ## Från tips till post
 
-För granskare. Ett ärende med etiketten `tips` innehåller bara namn, webbplats och en länk. Resten skriver vi:
+För granskare. Ett ärende med etiketten `tips` innehåller namn, webbplats och en länk, och ibland besöksadress och organisationsnummer. Ärenden från formuläret på sajten står på GitHub-appen och slutar med raden Skickat via formuläret. Den som tipsade har kanske inget konto: hen läser ärendet men kan inte svara, så fråga inget som väntar på svar. Resten skriver vi:
 
 1. Läs webbplatsen och belägget. Uppfylls inte ett kriterium stängs ärendet med etiketten `kriterium-1`, `kriterium-2` eller `kriterium-3` och en mening om varför.
 2. Kopiera [data/MALL.yaml](data/MALL.yaml) till `data/organisationer/<id>.yaml` och fyll i. Det som står på organisationens egen webbplats blir `claimed` med `own_site`. Det som går att slå upp i ett register blir `confirmed`.
