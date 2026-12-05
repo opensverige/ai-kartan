@@ -2,6 +2,10 @@
 
 Kodens och funktionernas historik. Dataändringar loggas separat och automatiskt i `history/changelog.json` och på sajten under Ändringar. Samma rader som här finns maskinläsbart i `history/bygglogg.json`.
 
+## 2026-12-05
+
+- Formulär utan konto. Sidan Lägg till tar emot tips från den som inte har GitHub eller Discord. Tre fält krävs: namn, webbplats och en länk till något byggt med AI. Besöksadress och organisationsnummer är valfria, och adressen ger en exakt nål. Fälten prövas medan man skriver, med samma regler som servern: webbadresser, organisationsnummer med kontrollsiffra, personnummer som stoppas, och en varning när organisationen redan finns på kartan. Tipset blir ett öppet ärende som en GitHub-app skapar, och tacksidan ger länken till det och säger vad som händer sedan. Formuläret har ett tak per adress och per dygn och en fälla för robotar. Ärendemallen på GitHub har fått samma fält för adress. Knappen Lägg till i sidhuvudet och länkarna på kartan går hit. Reglerna ligger i `src/lib/tipsform.ts`, uppsättningen av appen i `docs/tips-formular.md`.
+
 ## 2026-11-10
 
 - Regeln om c/o-adresser säger nu det vi gör. En adress som hämtas ur registret används inte om den har c/o eller lägenhetsnummer. Anger organisationen själv adressen på sin webbplats används den, också när registret har samma adress med c/o. Så har regeln tillämpats sedan 13 oktober: 20 av 142 exakta positioner kommer från en webbplats där registret har c/o eller lägenhetsnummer. Texten på Metod och Personuppgifter, i schemat och i agentreglerna sa det inte tydligt.

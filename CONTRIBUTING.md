@@ -4,7 +4,7 @@ Tack. Kartan blir bara bättre av dem som står på den och av dem som granskar.
 
 ## Lägga till en organisation
 
-**Enklast:** [tre fält](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml): namn, webbplats och en länk till något ni byggt med AI. Ett flöde svarar i ärendet, säger till om organisationen redan finns och tar bort nummer som ser ut som personnummer. Sedan skriver en granskare posten, se [Från tips till post](#från-tips-till-post).
+**Enklast:** [formuläret på sajten](https://karta.opensverige.se/lagg-till), utan konto, eller [samma tre fält på GitHub](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml): namn, webbplats och en länk till något ni byggt med AI. Adress och organisationsnummer är valfria. Formuläret på sajten skapar ärendet åt dig, se [docs/tips-formular.md](docs/tips-formular.md). Ett flöde svarar i ärendet, säger till om organisationen redan finns och tar bort nummer som ser ut som personnummer. Sedan skriver en granskare posten, se [Från tips till post](#från-tips-till-post).
 
 **Hela posten själv, utan git:** [det långa formuläret](https://github.com/opensverige/ai-kartan/issues/new?template=ny-organisation.yml). Ett flöde gör ärendet till en pull request, sätter dig som medförfattare och kommenterar i ärendet om valideringen hittar fel.
 
@@ -19,7 +19,7 @@ Kriterierna står i [kriterier.md](kriterier.md). Tre stycken, inga andra.
 
 ## Från tips till post
 
-För granskare. Ett ärende med etiketten `tips` innehåller bara namn, webbplats och en länk. Resten skriver vi:
+För granskare. Ett ärende med etiketten `tips` innehåller namn, webbplats och en länk, och ibland besöksadress och organisationsnummer. Ärenden från formuläret på sajten står på GitHub-appen och slutar med raden Skickat via formuläret. Den som tipsade har kanske inget konto: hen läser ärendet men kan inte svara, så fråga inget som väntar på svar. Resten skriver vi:
 
 1. Läs webbplatsen och belägget. Uppfylls inte ett kriterium stängs ärendet med etiketten `kriterium-1`, `kriterium-2` eller `kriterium-3` och en mening om varför.
 2. Kopiera [data/MALL.yaml](data/MALL.yaml) till `data/organisationer/<id>.yaml` och fyll i. Det som står på organisationens egen webbplats blir `claimed` med `own_site`. Det som går att slå upp i ett register blir `confirmed`.
