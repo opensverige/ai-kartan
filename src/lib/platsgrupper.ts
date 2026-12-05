@@ -17,6 +17,8 @@ export interface Platspost {
   ln: string | null;
   lat: number | null;
   lng: number | null;
+  /** Kommunen adressen ligger i, när den inte är sätets `k`. Se kommunlage.ts. */
+  ak?: string | null;
 }
 
 export interface Platsgrupp {
@@ -43,22 +45,39 @@ export function nivaForZoom(zoom: number): Niva {
   return zoom < ZOOM_POSTER ? 'kommun' : 'poster';
 }
 
+/** Sant när adressen ligger på platsen: i sätets kommun, eller på länsnivå i sätets län. */
+function hemma(o: Platspost, niva: Platsniva): boolean {
+  if (!o.ak) return true;
+  return niva === 'lan' && o.ak.slice(0, 2) === o.l;
+}
+
+/**
+ * Organisationerna som får bestämma var en plats står: de med adressen på platsen. Kontoret kan
+ * ligga i en annan kommun än sätet, och då skulle platsen hamna mitt emellan, som Helsingborg i
+ * Landskrona. Har ingen adressen på platsen gäller alla, så att platsen ändå får en punkt.
+ */
+export function hemmaPoster<T extends Platspost>(poster: T[], niva: Platsniva): T[] {
+  const pa = poster.filter((o) => hemma(o, niva));
+  return pa.length ? pa : poster;
+}
+
 /**
  * Mittpunkt per plats som [lng, lat]. Räknas på alla organisationer, inte på urvalet,
  * så att en grupp ligger still när ett filter ändrar antalet.
  */
 export function platsmitt(alla: Platspost[], niva: Platsniva): Map<string, [number, number]> {
-  const summor = new Map<string, { lng: number; lat: number; antal: number }>();
+  const perPlats = new Map<string, (Platspost & { lat: number; lng: number })[]>();
   for (const o of alla) {
     const k = kod(o, niva);
     if (!k || !harPlats(o)) continue;
-    const s = summor.get(k) ?? { lng: 0, lat: 0, antal: 0 };
-    s.lng += o.lng;
-    s.lat += o.lat;
-    s.antal += 1;
-    summor.set(k, s);
+    perPlats.set(k, [...(perPlats.get(k) ?? []), o]);
   }
-  return new Map([...summor].map(([k, s]) => [k, [s.lng / s.antal, s.lat / s.antal]]));
+  return new Map(
+    [...perPlats].map(([k, poster]) => {
+      const pa = hemmaPoster(poster, niva);
+      return [k, [pa.reduce((s, o) => s + o.lng, 0) / pa.length, pa.reduce((s, o) => s + o.lat, 0) / pa.length]];
+    }),
+  );
 }
 
 /**
