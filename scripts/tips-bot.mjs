@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { KATALOG_ORG, idagISverige, lasGeo, lasOrganisationer } from './lib/organisationer.mjs';
-import { arendetext, parsa, normaliseraUrl, personnummerI, utanNummer, arNummer } from './lib/arende.mjs';
-import { hittaDubblett } from './lib/tips.mjs';
+import { arendetext, parsa, normaliseraUrl } from './lib/arende.mjs';
+import { bedomTips, hittaDubblett, rensningstext } from './lib/tips.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (namn) => {
@@ -375,19 +375,12 @@ async function main() {
   const f = parsa(kropp);
   const namn = (f['Namn'] || '').replace(/\s+/g, ' ').trim();
   const angivetOrgnr = (f['Organisationsnummer (valfritt)'] || '').trim();
-  const enskild = (f['Enskild firma'] || '').includes('[x]') || (f['Enskild firma'] || '').includes('[X]');
 
-  const bort = [...personnummerI(namn), ...personnummerI(angivetOrgnr)];
-  if (enskild && arNummer(angivetOrgnr)) bort.push(angivetOrgnr);
-  const rensadKropp = utanNummer(kropp, bort);
-
-  if (rensadKropp) {
-    fs.writeFileSync('kropp.md', rensadKropp, 'utf8');
-    fs.writeFileSync(
-      'svar.md',
-      'Ett nummer som såg ut som ett personnummer har tagits bort ur ärendet. För en enskild firma är organisationsnumret ett personnummer och ska aldrig skrivas här. Till den som granskar: radera även den tidigare versionen ur ärendets redigeringshistorik.\n',
-      'utf8',
-    );
+  // Samma rensning som tips.yml: personnummer i namn, adress och nummer, och en enskild firmas adress.
+  const bedomt = bedomTips(kropp, []);
+  if (bedomt.rensadKropp) {
+    fs.writeFileSync('kropp.md', bedomt.rensadKropp, 'utf8');
+    fs.writeFileSync('svar.md', `${rensningstext(bedomt)}\n`, 'utf8');
     if (process.env.GITHUB_OUTPUT) {
       fs.appendFileSync(process.env.GITHUB_OUTPUT, 'rensad=true\n');
       fs.appendFileSync(process.env.GITHUB_OUTPUT, 'beslut=rensad\n');

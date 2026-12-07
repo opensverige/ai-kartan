@@ -3,7 +3,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nivaForZoom, platsmitt, grupperaPerPlats, zoomgranser, platsEfterUtzoomning, ZOOM_KOMMUN, ZOOM_POSTER } from './platsgrupper.ts';
+import { nivaForZoom, platsmitt, grupperaPerPlats, hemmaPoster, zoomgranser, platsEfterUtzoomning, ZOOM_KOMMUN, ZOOM_POSTER } from './platsgrupper.ts';
 
 const post = (id, k, kn, lat = 59.3, lng = 18.0) => ({ id, k, kn, l: k ? k.slice(0, 2) : null, ln: k ? `Län ${k.slice(0, 2)}` : null, lat, lng });
 const STHLM = [post('a', '0180', 'Stockholm', 59.32, 18.06), post('b', '0180', 'Stockholm', 59.34, 18.08)];
@@ -98,4 +98,33 @@ test('utzoomning från en högre zoom lämnar platsen som förut', () => {
 test('en tät kommun får gå ner till strax över nivåbytet, så att den får plats i smal vy', () => {
   const [min] = zoomgranser(STHLM);
   assert.ok(min >= ZOOM_POSTER && min < ZOOM_POSTER + 0.1);
+});
+
+// Squidler har sätet i Helsingborg och kontoret i Malmö. Helsingborgs bubbla och inzoomning
+// hamnade mitt emellan, i Landskrona.
+const HBG = [post('h1', '1283', 'Helsingborg', 56.047, 12.696), post('h2', '1283', 'Helsingborg', 56.048, 12.689)];
+const KONTOR_I_MALMO = { ...post('h3', '1283', 'Helsingborg', 55.611, 12.994), ak: '1280' };
+
+test('ett kontor i en annan kommun flyttar inte kommunens bubbla', () => {
+  const [lng, lat] = platsmitt([...HBG, KONTOR_I_MALMO], 'kommun').get('1283');
+  assert.ok(Math.abs(lat - 56.0475) < 1e-9 && Math.abs(lng - 12.6925) < 1e-9, `${lat} ${lng}`);
+});
+
+test('ett kontor i en annan kommun i samma län räknas med på länsnivå', () => {
+  const alla = [...HBG, KONTOR_I_MALMO];
+  const [, lat] = platsmitt(alla, 'lan').get('12');
+  assert.ok(Math.abs(lat - (56.047 + 56.048 + 55.611) / 3) < 1e-9);
+});
+
+test('ett kontor i ett annat län flyttar inte länets bubbla', () => {
+  const uppsala = post('u1', '0380', 'Uppsala', 59.86, 17.64);
+  const iStockholm = { ...post('u2', '0380', 'Uppsala', 59.33, 18.06), ak: '0180' };
+  const [, lat] = platsmitt([uppsala, iStockholm], 'lan').get('03');
+  assert.equal(lat, 59.86);
+});
+
+test('inzoomningen på en kommun räknar bara kontoren i kommunen, men alla om ingen finns där', () => {
+  assert.deepEqual(hemmaPoster([...HBG, KONTOR_I_MALMO], 'kommun').map((o) => o.id), ['h1', 'h2']);
+  assert.deepEqual(hemmaPoster([KONTOR_I_MALMO], 'kommun').map((o) => o.id), ['h3']);
+  assert.equal(zoomgranser(hemmaPoster([...HBG, KONTOR_I_MALMO], 'kommun'))[0], ZOOM_POSTER + 0.02);
 });

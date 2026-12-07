@@ -11,6 +11,7 @@ import { amnesslug, platsamnen, raknade, type Fragedata, type Platsamne } from '
 import type { Etiketter } from './sokindex.ts';
 import type { Kunskap } from './fraga/typer.ts';
 import { typrad } from './text';
+import { annanKommun, type Kommunform } from './kommunlage.ts';
 
 export type Status = 'confirmed' | 'claimed' | 'planned' | 'unknown' | 'not_applicable';
 export type Typ = 'bolag' | 'enskild_firma' | 'myndighet' | 'kommun_region' | 'larosate' | 'community' | 'finansiar' | 'infrastruktur';
@@ -420,6 +421,26 @@ export function hamtaKunskap(): Kunskap[] {
   return Array.isArray(data) ? (data as Kunskap[]) : [];
 }
 
+let kommunformer: Kommunform[] | null = null;
+
+/** Kommunernas former ur public/geo/kommuner.geojson, en gång per bygge. Tom lista om filen saknas. */
+function lasKommunformer(): Kommunform[] {
+  if (kommunformer) return kommunformer;
+  const fil = path.join(ROT, 'public', 'geo', 'kommuner.geojson');
+  const features: { properties: { kod: string }; geometry: Kommunform['form'] }[] = fs.existsSync(fil)
+    ? (JSON.parse(fs.readFileSync(fil, 'utf8')) as { features: { properties: { kod: string }; geometry: Kommunform['form'] }[] }).features
+    : [];
+  kommunformer = features.map((f) => ({ kod: f.properties.kod, form: f.geometry }));
+  return kommunformer;
+}
+
+/** Kommunen en exakt adress ligger i, när det är en annan än sätets. Se kommunlage.ts. */
+function adressensKommun(o: Org): string | null {
+  const p = o.h.position;
+  if (o.h.position_typ !== 'exakt' || !p || !o.kommun.value) return null;
+  return annanKommun(p.lng, p.lat, o.kommun.value, lasKommunformer());
+}
+
 /** Kompakt post för kartan och listan i webbläsaren. */
 export function tillKartpost(o: Org) {
   return {
@@ -435,6 +456,8 @@ export function tillKartpost(o: Org) {
     lat: o.h.position?.lat ?? null,
     lng: o.h.position?.lng ?? null,
     pt: o.h.position_typ,
+    // Kommunen adressen ligger i, när den inte är sätets. Kartan låter den inte flytta sätets plats.
+    ak: adressensKommun(o),
     d: o.description.value,
     s: o.h.senast_verifierad,
     c: o.h.antal_bekraftade,

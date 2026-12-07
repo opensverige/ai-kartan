@@ -18,7 +18,7 @@ Kartor över svensk AI är ofta kurerade: man ansöker och en grupp väljer. Den
 **Varje uppgift har källa, datum och status.** Inget rankas, och ingen kan köpa en plats. Koden och datan är öppna, och vem som helst kan lägga till sig själv med en pull request. Byggt av [OpenSverige](https://opensverige.se), med samma metod som [infra.opensverige.se](https://infra.opensverige.se). Oberoende och inte statlig.
 
 → **Sajten:** [karta.opensverige.se](https://karta.opensverige.se)<br>
-→ **Lägg till en organisation:** [tre fält i ett formulär](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) · [kriterierna](kriterier.md) · bearbetas automatiskt av [tips-bot](docs/tips-bot.md)<br>
+→ **Lägg till en organisation:** [formuläret på sajten](https://karta.opensverige.se/lagg-till), inget konto behövs · [via GitHub](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) · [kriterierna](kriterier.md) · bearbetas automatiskt av [tips-bot](docs/tips-bot.md)<br>
 → **Diskutera:** [Discord](https://discord.gg/ZbV4qB34um)
 
 ## Principer
@@ -144,7 +144,7 @@ Dagstaket är 500 frågor till modellen per dygn och serverinstans, eller det ta
 
 ## Bidra
 
-Enklast är att skriva i [Discord](https://discord.gg/ZbV4qB34um). Den som hellre använder GitHub har tre vägar, och ingen kräver att du frågar om lov:
+Enklast är [formuläret på sajten](https://karta.opensverige.se/lagg-till). Det kräver inget konto, och tipset blir ett öppet ärende som du följer via en länk. Du kan också skriva i [Discord](https://discord.gg/ZbV4qB34um). Den som hellre använder GitHub har tre vägar, och ingen kräver att du frågar om lov:
 
 1. **Formulär.** [Lägg till en organisation](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) med tre fält: namn, webbplats och en länk till något ni byggt med AI. Vi skriver posten. Den som vill skriva allt själv använder [det långa formuläret](https://github.com/opensverige/ai-kartan/issues/new?template=ny-organisation.yml), som blir en pull request automatiskt.
 2. **Pull request.** Kopiera `data/MALL.yaml` till `data/organisationer/<id>.yaml` direkt i GitHubs webbgränssnitt. CI validerar.

@@ -1,0 +1,1069 @@
+---
+// Formuläret "Lägg till en organisation", för den som inte har GitHub eller Discord. Det blir ett
+// öppet ärende som tipsaren följer via en länk. Reglerna för fälten ligger i src/lib/tipsform.ts och
+// gäller också i serverfunktionen api/tips.ts. Utan JavaScript leder sidan till GitHub-mallen.
+import Sida from '../layouts/Sida.astro';
+import { hamtaData, url, SAJT } from '../lib/data';
+import { ikon } from '../lib/ikoner';
+import { MAX } from '../lib/tipsform';
+
+// Det som behövs för att säga till direkt om organisationen redan finns: id, namn och webbplats.
+const kanda = hamtaData().organisationer.map((o) => ({ id: o.id, n: o.name.value, w: o.website ?? null }));
+const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
+---
+
+<Sida
+  titel="Lägg till en organisation"
+  kicker="Bidra · inget konto behövs"
+  ingress="Tre fält räcker. Vi läser webbplatsen, skriver posten och svarar i ett öppet ärende."
+  beskrivning="Tipsa AI-kartan om en organisation som bygger med AI. Utan konto. Du får en länk där du följer ärendet."
+  stig="/lagg-till"
+>
+  <div
+    class="tips"
+    id="tips"
+    data-kanda={JSON.stringify(kanda)}
+    data-repo={SAJT.repo}
+    data-orgbas={url('/organisation/')}
+  >
+    <section class="mina" id="tips-mina" hidden aria-labelledby="tips-mina-rubrik">
+      <h2 class="kicker" id="tips-mina-rubrik">Tips du har skickat härifrån</h2>
+      <ul class="mina__lista" id="tips-mina-lista"></ul>
+    </section>
+
+    <noscript>
+      <p class="ruta ruta--info">Formuläret behöver JavaScript. <a href={githubUrl} rel="noopener">Lägg till via GitHub</a> eller skriv i <a href={SAJT.discord} rel="noopener">Discord</a>.</p>
+    </noscript>
+
+    <div class="kriterier">
+      <p>Vi tar med den som har <strong>svensk koppling</strong>, har <strong>byggt något med AI</strong> bakom en publik länk och <strong>finns på riktigt</strong>. <a href={url('/kriterier')}>Läs kriterierna</a></p>
+    </div>
+
+    <form class="formular" id="tips-form" novalidate hidden>
+      <div class="ruta ruta--fel sammanfattning" id="tips-sammanfattning" role="alert" tabindex="-1" hidden>
+        <p class="ruta__rubrik"><Fragment set:html={ikon('varning', 18)} /> <span id="tips-sammanfattning-rubrik">Rätta det här först</span></p>
+        <ul id="tips-sammanfattning-lista"></ul>
+      </div>
+
+      <div class="falt" data-falt="namn">
+        <label for="tips-namn">Organisationens namn</label>
+        <p class="falt__hjalp" id="tips-namn-hjalp">Så som den själv skriver det.</p>
+        <input id="tips-namn" name="namn" type="text" autocomplete="organization" maxlength={MAX.namn} placeholder="Exempelbolaget" required aria-describedby="tips-namn-hjalp tips-namn-fel" />
+        <p class="falt__fel" id="tips-namn-fel" hidden></p>
+      </div>
+
+      <div class="falt" data-falt="webbplats">
+        <label for="tips-webbplats">Webbplats</label>
+        <p class="falt__hjalp" id="tips-webbplats-hjalp">Du behöver inte skriva https://.</p>
+        <input id="tips-webbplats" name="webbplats" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength={MAX.lank} placeholder="exempelbolaget.se" required aria-describedby="tips-webbplats-hjalp tips-webbplats-ok tips-webbplats-fel" />
+        <p class="falt__ok" id="tips-webbplats-ok" hidden></p>
+        <p class="falt__fel" id="tips-webbplats-fel" hidden></p>
+      </div>
+
+      <div class="ruta ruta--varning dubblett" id="tips-dubblett" role="status" hidden></div>
+
+      <div class="falt" data-falt="belagg">
+        <div class="falt__rad">
+          <label for="tips-belagg">Länk till något ni byggt med AI</label>
+          <button type="button" class="chip" id="tips-samma" hidden>Samma som webbplatsen</button>
+        </div>
+        <p class="falt__hjalp" id="tips-belagg-hjalp">En produkt, ett repo, en demo eller en artikel. Den får vara samma sida som webbplatsen.</p>
+        <input id="tips-belagg" name="belagg" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength={MAX.lank} placeholder="exempelbolaget.se/produkt" required aria-describedby="tips-belagg-hjalp tips-belagg-ok tips-belagg-fel" />
+        <p class="falt__ok" id="tips-belagg-ok" hidden></p>
+        <p class="falt__fel" id="tips-belagg-fel" hidden></p>
+      </div>
+
+      <fieldset class="valfritt" id="tips-valfritt">
+        <legend><span class="kicker">Valfritt</span> <span class="valfritt__varfor">Det går fortare för oss med dem.</span></legend>
+
+        <div class="falt" data-falt="adress">
+          <label for="tips-adress">Besöksadress <span class="tagg">valfritt</span></label>
+          <p class="falt__hjalp" id="tips-adress-hjalp">Kontorets adress, som den står på er webbplats. Då får ni en exakt nål på kartan. Skriv aldrig en hemadress.</p>
+          <input id="tips-adress" name="adress" type="text" autocomplete="off" maxlength={MAX.adress} placeholder="Storgatan 1, Helsingborg" aria-describedby="tips-adress-hjalp tips-adress-fel" />
+          <p class="falt__fel" id="tips-adress-fel" hidden></p>
+        </div>
+
+        <div class="falt falt--smal" data-falt="orgnr">
+          <label for="tips-orgnr">Organisationsnummer <span class="tagg">valfritt</span></label>
+          <p class="falt__hjalp" id="tips-orgnr-hjalp">Då kan vi bekräfta uppgifter mot register direkt.</p>
+          <input id="tips-orgnr" name="orgnr" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="556000-0000" aria-describedby="tips-orgnr-hjalp tips-orgnr-fel" />
+          <p class="falt__fel" id="tips-orgnr-fel" hidden></p>
+        </div>
+      </fieldset>
+
+      <div class="kryss">
+        <input id="tips-enskild" name="enskild" type="checkbox" aria-describedby="tips-enskild-info" />
+        <label for="tips-enskild">Det gäller en enskild firma</label>
+      </div>
+      <p class="ruta ruta--info" id="tips-enskild-info" hidden>
+        Enskilda firmor tar vi inte emot än. En enskild firma är en person, och först ska det gå att ta bort sin post utan konto. Skicka ändå, så hör vi av oss i ärendet när det öppnar. Adress och nummer skickas inte med.
+      </p>
+
+      <div class="falla" aria-hidden="true">
+        <label for="tips-hemsida2">Lämna tomt</label>
+        <input id="tips-hemsida2" name="hemsida2" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p class="offentligt">
+        <Fragment set:html={ikon('glob', 16)} />
+        <span>Allt du skriver blir ett öppet ärende på GitHub. Skriv inga namn på personer, e-postadresser eller telefonnummer.</span>
+      </p>
+
+      <div class="ruta ruta--fel skickfel" id="tips-skickfel" role="alert" tabindex="-1" hidden>
+        <p class="ruta__rubrik"><Fragment set:html={ikon('varning', 18)} /> <span id="tips-skickfel-rubrik"></span></p>
+        <p id="tips-skickfel-text"></p>
+        <p class="skickfel__val">
+          <button type="button" class="knapp knapp--liten" id="tips-igen">Försök igen</button>
+          <a class="knapp knapp--ghost knapp--liten" id="tips-via-github" href={githubUrl} rel="noopener">Skicka via GitHub i stället <Fragment set:html={ikon('ut', 14)} /></a>
+        </p>
+      </div>
+
+      <div class="skicka">
+        <button type="submit" class="knapp skicka__knapp" id="tips-skicka">
+          <span class="snurra" aria-hidden="true"></span>
+          <span id="tips-skicka-text">Skicka tipset</span>
+        </button>
+        <p class="meta" id="tips-skicka-status" aria-live="polite">Du får en länk till ärendet direkt.</p>
+      </div>
+    </form>
+
+    <section class="tack" id="tips-tack" hidden aria-labelledby="tips-tack-rubrik">
+      <p class="tack__marke"><Fragment set:html={ikon('bock', 16)} /> Mottaget</p>
+      <h2 id="tips-tack-rubrik" tabindex="-1">Tack! Tipset är ärende <span id="tips-tack-nummer"></span>.</h2>
+      <p class="tack__ingress">Ärendet ligger öppet på GitHub. Där svarar vi, och där ser du hur det går. Du behöver inget konto för att läsa.</p>
+
+      <div class="lankruta">
+        <a class="lankruta__url" id="tips-tack-url" href="#" rel="noopener"></a>
+        <button type="button" class="knapp knapp--ghost knapp--liten" id="tips-kopiera"><Fragment set:html={ikon('kopiera', 15)} /> <span>Kopiera</span></button>
+      </div>
+      <p class="tack__not">Vi har inte din e-post och kan inte höra av oss på annat sätt. Spara länken. Den finns också kvar på den här sidan, i den här webbläsaren.</p>
+
+      <h3 class="tack__steg-rubrik">Så går det till</h3>
+      <ol class="steg">
+        <li class="steg__punkt steg__punkt--klar">
+          <span class="steg__ikon" aria-hidden="true"><Fragment set:html={ikon('bock', 14)} /></span>
+          <div><p class="steg__titel">Mottaget</p><p class="steg__text">Klart nu.</p></div>
+        </li>
+        <li class="steg__punkt steg__punkt--nu">
+          <span class="steg__ikon" aria-hidden="true"></span>
+          <div><p class="steg__titel">Ett första svar i ärendet</p><p class="steg__text">Inom några minuter. En bot kollar länkarna och om ni redan finns på kartan.</p></div>
+        </li>
+        <li class="steg__punkt">
+          <span class="steg__ikon" aria-hidden="true"></span>
+          <div><p class="steg__titel">Vi skriver posten</p><p class="steg__text">Inom 14 dagar. Vi läser er webbplats och slår upp det som går i register.</p></div>
+        </li>
+        <li class="steg__punkt">
+          <span class="steg__ikon" aria-hidden="true"></span>
+          <div><p class="steg__titel">En människa granskar</p><p class="steg__text">Mot de tre kriterierna, aldrig mot hur bra något är.</p></div>
+        </li>
+        <li class="steg__punkt">
+          <span class="steg__ikon" aria-hidden="true"></span>
+          <div><p class="steg__titel">Ni syns på kartan</p><p class="steg__text">Posten publiceras och ärendet stängs.</p></div>
+        </li>
+      </ol>
+
+      <p class="tack__fraga">Saknas något, eller vill du fråga? Skriv i ärendet om du har GitHub, eller i <a href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a> på Discord.</p>
+
+      <p class="tack__val">
+        <a class="knapp" id="tips-tack-oppna" href="#" rel="noopener">Öppna ärendet <Fragment set:html={ikon('ut', 15)} /></a>
+        <button type="button" class="knapp knapp--ghost" id="tips-en-till">Tipsa om en till</button>
+      </p>
+    </section>
+
+    <aside class="andra">
+      <p class="kicker">Hellre någon annanstans?</p>
+      <p>Har du GitHub, <a href={githubUrl} rel="noopener">lägg till via GitHub</a>. Du kan också skriva i <a href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a> på Discord. Vill du rätta eller ta bort en post finns vägarna på <a href={url('/bidra')}>Bidra</a>.</p>
+    </aside>
+  </div>
+</Sida>
+
+<style>
+  .tips {
+    --fel: 4 62% 40%;
+    display: grid;
+    gap: 20px;
+  }
+  .tips :global(.ik) {
+    flex: none;
+  }
+
+  /* Rutor för besked: fel, varning och information. */
+  .ruta {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--r-ruta);
+    border: 1px solid hsl(var(--rule));
+    background: hsl(var(--bg-soft));
+    color: hsl(var(--ink-soft));
+    font-size: 15px;
+  }
+  .ruta :global(p) {
+    margin: 0;
+  }
+  .ruta--fel {
+    border-color: hsl(var(--fel) / 0.45);
+    background: hsl(var(--fel) / 0.06);
+  }
+  .ruta--varning {
+    border-color: hsl(var(--amber) / 0.45);
+    background: hsl(var(--amber) / 0.08);
+  }
+  .ruta--info {
+    border-color: hsl(var(--rule-soft));
+  }
+  .ruta :global(.ruta__rubrik) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: hsl(var(--ink));
+  }
+  .ruta--fel :global(.ruta__rubrik .ik) {
+    color: hsl(var(--fel));
+  }
+  .ruta--varning :global(.ruta__rubrik .ik) {
+    color: hsl(var(--amber));
+  }
+  .ruta:focus {
+    outline: none;
+  }
+  .ruta:focus-visible {
+    outline: 2px solid hsl(var(--moss));
+    outline-offset: 2px;
+  }
+
+  .kriterier p {
+    margin: 0;
+    color: hsl(var(--ink-soft));
+  }
+
+  .mina {
+    border: 1px solid hsl(var(--rule-soft));
+    border-radius: var(--r-ruta);
+    padding: 12px 16px;
+    background: hsl(var(--bg-soft));
+  }
+  .mina h2 {
+    margin: 0 0 6px;
+  }
+  .mina__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+  }
+  .mina__lista :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+
+  /* Formuläret */
+  .formular {
+    display: grid;
+    gap: 22px;
+    margin: 0;
+  }
+  .formular[hidden],
+  .tack[hidden] {
+    display: none;
+  }
+  .sammanfattning ul {
+    margin: 8px 0 0;
+    padding-left: 26px;
+  }
+  .sammanfattning :global(a) {
+    color: hsl(var(--ink));
+  }
+
+  .falt {
+    display: grid;
+    gap: 6px;
+  }
+  .falt label,
+  .kryss label {
+    font-weight: 600;
+    font-size: 15.5px;
+    color: hsl(var(--ink));
+  }
+  .falt label .tagg {
+    margin-left: 6px;
+    vertical-align: 2px;
+    font-weight: 400;
+  }
+  .falt__rad {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+  .falt__hjalp,
+  .falt__ok,
+  .falt__fel {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .falt__hjalp {
+    color: hsl(var(--ink-mute));
+  }
+  .falt__ok {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: hsl(var(--moss));
+    overflow-wrap: anywhere;
+  }
+  .falt__fel {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: hsl(var(--fel));
+    font-weight: 500;
+  }
+  .falt__fel :global(.ik) {
+    margin-top: 2px;
+  }
+  .falt__ok[hidden],
+  .falt__fel[hidden] {
+    display: none;
+  }
+  .falt input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid hsl(var(--rule));
+    border-radius: var(--r-btn);
+    background: hsl(var(--bg));
+    color: hsl(var(--ink));
+    font: 400 16px/1.4 var(--font-sans);
+    transition:
+      border-color var(--t-fast),
+      box-shadow var(--t-fast);
+  }
+  .falt--smal input {
+    max-width: 16ch;
+  }
+  .falt input::placeholder {
+    color: hsl(var(--ink-mute) / 0.75);
+  }
+  .falt input:hover {
+    border-color: hsl(var(--ink-mute));
+  }
+  .falt input:focus {
+    outline: none;
+    border-color: hsl(var(--moss));
+    box-shadow: 0 0 0 3px hsl(var(--moss) / 0.2);
+  }
+  .falt input[aria-invalid='true'] {
+    border-color: hsl(var(--fel));
+  }
+  .falt input[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 3px hsl(var(--fel) / 0.18);
+  }
+  .falt input[readonly] {
+    background: hsl(var(--bg-soft));
+  }
+
+  .chip {
+    padding: 5px 11px;
+    border: 1px solid hsl(var(--rule));
+    border-radius: var(--r-pill);
+    background: hsl(var(--bg));
+    color: hsl(var(--ink-soft));
+    font: 500 13.5px/1.2 var(--font-sans);
+    cursor: pointer;
+    transition:
+      border-color var(--t-fast),
+      color var(--t-fast);
+  }
+  .chip:hover {
+    border-color: hsl(var(--moss));
+    color: hsl(var(--moss));
+  }
+  .chip[hidden] {
+    display: none;
+  }
+
+  .dubblett :global(p + p) {
+    margin-top: 6px;
+  }
+
+  .valfritt {
+    display: grid;
+    gap: 18px;
+    margin: 4px 0 0;
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid hsl(var(--rule-soft));
+    min-width: 0;
+  }
+  .valfritt legend {
+    padding: 0 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+  .valfritt__varfor {
+    font-size: 14px;
+    color: hsl(var(--ink-mute));
+  }
+  .valfritt[hidden] {
+    display: none;
+  }
+
+  .kryss {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .kryss input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: hsl(var(--moss));
+  }
+  .kryss label {
+    font-weight: 500;
+  }
+  #tips-enskild-info {
+    margin-top: -12px;
+  }
+  #tips-enskild-info[hidden] {
+    display: none;
+  }
+
+  /* Fällan för robotar: borta för människor och skärmläsare, men kvar i formuläret. */
+  .falla {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .offentligt {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 0;
+    font-size: 14px;
+    color: hsl(var(--ink-soft));
+  }
+  .offentligt :global(.ik) {
+    margin-top: 2px;
+    color: hsl(var(--ink-mute));
+  }
+
+  .ruta .skickfel__val {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .skickfel__val [hidden] {
+    display: none;
+  }
+
+  .skicka {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .skicka .meta {
+    margin: 0;
+  }
+  .skicka__knapp {
+    min-height: 48px;
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+  .skicka__knapp[aria-busy='true'] {
+    cursor: progress;
+    opacity: 0.85;
+  }
+  .snurra {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgb(255 255 255 / 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: snurra 0.8s linear infinite;
+  }
+  .skicka__knapp[aria-busy='true'] .snurra {
+    display: inline-block;
+  }
+  @keyframes snurra {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Tack */
+  .tack {
+    scroll-margin-top: calc(var(--huvud-h) + 16px);
+    padding: 24px;
+    border: 1px solid hsl(var(--rule));
+    border-radius: var(--r-kort);
+    background: hsl(var(--yta-kort));
+    animation: in var(--t-blad) both;
+  }
+  .tack h2 {
+    margin: 10px 0 8px;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.15;
+  }
+  .tack h2:focus {
+    outline: none;
+  }
+  .tack__marke {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: var(--r-pill);
+    background: hsl(var(--moss));
+    color: #fff;
+    font: 600 12.5px/1.4 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tack__ingress {
+    margin: 0 0 14px;
+  }
+  .lankruta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid hsl(var(--rule));
+    border-radius: var(--r-btn);
+    background: hsl(var(--bg));
+  }
+  .lankruta__url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .tack__not {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: hsl(var(--ink-mute));
+  }
+  .tack__steg-rubrik {
+    margin: 22px 0 10px;
+    font-size: 18px;
+  }
+  .steg {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+  .steg__punkt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+  .steg__punkt:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 26px;
+    bottom: 2px;
+    width: 2px;
+    background: hsl(var(--rule-soft));
+  }
+  .steg__punkt--klar:not(:last-child)::before {
+    background: hsl(var(--moss) / 0.5);
+  }
+  .steg__ikon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid hsl(var(--rule));
+    background: hsl(var(--bg));
+    color: #fff;
+  }
+  .steg__punkt--klar .steg__ikon {
+    border-color: hsl(var(--moss));
+    background: hsl(var(--moss));
+  }
+  .steg__punkt--nu .steg__ikon {
+    border-color: hsl(var(--moss));
+    box-shadow: 0 0 0 4px hsl(var(--moss) / 0.15);
+  }
+  .steg__titel {
+    margin: 1px 0 0;
+    font-weight: 600;
+    color: hsl(var(--ink));
+  }
+  .steg__text {
+    margin: 2px 0 0;
+    font-size: 14.5px;
+    color: hsl(var(--ink-mute));
+  }
+  .tack__fraga {
+    margin: 6px 0 18px;
+    font-size: 15px;
+  }
+  .tack__val {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .andra {
+    padding-top: 18px;
+    border-top: 1px solid hsl(var(--rule-soft));
+  }
+  .andra p {
+    margin: 0 0 4px;
+  }
+
+  @keyframes in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (max-width: 520px) {
+    .skicka__knapp,
+    .tack__val .knapp {
+      width: 100%;
+      justify-content: center;
+    }
+    .falt--smal input {
+      max-width: none;
+    }
+    .tack {
+      padding: 18px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tack {
+      animation: none;
+    }
+    .snurra {
+      animation-duration: 2s;
+    }
+  }
+</style>
+
+<script>
+  import {
+    faltfel,
+    formateraOrgnr,
+    githubLank,
+    hittaKand,
+    normaliseraLank,
+    orgnrLage,
+    valideraAlla,
+    FALTORDNING,
+    TOMT,
+    type Faltfel,
+    type Faltnamn,
+    type Kand,
+    type Tipsfalt,
+  } from '../lib/tipsform';
+  import { ikon } from '../lib/ikoner';
+
+  interface Mitt {
+    nummer: number;
+    url: string;
+    namn: string;
+    tid: string;
+  }
+
+  const UTKAST = 'kartan.tips.utkast';
+  const MINA = 'kartan.tips.mina';
+
+  const rot = document.getElementById('tips') as HTMLElement;
+  const form = document.getElementById('tips-form') as HTMLFormElement;
+  const repo = rot.dataset.repo ?? 'https://github.com/opensverige/ai-kartan';
+  const orgbas = rot.dataset.orgbas ?? '/organisation/';
+  let kanda: Kand[] = [];
+  try {
+    kanda = JSON.parse(rot.dataset.kanda ?? '[]') as Kand[];
+  } catch {
+    kanda = [];
+  }
+
+  const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+  const falt = (namn: Faltnamn): HTMLInputElement => $(`tips-${namn}`);
+  const enskild = $<HTMLInputElement>('tips-enskild');
+  const skicka = $<HTMLButtonElement>('tips-skicka');
+  const skickaText = $('tips-skicka-text');
+  const status = $('tips-skicka-status');
+  const sammanfattning = $('tips-sammanfattning');
+  const skickfel = $('tips-skickfel');
+  const tack = $('tips-tack');
+
+  const ETIKETT: Record<Faltnamn, string> = {
+    namn: 'Organisationens namn',
+    webbplats: 'Webbplats',
+    belagg: 'Länk till något ni byggt med AI',
+    adress: 'Besöksadress',
+    orgnr: 'Organisationsnummer',
+  };
+
+  // Ett fält visar fel först när man har lämnat det, eller försökt skicka. Därefter rättas det medan man skriver.
+  const rord = new Set<Faltnamn>();
+  let visad = performance.now();
+  let skickar = false;
+
+  function lasFalt(): Tipsfalt {
+    return {
+      namn: falt('namn').value,
+      webbplats: falt('webbplats').value,
+      belagg: falt('belagg').value,
+      adress: falt('adress').value,
+      orgnr: falt('orgnr').value,
+      enskild: enskild.checked,
+    };
+  }
+
+  function visaFel(namn: Faltnamn, text: string): void {
+    const input = falt(namn);
+    const fel = $(`tips-${namn}-fel`);
+    input.setAttribute('aria-invalid', text ? 'true' : 'false');
+    if (text) {
+      fel.innerHTML = `${ikon('varning', 15)}<span></span>`;
+      (fel.querySelector('span') as HTMLElement).textContent = text;
+      fel.hidden = false;
+    } else {
+      fel.hidden = true;
+      fel.textContent = '';
+    }
+  }
+
+  function provaFalt(namn: Faltnamn): string {
+    const text = faltfel(namn, lasFalt());
+    visaFel(namn, rord.has(namn) ? text : '');
+    return text;
+  }
+
+  /** Visar vilken adress som läses, när länken går att läsa. */
+  function visaLank(namn: 'webbplats' | 'belagg'): void {
+    const ok = $(`tips-${namn}-ok`);
+    const lank = normaliseraLank(falt(namn).value);
+    if (lank && !faltfel(namn, lasFalt())) {
+      ok.innerHTML = `${ikon('bock', 15)}<span></span>`;
+      (ok.querySelector('span') as HTMLElement).textContent = namn === 'webbplats' ? `Vi läser ${lank}` : `Vi öppnar ${lank}`;
+      ok.hidden = false;
+    } else {
+      ok.hidden = true;
+    }
+  }
+
+  function visaSamma(): void {
+    const webb = normaliseraLank(falt('webbplats').value);
+    $('tips-samma').hidden = !webb || normaliseraLank(falt('belagg').value) === webb;
+  }
+
+  function visaDubblett(): void {
+    const ruta = $('tips-dubblett');
+    const f = lasFalt();
+    const kand = f.namn.trim() || f.webbplats.trim() ? hittaKand(f.namn, f.webbplats, kanda) : null;
+    if (!kand) {
+      ruta.hidden = true;
+      ruta.textContent = '';
+      return;
+    }
+    ruta.innerHTML = '';
+    const rubrik = document.createElement('p');
+    rubrik.className = 'ruta__rubrik';
+    rubrik.innerHTML = ikon('varning', 18);
+    rubrik.append(` ${kand.n} finns redan på kartan`);
+    const text = document.createElement('p');
+    const lank = document.createElement('a');
+    lank.href = `${orgbas}${kand.id}`;
+    lank.textContent = 'Se posten';
+    text.append(lank, '. Är något fel där? Längst ned på sidan finns Rätta. Gäller tipset en annan organisation går det bra att skicka ändå.');
+    ruta.append(rubrik, text);
+    ruta.hidden = false;
+  }
+
+  function visaEnskild(): void {
+    const ar = enskild.checked;
+    $('tips-valfritt').hidden = ar;
+    $('tips-enskild-info').hidden = !ar;
+    if (ar) {
+      falt('adress').value = '';
+      falt('orgnr').value = '';
+      visaFel('adress', '');
+      visaFel('orgnr', '');
+    }
+  }
+
+  function sparaUtkast(): void {
+    try {
+      sessionStorage.setItem(UTKAST, JSON.stringify(lasFalt()));
+    } catch {
+      // Privat läge eller full lagring: utkastet sparas inte, formuläret fungerar ändå.
+    }
+  }
+
+  function lasUtkast(): void {
+    try {
+      const u = JSON.parse(sessionStorage.getItem(UTKAST) ?? 'null') as Partial<Tipsfalt> | null;
+      if (!u) return;
+      for (const namn of FALTORDNING) if (typeof u[namn] === 'string') falt(namn).value = u[namn] as string;
+      enskild.checked = u.enskild === true;
+    } catch {
+      // Ett trasigt utkast ignoreras.
+    }
+  }
+
+  function lasMina(): Mitt[] {
+    try {
+      const v = JSON.parse(localStorage.getItem(MINA) ?? '[]') as Mitt[];
+      return Array.isArray(v) ? v.filter((m) => typeof m.url === 'string' && m.url.startsWith('https://github.com/')) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function visaMina(): void {
+    const mina = lasMina();
+    const lista = $('tips-mina-lista');
+    lista.innerHTML = '';
+    for (const m of mina) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = m.url;
+      a.rel = 'noopener';
+      a.textContent = `#${m.nummer} ${m.namn}`;
+      const tid = document.createElement('span');
+      tid.className = 'meta';
+      tid.textContent = `skickat ${new Date(m.tid).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })}`;
+      li.append(a, tid);
+      lista.append(li);
+    }
+    $('tips-mina').hidden = mina.length === 0;
+  }
+
+  function sparaMitt(m: Mitt): void {
+    try {
+      localStorage.setItem(MINA, JSON.stringify([m, ...lasMina().filter((x) => x.url !== m.url)].slice(0, 10)));
+    } catch {
+      // Utan lagring syns länken bara på tack-sidan.
+    }
+  }
+
+  function visaSammanfattning(fel: Faltfel): void {
+    const lista = $('tips-sammanfattning-lista');
+    lista.innerHTML = '';
+    const namn = FALTORDNING.filter((n) => fel[n]);
+    for (const n of namn) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#tips-${n}`;
+      a.textContent = `${ETIKETT[n]}: ${fel[n]}`;
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        falt(n).focus();
+      });
+      li.append(a);
+      lista.append(li);
+    }
+    $('tips-sammanfattning-rubrik').textContent = namn.length === 1 ? 'Rätta en sak först' : `Rätta ${namn.length} saker först`;
+    sammanfattning.hidden = namn.length === 0;
+  }
+
+  function lage(busy: boolean): void {
+    skickar = busy;
+    skicka.setAttribute('aria-busy', String(busy));
+    skicka.disabled = busy;
+    skickaText.textContent = busy ? 'Skickar' : 'Skicka tipset';
+    status.textContent = busy ? 'Skapar ärendet på GitHub.' : 'Du får en länk till ärendet direkt.';
+    for (const namn of FALTORDNING) falt(namn).readOnly = busy;
+    enskild.disabled = busy;
+  }
+
+  const BESKED: Record<string, [string, string]> = {
+    'for-manga': ['Många tips härifrån på kort tid', 'Vänta en timme och försök igen. Ditt tips är kvar här.'],
+    'for-manga-idag': ['Formuläret har tagit emot många tips i dag', 'Försök igen i morgon, eller skicka via GitHub. Ditt tips är kvar här.'],
+    stangt: ['Formuläret tar inte emot tips just nu', 'Skicka via GitHub, eller skriv i Discord. Ditt tips är kvar här.'],
+    github: ['Det gick inte att skapa ärendet', 'GitHub svarade inte som det skulle. Försök igen om en stund. Ditt tips är kvar här.'],
+    natet: ['Tipset kom inte fram', 'Kolla anslutningen och försök igen. Ditt tips är kvar här.'],
+    stoppat: ['Tipset stoppades', 'Det såg ut att skickas av en robot. Vänta några sekunder och försök igen.'],
+    okant: ['Något gick fel', 'Försök igen, eller skicka via GitHub. Ditt tips är kvar här.'],
+  };
+
+  function visaSkickfel(sort: string): void {
+    const [rubrik, text] = BESKED[sort] ?? BESKED.okant;
+    $('tips-skickfel-rubrik').textContent = rubrik;
+    $('tips-skickfel-text').textContent = text;
+    $<HTMLAnchorElement>('tips-via-github').href = githubLank(repo, lasFalt());
+    $('tips-igen').hidden = sort === 'stangt' || sort === 'for-manga-idag';
+    skickfel.hidden = false;
+    skickfel.focus();
+  }
+
+  function visaTack(nummer: number, url: string, namn: string): void {
+    $('tips-tack-nummer').textContent = `#${nummer}`;
+    const lank = $<HTMLAnchorElement>('tips-tack-url');
+    lank.href = url;
+    lank.textContent = url.replace(/^https:\/\//, '');
+    $<HTMLAnchorElement>('tips-tack-oppna').href = url;
+    form.hidden = true;
+    tack.hidden = false;
+    sparaMitt({ nummer, url, namn, tid: new Date().toISOString() });
+    visaMina();
+    tack.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    $('tips-tack-rubrik').focus({ preventScroll: true });
+  }
+
+  async function skickaTips(): Promise<void> {
+    if (skickar) return;
+    skickfel.hidden = true;
+    for (const namn of FALTORDNING) rord.add(namn);
+    const f = lasFalt();
+    const fel = valideraAlla(f);
+    for (const namn of FALTORDNING) visaFel(namn, fel[namn] ?? '');
+    visaSammanfattning(fel);
+    if (Object.keys(fel).length) {
+      sammanfattning.focus();
+      return;
+    }
+    if (!navigator.onLine) {
+      visaSkickfel('natet');
+      return;
+    }
+    lage(true);
+    const avbryt = new AbortController();
+    const klocka = setTimeout(() => avbryt.abort(), 25000);
+    try {
+      const svar = await fetch('/api/tips', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ falt: f, hp: $<HTMLInputElement>('tips-hemsida2').value, ms: Math.round(performance.now() - visad) }),
+        signal: avbryt.signal,
+      });
+      const kropp = (await svar.json().catch(() => ({}))) as { nummer?: number; url?: string; fel?: string; falt?: Faltfel };
+      if (svar.status === 201 && kropp.nummer && kropp.url) {
+        try {
+          sessionStorage.removeItem(UTKAST);
+        } catch {
+          // Inget att städa.
+        }
+        visaTack(kropp.nummer, kropp.url, f.namn.trim());
+        return;
+      }
+      if (svar.status === 422 && kropp.falt) {
+        for (const namn of FALTORDNING) visaFel(namn, kropp.falt[namn] ?? '');
+        visaSammanfattning(kropp.falt);
+        sammanfattning.focus();
+        return;
+      }
+      visaSkickfel(kropp.fel ?? (svar.status === 404 ? 'stangt' : 'okant'));
+    } catch {
+      visaSkickfel('natet');
+    } finally {
+      clearTimeout(klocka);
+      lage(false);
+    }
+  }
+
+  function borjaOm(): void {
+    for (const namn of FALTORDNING) {
+      falt(namn).value = TOMT[namn];
+      visaFel(namn, '');
+    }
+    enskild.checked = false;
+    rord.clear();
+    visaEnskild();
+    visaLank('webbplats');
+    visaLank('belagg');
+    visaSamma();
+    visaDubblett();
+    sammanfattning.hidden = true;
+    skickfel.hidden = true;
+    tack.hidden = true;
+    form.hidden = false;
+    visad = performance.now();
+    falt('namn').focus();
+  }
+
+  for (const namn of FALTORDNING) {
+    const input = falt(namn);
+    input.addEventListener('blur', () => {
+      if (input.value.trim()) rord.add(namn);
+      if (namn === 'orgnr' && orgnrLage(input.value) === 'ok') input.value = formateraOrgnr(input.value);
+      provaFalt(namn);
+      if (namn === 'webbplats' || namn === 'belagg') visaLank(namn);
+      if (namn === 'namn' || namn === 'webbplats') visaDubblett();
+      visaSamma();
+    });
+    input.addEventListener('input', () => {
+      if (rord.has(namn)) provaFalt(namn);
+      if ((namn === 'webbplats' || namn === 'belagg') && !$(`tips-${namn}-ok`).hidden) visaLank(namn);
+      if (!sammanfattning.hidden) visaSammanfattning(valideraAlla(lasFalt()));
+      sparaUtkast();
+    });
+  }
+
+  $('tips-samma').addEventListener('click', () => {
+    const webb = normaliseraLank(falt('webbplats').value);
+    if (!webb) return;
+    falt('belagg').value = webb;
+    rord.add('belagg');
+    provaFalt('belagg');
+    visaLank('belagg');
+    visaSamma();
+    sparaUtkast();
+    falt('belagg').focus();
+  });
+
+  enskild.addEventListener('change', () => {
+    visaEnskild();
+    sparaUtkast();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void skickaTips();
+  });
+  $('tips-igen').addEventListener('click', () => void skickaTips());
+  $('tips-en-till').addEventListener('click', borjaOm);
+
+  $('tips-kopiera').addEventListener('click', async () => {
+    const knapp = $<HTMLButtonElement>('tips-kopiera');
+    const etikett = knapp.querySelector('span') as HTMLElement;
+    try {
+      await navigator.clipboard.writeText($<HTMLAnchorElement>('tips-tack-url').href);
+      etikett.textContent = 'Kopierad';
+    } catch {
+      etikett.textContent = 'Markera och kopiera';
+    }
+    setTimeout(() => (etikett.textContent = 'Kopiera'), 2500);
+  });
+
+  lasUtkast();
+  visaEnskild();
+  for (const namn of FALTORDNING) if (falt(namn).value.trim()) rord.add(namn);
+  visaLank('webbplats');
+  visaLank('belagg');
+  visaSamma();
+  visaDubblett();
+  visaMina();
+  form.hidden = false;
+</script>
