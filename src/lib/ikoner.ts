@@ -39,6 +39,7 @@ const BANOR = {
   mer: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   klar: '<path d="M20 6 9 17l-5-5"/>',
   kopiera: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  varning: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
 } as const;
 
 export type IkonNamn = keyof typeof BANOR;
