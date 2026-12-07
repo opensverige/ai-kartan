@@ -36,6 +36,16 @@ import { url, SAJT } from '../lib/data';
     <li>Berget AI finns också på kartan. Föreningen köper tjänsten, men det är ingen rekommendation. Bergets post behandlas som alla andras.</li>
   </ul>
 
+  <h2 id="tipsa">När du tipsar via formuläret</h2>
+  <ul>
+    <li>Formuläret <a href={url('/lagg-till')}>Lägg till en organisation</a> blir ett öppet ärende på GitHub, i repot <a href={SAJT.repo} rel="noopener">opensverige/ai-kartan</a>. Allt du skriver i fälten blir synligt för alla där. Det skapas av föreningens GitHub-app, inte av dig, och kräver inget konto.</li>
+    <li>Formuläret frågar efter organisationens namn, webbplats, en länk, och om du vill en besöksadress och ett organisationsnummer. Inget om dig. Skriv inga namn på personer, e-postadresser eller telefonnummer.</li>
+    <li>Kryssar du i att det gäller en enskild firma skickas varken adress eller nummer med. Ser ett nummer ut som ett personnummer tas det inte emot.</li>
+    <li>Vår server håller din IP-adress i minnet i högst en timme, för att stoppa massutskick. Vi sparar den inte och skickar den inte till GitHub. Vercel, som driver sajten, ser den som vid alla besök. Loggen har bara utfallet och hur lång tid det tog, aldrig det du skrev.</li>
+    <li>Det du har fyllt i sparas i webbläsaren tills fliken stängs, så att inget försvinner om sidan laddas om. Länkarna till dina tips sparas i webbläsaren, så att du hittar dem igen. Inget av det lämnar din dator, och det är inga kakor.</li>
+    <li>Vill du få ett ärende borttaget, skriv i <a href={SAJT.discord} rel="noopener">Discord</a> eller i ärendet. Vi tar bort det, utan diskussion.</li>
+  </ul>
+
   <h2 id="datan">Vad datasetet innehåller</h2>
   <ul>
     <li>Uppgifter på organisationsnivå: namn, organisationsnummer, säte på kommunnivå, vad organisationen bygger, publika länkar.</li>

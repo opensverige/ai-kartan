@@ -1,6 +1,6 @@
-# Det korta formuläret: tre fält, sedan skriver kartan posten. Tas emot av .github/workflows/tips.yml.
+# Det korta formuläret: tre fält och två valfria, sedan skriver kartan posten. Tas emot av .github/workflows/tips.yml.
 # Siffran först i filnamnet gör att mallen hamnar överst när någon väljer ärendetyp på GitHub.
-# Rubrikerna läses av scripts/lib/tips.mjs. Ändras en rubrik här måste den ändras där också.
+# Rubrikerna läses av scripts/lib/tips.mjs och skrivs av formuläret på sajten, src/lib/tipsform.ts. Ändras en rubrik här måste den ändras där också.
 name: Lägg till en organisation
 description: Tre fält. Vi skriver posten och svarar här i ärendet.
 title: "Lägg till: "
@@ -35,6 +35,12 @@ body:
       placeholder: https://exempelbolaget.se/produkt
     validations:
       required: true
+  - type: input
+    id: adress
+    attributes:
+      label: Besöksadress (valfritt)
+      description: Kontorets adress, som den står på er webbplats. Den ger en exakt nål på kartan. Skriv aldrig en hemadress, och lämna fältet tomt för en enskild firma.
+      placeholder: Storgatan 1, Helsingborg
   - type: input
     id: organisationsnummer
     attributes:

@@ -61,4 +61,5 @@ node scripts/andringar.mjs --skriv-ut   # se vad som ändrats
 | `scripts/lib/granskning.mjs` | Granskningslistan som en människa bockar av på varje pull request med organisationer |
 | `scripts/lib/granskningskorning.mjs` | Körningen som läser pull requesten, skriver listan och sätter läget |
 | `scripts/lib/granskningsgit.mjs` | Räknar med git ut vad pull requesten skulle ändra i main om den slogs ihop nu |
+| `api/tips.ts`, `src/lib/tipsform.ts` | Formuläret på /lagg-till: gör ett tips till ett ärende via en GitHub-app, se `docs/tips-formular.md` |
 | `.github/workflows/` | Validering, granskning mot kriterierna, historik, färskhet, länkkoll, ärende till PR, Pages |
