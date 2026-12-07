@@ -56,6 +56,20 @@ test('rubrikerna, valen och etiketten är mallarnas, i samma ordning', () => {
   assert.equal(b.title, TITELPREFIX.bort);
 });
 
+test('samma fält är obligatoriska som i mallarna', () => {
+  // Mallens nyckel heter organisation, formulärets id. Bekräftelsen i borttagningen är en kryssruta.
+  const formfalt = (lage, nyckel) => (nyckel === 'organisation' ? 'id' : lage === 'bort' && nyckel === 'roll' ? 'bekraftar' : nyckel);
+  for (const [lage, rubriker, giltig] of [['ratta', RATTA_RUBRIK, ratta], ['bort', BORT_RUBRIK, bort]]) {
+    for (const block of falten(mall(MALL[lage]))) {
+      const nyckel = Object.keys(rubriker).find((k) => rubriker[k] === block.attributes.label);
+      const namn = formfalt(lage, nyckel);
+      const tomt = { ...giltig, [namn]: typeof giltig[namn] === 'boolean' ? false : '' };
+      const kravs = block.validations?.required === true;
+      assert.equal(namn in valideraRatta(tomt), kravs, `${lage}: ${block.attributes.label}`);
+    }
+  }
+});
+
 test('ärendet läses som ett ifyllt formulär från GitHub, med samma rubriker som mallen', () => {
   const r = rensaRatta({ ...ratta, nuvarande: 'En gammal text.', roll: ROLLVAL[0] });
   const f = parsa(arendetext(r));
