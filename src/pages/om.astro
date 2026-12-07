@@ -51,7 +51,7 @@ const antal = hamtaData().statistik.antal;
   </div>
 
   <h2 id="idag">{antal} organisationer, inget rankas</h2>
-  <p>I dag finns {antal} organisationer med. Saknas någon kan du <a href={url('/bidra')}>föreslå den</a>. Ingen betalar för att synas.</p>
+  <p>I dag finns {antal} organisationer med. Saknas någon kan du <a href={url('/lagg-till')}>föreslå den</a>, utan konto. Ingen betalar för att synas.</p>
 
   <h2 id="kriterier">Tre kriterier, ingen ansökan</h2>
   <ul>
@@ -76,7 +76,7 @@ const antal = hamtaData().statistik.antal;
   <h2 id="vem">OpenSverige driver kartan ideellt</h2>
   <p><a href={SAJT.opensverige} rel="noopener">OpenSverige</a> är en registrerad ideell förening. Inte ett företag och inte statlig. Vi talar inte för Sverige.</p>
   <p>Fråga kartan tolkar frågor med en öppen språkmodell hos Berget AI, med Nebius som reserv. Föreningen betalar för tjänsten. Det är ett inköp, ingen rekommendation, och Bergets post på kartan behandlas som alla andras. <a href={url('/integritet#fraga')}>Vad som skickas</a>.</p>
-  <p>Föreslå en organisation via Discord eller GitHub. Båda kräver konto. Vill du rätta något eller tas bort? <a href={url('/bidra')}>Skriv till oss</a>, så svarar vi inom 14 dagar.</p>
+  <p>Vill du föreslå en organisation, rätta något eller tas bort? Alla vägar in finns på <a href={url('/bidra')}>Bidra</a>. Snabbast är <a href={SAJT.discord} rel="noopener">#{SAJT.discordKanal.namn}</a> på Discord. Vi svarar inom 14 dagar.</p>
 
   <h2>Mer, om du vill</h2>
   <details class="dragspel" id="principer">
@@ -141,7 +141,7 @@ const antal = hamtaData().statistik.antal;
 
   <p class="rad mt-3">
     <a class="knapp" href={url('/')}>Till kartan</a>
-    <a class="knapp knapp--ghost" href={url('/bidra')}>Föreslå en organisation</a>
+    <a class="knapp knapp--ghost" href={url('/lagg-till')}>Föreslå en organisation</a>
   </p>
 </Sida>
 

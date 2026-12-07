@@ -2,11 +2,9 @@
 // Sidan ska gå att skumma: vägarna in överst, vad man skickar i tre rader,
 // och allt annat i fällbara avsnitt för den som vill veta mer.
 import Sida from '../layouts/Sida.astro';
+import VagarIn from '../components/VagarIn.astro';
 import { url, SAJT } from '../lib/data';
-const nyUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
 const helPostUrl = `${SAJT.repo}/issues/new?template=ny-organisation.yml`;
-const rattaUrl = `${SAJT.repo}/issues/new?template=rattelse.yml`;
-const bortUrl = `${SAJT.repo}/issues/new?template=borttagning.yml`;
 const mallUrl = `${SAJT.repo}/blob/main/data/MALL.yaml`;
 const nyFilUrl = `${SAJT.repo}/new/main/data/organisationer`;
 ---
@@ -15,35 +13,11 @@ const nyFilUrl = `${SAJT.repo}/new/main/data/organisationer`;
   titel="Lägg till, rätta eller ta bort"
   kicker="Bidra"
   ingress="Kartan drivs ideellt av föreningen OpenSverige. Inget kostar. Skriv till oss, så gör vi resten."
-  beskrivning="Lägg till, rätta eller ta bort en organisation på AI-kartan, via Discord eller GitHub. Kartan drivs ideellt av föreningen OpenSverige."
+  beskrivning="Lägg till, rätta eller ta bort en organisation på AI-kartan, via Discord, GitHub eller ett formulär utan konto. Kartan drivs ideellt av föreningen OpenSverige."
   stig="/bidra"
 >
   <h2 id="vagar">Så når du oss</h2>
-  <ul class="vagar">
-    <li class="kort vag" id="formular-vag">
-      <p class="kicker">Enklast · inget konto</p>
-      <h3>Formulär</h3>
-      <p>Tre fält här på sajten. Du får en länk och följer ärendet där.</p>
-      <a class="knapp knapp--liten" href={url('/lagg-till')}>Lägg till en organisation</a>
-    </li>
-    <li class="kort vag" id="discord">
-      <p class="kicker">Kräver Discord-konto</p>
-      <h3>Discord</h3>
-      <p>Gå med och skriv i <a class="kanal" href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a>.</p>
-      <a class="knapp knapp--ghost knapp--liten" href={SAJT.discord} rel="noopener">Gå med i Discord</a>
-    </li>
-    <li class="kort vag">
-      <p class="kicker">Kräver GitHub-konto</p>
-      <h3>GitHub</h3>
-      <p>Ett öppet ärende som du kan följa. Här går det också att <a href={rattaUrl} rel="noopener">rätta</a> och <a href={bortUrl} rel="noopener">ta bort</a>.</p>
-      <a class="knapp knapp--ghost knapp--liten" href={nyUrl} rel="noopener">Lägg till via GitHub</a>
-    </li>
-    <li class="kort kort--mjuk vag vag--snart">
-      <p class="kicker">Kommer snart</p>
-      <h3>E-post</h3>
-      <p>Utan konto.</p>
-    </li>
-  </ul>
+  <VagarIn form="kort" snart />
 
   <h2 id="formular">Det här behöver vi</h2>
   <ul class="uppgifter">
@@ -110,34 +84,6 @@ evidence:
 </Sida>
 
 <style>
-  .vagar {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
-    margin: 0 0 16px;
-    padding: 0;
-    list-style: none;
-  }
-  .vag {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .vag h3,
-  .vag p {
-    margin: 0;
-  }
-  .vag .knapp {
-    margin-top: auto;
-  }
-  .vag--snart {
-    border-style: dashed;
-    color: hsl(var(--ink-mute));
-  }
-  .vag--snart h3 {
-    color: hsl(var(--ink-mute));
-  }
   .uppgifter {
     display: grid;
     gap: 8px;

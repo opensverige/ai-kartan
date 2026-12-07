@@ -1,0 +1,124 @@
+---
+// Vägarna in till kartan, i samma ordning överallt: Discord går snabbast, formuläret kräver inget
+// konto, och på GitHub tas ärenden och pull requests emot. Kanallänken till #infra-intag fungerar
+// bara för den som redan är med på servern. Därför går Discord alltid också att nå via inbjudan.
+// Formuläret tar bara emot tillägg. Rättelser och borttagningar går via Discord och GitHub.
+import { SAJT, url } from '../lib/data';
+import { ikon, logga } from '../lib/ikoner';
+
+interface Props {
+  /** kort: ett kort per väg, för Bidra. rad: några korta meningar, för andra sidor. */
+  form?: 'kort' | 'rad';
+  /** Det som står före vägarna i radformen. Tom sträng ger ingen inledning. */
+  fraga?: string;
+  /** Sidan är själv formuläret. Då pekar formulärvägen nedåt i stället för till /lagg-till. */
+  harFormular?: boolean;
+  /** Visar också vägen som inte finns än, e-post. Bara på Bidra. */
+  snart?: boolean;
+  /** Radformen i en ruta, överst på en sida. */
+  ruta?: boolean;
+  class?: string;
+}
+const { form = 'rad', fraga = 'Saknas någon?', harFormular = false, snart = false, ruta = false, class: klass } = Astro.props;
+
+const arendeUrl = `${SAJT.repo}/issues/new/choose`;
+const rattaUrl = `${SAJT.repo}/issues/new?template=rattelse.yml`;
+const bortUrl = `${SAJT.repo}/issues/new?template=borttagning.yml`;
+// Hur en pull request går till, för data och för kod.
+const prUrl = `${SAJT.repo}/blob/main/CONTRIBUTING.md`;
+const formularUrl = url('/lagg-till');
+const kanal = `#${SAJT.discordKanal.namn}`;
+---
+
+{form === 'kort' ? (
+  <ul class:list={['vagar', klass]}>
+    <li class="kort vag" id="discord">
+      <p class="kicker">Snabbast</p>
+      <h3 class="vag__namn"><Fragment set:html={logga('discord', 20)} />Discord</h3>
+      <p>Skriv i <a class="kanal" href={SAJT.discordKanal.url} rel="noopener">{kanal}</a>. Är du inte med på servern, gå med först.</p>
+      <a class="knapp knapp--liten" href={SAJT.discord} rel="noopener">Gå med i Discord<Fragment set:html={ikon('ut', 14)} /></a>
+    </li>
+    <li class="kort vag" id="formular-vag">
+      <p class="kicker">Inget konto</p>
+      <h3 class="vag__namn"><Fragment set:html={ikon('plus', 20)} />Formulär</h3>
+      <p>Tre fält här på sajten. Du får en länk och följer ärendet där.</p>
+      {harFormular ? (
+        <p class="meta">Formuläret står nedanför.</p>
+      ) : (
+        <a class="knapp knapp--ghost knapp--liten" href={formularUrl}>Lägg till en organisation</a>
+      )}
+    </li>
+    <li class="kort vag" id="github">
+      <p class="kicker">För förbättringar</p>
+      <h3 class="vag__namn"><Fragment set:html={logga('github', 20)} />GitHub</h3>
+      <p>Ett öppet ärende för att lägga till, <a href={rattaUrl} rel="noopener">rätta</a> eller <a href={bortUrl} rel="noopener">ta bort</a>. Eller förbättra kartan med en <a href={prUrl} rel="noopener">pull request</a>.</p>
+      <a class="knapp knapp--ghost knapp--liten" href={arendeUrl} rel="noopener">Öppna ett ärende<Fragment set:html={ikon('ut', 14)} /></a>
+    </li>
+    {snart && (
+      <li class="kort kort--mjuk vag vag--snart">
+        <p class="kicker">Kommer snart</p>
+        <h3 class="vag__namn"><Fragment set:html={ikon('brev', 20)} />E-post</h3>
+        <p>Rätta och ta bort utan konto.</p>
+      </li>
+    )}
+  </ul>
+) : (
+  <p class:list={['vagarin', { 'vagarin--ruta': ruta }, klass]}>
+    {fraga && <strong class="vagarin__fraga">{fraga}</strong>}
+    {' '}Snabbast är <a href={SAJT.discord} rel="noopener">{kanal} på Discord</a>.
+    {' '}Inget konto?{' '}
+    {harFormular ? <span>Fyll i formuläret här nedanför.</span> : <span>Använd <a href={formularUrl}>formuläret</a>.</span>}
+    {' '}Har du GitHub, öppna ett <a href={arendeUrl} rel="noopener">ärende</a> eller en <a href={prUrl} rel="noopener">pull request</a>.
+  </p>
+)}
+
+<style>
+  .vagar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .vag {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .vag h3,
+  .vag p {
+    margin: 0;
+  }
+  .vag__namn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vag .knapp {
+    margin-top: auto;
+  }
+  .vag--snart {
+    border-style: dashed;
+    color: hsl(var(--ink-mute));
+  }
+  .vag--snart h3 {
+    color: hsl(var(--ink-mute));
+  }
+  .vagarin {
+    margin: 0;
+  }
+  .vagarin__fraga {
+    color: hsl(var(--ink));
+    font-weight: 600;
+  }
+  .vagarin--ruta {
+    padding: 12px 16px;
+    border: 1px solid hsl(var(--kant));
+    border-radius: var(--r-kort);
+    background: hsl(var(--yta-kort));
+    font-size: 15px;
+    line-height: 1.55;
+  }
+</style>

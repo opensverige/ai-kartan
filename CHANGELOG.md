@@ -2,6 +2,10 @@
 
 Kodens och funktionernas historik. Dataändringar loggas separat och automatiskt i `history/changelog.json` och på sajten under Ändringar. Samma rader som här finns maskinläsbart i `history/bygglogg.json`.
 
+## 2026-12-07
+
+- Vägarna in syns överallt där man kan lägga till en organisation. Discord står först, eftersom #infra-intag går snabbast. Sedan formuläret, för den som inte har något konto. Sist GitHub, för ärenden och pull requests, också med förbättringar av kartan. Samma vägar i samma ordning står på Bidra, överst på Lägg till, under listan på kartan, på platssidorna och i sidfoten. Discord länkas via inbjudan, eftersom kanallänken bara fungerar för den som redan är med. I telefon syns Lägg till som en ikon i sidhuvudet och överst i menyn. Om säger inte längre att alla vägar kräver konto. Vägarna ligger i `src/components/VagarIn.astro`.
+
 ## 2026-12-05
 
 - Formulär utan konto. Sidan Lägg till tar emot tips från den som inte har GitHub eller Discord. Tre fält krävs: namn, webbplats och en länk till något byggt med AI. Besöksadress och organisationsnummer är valfria, och adressen ger en exakt nål. Fälten prövas medan man skriver, med samma regler som servern: webbadresser, organisationsnummer med kontrollsiffra, personnummer som stoppas, och en varning när organisationen redan finns på kartan. Tipset blir ett öppet ärende som en GitHub-app skapar, och tacksidan ger länken till det och säger vad som händer sedan. Formuläret har ett tak per adress och per dygn och en fälla för robotar. Ärendemallen på GitHub har fått samma fält för adress. Knappen Lägg till i sidhuvudet och länkarna på kartan går hit. Reglerna ligger i `src/lib/tipsform.ts`, uppsättningen av appen i `docs/tips-formular.md`.

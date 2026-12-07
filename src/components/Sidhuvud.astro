@@ -74,9 +74,9 @@ function aktiv(href: string): boolean {
     </div>
 
     <div class="sidhuvud__hoger">
-      <a class="hknapp hknapp--mork" href={url('/lagg-till')}>
+      <a class="hknapp hknapp--mork" href={url('/lagg-till')} title="Lägg till en organisation">
         <Fragment set:html={ikon('plus', 17)} />
-        Lägg till
+        <span class="hknapp__text">Lägg till</span>
       </a>
       <details class="meny">
         <summary class="hknapp hknapp--ikon" aria-label="Meny">
@@ -88,6 +88,9 @@ function aktiv(href: string): boolean {
               <a href={url(v.href)} aria-current={aktiv(v.href) ? 'page' : undefined}>{v.text}</a>
             </li>
           ))}
+          <li class="meny__vy">
+            <a href={url('/lagg-till')} aria-current={aktiv('/lagg-till') ? 'page' : undefined}>Lägg till en organisation</a>
+          </li>
           {lankar.map((l) => (
             <li>
               <a href={url(l.href)} aria-current={aktiv(l.href) ? 'page' : undefined}>{l.text}</a>
@@ -464,9 +467,23 @@ function aktiv(href: string): boolean {
     }
     .marke__text,
     .vyval,
-    .hknapp--mork,
     .sok__kbd {
       display: none;
+    }
+    /* På smal skärm blir Lägg till en ikon. Texten finns kvar för skärmläsare. */
+    .hknapp--mork {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+    .hknapp__text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .meny__vy {
       display: block;

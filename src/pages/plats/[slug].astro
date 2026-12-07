@@ -2,6 +2,7 @@
 import Bas from '../../layouts/Bas.astro';
 import OrgKort from '../../components/OrgKort.astro';
 import Platsfragor from '../../components/Platsfragor.astro';
+import VagarIn from '../../components/VagarIn.astro';
 import { hamtaData, hamtaPlatsamnen, amnesstig, platsfragedata, url, absolutUrl } from '../../lib/data';
 import { brodsmulor } from '../../lib/meta';
 import { antal } from '../../lib/text';
@@ -76,7 +77,8 @@ const jsonLd = [
     <div class="rutnat">
       {plats.organisationer.map((o) => <OrgKort org={o} visaPlats={false} />)}
     </div>
-    <p class="meta mt-3">Saknas någon? <a href={url('/bidra')}>Lägg till en organisation.</a> Alla data: <a href={url('/data')}>CC BY 4.0</a>.</p>
+    <VagarIn class="meta mt-3" />
+    <p class="meta">Alla data: <a href={url('/data')}>CC BY 4.0</a>.</p>
   </section>
 </Bas>
 
