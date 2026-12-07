@@ -31,6 +31,8 @@ const beskrivning = metabeskrivning(`${typOchPlats ? `${typOchPlats}: ` : ''}${o
 
 const rattelseUrl = `${SAJT.repo}/issues/new?template=rattelse.yml&title=${encodeURIComponent(`Rättelse: ${org.name.value}`)}&organisation=${encodeURIComponent(org.id)}`;
 const borttagningUrl = `${SAJT.repo}/issues/new?template=borttagning.yml&title=${encodeURIComponent(`Borttagning: ${org.name.value}`)}&organisation=${encodeURIComponent(org.id)}`;
+// Formuläret på sajten, utan konto. Det öppnar med posten vald, och &lage=bort väljer Ta bort.
+const formularUrl = url(`/ratta?id=${encodeURIComponent(org.id)}`);
 const redigeraUrl = `${SAJT.repo}/edit/main/data/organisationer/${org.id}.yaml`;
 const kallkodUrl = `${SAJT.repo}/blob/main/data/organisationer/${org.id}.yaml`;
 
@@ -162,10 +164,11 @@ const citat = `OpenSverige AI-kartan, ”${org.name.value}”, hämtad ${idag}, 
       </div>
       <div>
         <h2 id="ratta">Rätta eller ta bort</h2>
-        <p class="lasbredd">Fel? Skriv i <a class="kanal" href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a> på Discord eller öppna ett ärende på GitHub. Länka en källa. Vi svarar inom 14 dagar.</p>
-        {/* Tjänstens logga före texten och en pil efter: knapparna leder bort från kartan. */}
+        <p class="lasbredd">Fel, eller ska posten bort? Använd formuläret, skriv i <a class="kanal" href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a> på Discord eller öppna ett ärende på GitHub. Länka en källa. Vi svarar inom 14 dagar.</p>
+        {/* Formuläret stannar på kartan. Tjänstens logga före texten och en pil efter: de knapparna leder bort. */}
         <p class="rad">
-          <a class="knapp knapp--liten" href={SAJT.discord} rel="noopener">
+          <a class="knapp knapp--liten" href={formularUrl}>Rätta eller ta bort</a>
+          <a class="knapp knapp--ghost knapp--liten" href={SAJT.discord} rel="noopener">
             <Fragment set:html={logga('discord', 16)} />Gå med i Discord<Fragment set:html={ikon('ut', 14)} />
           </a>
           <a class="knapp knapp--ghost knapp--liten" href={rattelseUrl} rel="noopener">
@@ -176,7 +179,7 @@ const citat = `OpenSverige AI-kartan, ”${org.name.value}”, hämtad ${idag}, 
           </a>
         </p>
         <p class="meta">
-          Båda vägarna kräver konto. E-post kommer. <a href={url('/bidra#varfor')}>Varför?</a><br />
+          Formuläret kräver inget konto. Allt blir ett öppet ärende på GitHub. <a href={url('/bidra#varfor')}>Varför?</a><br />
           Källfil: <a href={kallkodUrl} rel="noopener">data/organisationer/{org.id}.yaml</a> · <a href={redigeraUrl} rel="noopener">redigera på GitHub</a>
         </p>
       </div>
