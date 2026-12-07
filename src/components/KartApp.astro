@@ -7,6 +7,7 @@ import Filterrad from './Filterrad.astro';
 import Fragerad from './Fragerad.astro';
 import Veckopuls from './Veckopuls.astro';
 import Fraga from './Fraga.astro';
+import VagarIn from './VagarIn.astro';
 import { hamtaData, tillKartpost, typikoner, url, formateraDatum, SAJT, etiketter as byggEtiketter } from '../lib/data';
 import { medVersion } from '../lib/meta';
 import { ikon } from '../lib/ikoner';
@@ -152,7 +153,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
         ))}
       </ol>
 
-      <p class="lista__saknas">Saknas någon? <a href={url('/lagg-till')}>Lägg till en organisation</a></p>
+      <div class="lista__saknas"><VagarIn /></div>
 
       {lage === 'karta' && (
         <p class="panel__fakta meta">

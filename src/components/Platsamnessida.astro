@@ -4,6 +4,7 @@
 // Vilka som får en sida, och hur meningarna lyder, står i src/lib/platsamne.ts.
 import Bas from '../layouts/Bas.astro';
 import OrgKort from './OrgKort.astro';
+import VagarIn from './VagarIn.astro';
 import { hamtaData, hamtaPlatsamnen, amnesstig, url, absolutUrl, formateraDatum } from '../lib/data';
 import type { Amne } from '../lib/data';
 import { brodsmulor } from '../lib/meta';
@@ -111,7 +112,8 @@ const jsonLd = [
         </ul>
       </Fragment>
     )}
-    <p class="meta mt-3">Saknas någon? <a href={url('/lagg-till')}>Lägg till en organisation.</a> Alla data: <a href={url('/data')}>CC BY 4.0</a>.</p>
+    <VagarIn class="meta mt-3" />
+    <p class="meta">Alla data: <a href={url('/data')}>CC BY 4.0</a>.</p>
   </section>
 </Bas>
 

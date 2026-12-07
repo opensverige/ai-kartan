@@ -1,6 +1,6 @@
 ---
 import { SAJT, url } from '../lib/data';
-import { logga } from '../lib/ikoner';
+import { ikon, logga } from '../lib/ikoner';
 const ar = new Date().getFullYear();
 ---
 
@@ -43,18 +43,25 @@ const ar = new Date().getFullYear();
       </div>
     </div>
     <div class="sidfot__kanaler">
-      <a class="kanal" href={SAJT.repo} rel="noopener">
-        <Fragment set:html={logga('github', 22)} />
-        <span>
-          <strong>GitHub</strong>
-          <span class="kanal__under">Koden och datan: opensverige/ai-kartan</span>
-        </span>
-      </a>
       <a class="kanal" href={SAJT.discord} rel="noopener">
         <Fragment set:html={logga('discord', 22)} />
         <span>
           <strong>Discord</strong>
-          <span class="kanal__under">Fråga, tipsa och diskutera med oss</span>
+          <span class="kanal__under">Snabbast: skriv i #{SAJT.discordKanal.namn}</span>
+        </span>
+      </a>
+      <a class="kanal" href={url('/lagg-till')}>
+        <Fragment set:html={ikon('plus', 22)} />
+        <span>
+          <strong>Formulär</strong>
+          <span class="kanal__under">Lägg till en organisation utan konto</span>
+        </span>
+      </a>
+      <a class="kanal" href={SAJT.repo} rel="noopener">
+        <Fragment set:html={logga('github', 22)} />
+        <span>
+          <strong>GitHub</strong>
+          <span class="kanal__under">Ärenden, pull requests, koden och datan</span>
         </span>
       </a>
     </div>

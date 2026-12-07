@@ -3,6 +3,7 @@
 // öppet ärende som tipsaren följer via en länk. Reglerna för fälten ligger i src/lib/tipsform.ts och
 // gäller också i serverfunktionen api/tips.ts. Utan JavaScript leder sidan till GitHub-mallen.
 import Sida from '../layouts/Sida.astro';
+import VagarIn from '../components/VagarIn.astro';
 import { hamtaData, url, SAJT } from '../lib/data';
 import { ikon } from '../lib/ikoner';
 import { MAX } from '../lib/tipsform';
@@ -34,6 +35,8 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
     <noscript>
       <p class="ruta ruta--info">Formuläret behöver JavaScript. <a href={githubUrl} rel="noopener">Lägg till via GitHub</a> eller skriv i <a href={SAJT.discord} rel="noopener">Discord</a>.</p>
     </noscript>
+
+    <VagarIn fraga="Tre vägar in." harFormular ruta />
 
     <div class="kriterier">
       <p>Vi tar med den som har <strong>svensk koppling</strong>, har <strong>byggt något med AI</strong> bakom en publik länk och <strong>finns på riktigt</strong>. <a href={url('/kriterier')}>Läs kriterierna</a></p>
@@ -171,8 +174,8 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
     </section>
 
     <aside class="andra">
-      <p class="kicker">Hellre någon annanstans?</p>
-      <p>Har du GitHub, <a href={githubUrl} rel="noopener">lägg till via GitHub</a>. Du kan också skriva i <a href={SAJT.discordKanal.url} rel="noopener">#{SAJT.discordKanal.namn}</a> på Discord. Vill du rätta eller ta bort en post finns vägarna på <a href={url('/bidra')}>Bidra</a>.</p>
+      <p class="kicker">Rätta eller ta bort</p>
+      <p>Formuläret tar bara emot nya organisationer. Rättelser och borttagningar går via Discord och GitHub, se <a href={url('/bidra')}>Bidra</a>.</p>
     </aside>
   </div>
 </Sida>
