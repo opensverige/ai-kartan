@@ -1,0 +1,159 @@
+# Automatiserad bot för att bearbeta tips-ärenden. Undersöker organisationen med LLM,
+# verifierar belägg och skapar antingen ett YAML-utkast eller begär komplettering.
+#
+# Kräver OPENAI_API_KEY eller ANTHROPIC_API_KEY i repo secrets.
+name: Tips-bot
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Ärendenummer att bearbeta'
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+# En körning per ärende åt gången
+concurrency:
+  group: tips-bot-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: false
+
+jobs:
+  bearbeta:
+    # Körs för tips-ärenden eller manuell dispatch
+    if: >-
+      (github.event_name == 'workflow_dispatch') ||
+      (github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'tips'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.BOT_TOKEN || github.token }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          check-latest: true
+          cache: npm
+
+      - run: npm ci
+
+      # Skapa etiketter om de inte finns
+      - name: Skapa etiketter
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create "utkast-bot" --color "0e8a16" --description "Automatiskt utkast från tips-bot, väntar på granskning" --force
+          gh label create "väntar-belägg" --color "fbca04" --description "Tips som behöver bättre belägg eller komplettering" --force
+
+      # Kör boten
+      - name: Undersök organisation
+        id: bot
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://karta.opensverige.se' }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] && [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "beslut=ingen-api-nyckel" >> "$GITHUB_OUTPUT"
+            echo "Varken OPENAI_API_KEY eller ANTHROPIC_API_KEY är satt i repo secrets." > svar.md
+            exit 0
+          fi
+          node scripts/tips-bot.mjs
+
+      # Ta bort personnummer ur ärendet (om boten hittade något)
+      - name: Rensa personnummer
+        if: steps.bot.outputs.rensad == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMMER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: gh issue edit "$NUMMER" --body-file kropp.md
+
+      # Öppna pull request om godkänd
+      - name: Öppna pull request
+        id: pr
+        if: steps.bot.outputs.beslut == 'godkand'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
+          FIL: ${{ steps.bot.outputs.fil }}
+          ID: ${{ steps.bot.outputs.id }}
+          NAMN: ${{ steps.bot.outputs.namn }}
+          NUMMER: ${{ github.event.issue.number || inputs.issue_number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gren="tips-bot/$NUMMER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$gren"
+          git add "$FIL"
+          git commit -m "data: tips #$NUMMER $NAMN (utkast från tips-bot)"
+          git push --force -u origin "$gren"
+
+          # Kolla om PR redan finns
+          egen() { gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$gren" --jq '.[0].number // empty'; }
+          pr="$(egen)"
+          
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file pr-kropp.md
+            gh pr edit "$pr" --add-label "utkast-bot" || true
+            gh issue comment "$NUMMER" --body "Pull requesten har uppdaterats: https://github.com/$REPO/pull/$pr"
+          else
+            gh pr create --head "$gren" --title "Lägg till $NAMN (tips #$NUMMER)" --body-file pr-kropp.md --label "utkast-bot"
+            pr="$(egen)"
+            # Länka PR i ärendet görs via kommentar nedan
+          fi
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+
+      # Märk ärendet beroende på beslut
+      - name: Uppdatera ärende
+        if: always() && steps.bot.outputs.beslut != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMMER: ${{ github.event.issue.number || inputs.issue_number }}
+          BESLUT: ${{ steps.bot.outputs.beslut }}
+        run: |
+          if [ "$BESLUT" = "vantar-belagg" ]; then
+            gh issue edit "$NUMMER" --add-label "väntar-belägg"
+          elif [ "$BESLUT" = "godkand" ]; then
+            gh issue edit "$NUMMER" --remove-label "väntar-belägg" || true
+          fi
+
+      # Kommentera i ärendet
+      - name: Kommentera i ärendet
+        if: always() && steps.bot.outputs.beslut != 'dubblett'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMMER: ${{ github.event.issue.number || inputs.issue_number }}
+          BESLUT: ${{ steps.bot.outputs.beslut }}
+        run: |
+          if [ -s svar.md ]; then
+            gh issue comment "$NUMMER" --body-file svar.md
+          fi
+
+      # Starta validering på grenen om PR skapades
+      - name: Starta validering
+        if: steps.bot.outputs.beslut == 'godkand'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMMER: ${{ github.event.issue.number || inputs.issue_number }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run validera.yml --repo "$REPO" --ref "tips-bot/$NUMMER"
+
+      # Starta granskningslistan
+      - name: Starta granskning
+        if: steps.bot.outputs.beslut == 'godkand' && steps.pr.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pr }}
+          REPO: ${{ github.repository }}
+          STANDARDGREN: ${{ github.event.repository.default_branch }}
+        run: gh workflow run granskning.yml --repo "$REPO" --ref "$STANDARDGREN" -f pr="$PR"
