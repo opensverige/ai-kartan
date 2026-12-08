@@ -9,6 +9,7 @@
 
 import type { Map as MapLibreMap, GeoJSONSource, LngLatBoundsLike } from 'maplibre-gl';
 import type { Pixelkarta } from '../pixelkarta/pixelkarta';
+import { sokAdress } from '../adress.ts';
 import { meterPerPunkt } from '../pixelkarta/geometri.ts';
 import { bladFranRad, bladIRutan, bladMedId, rutansHorn, rutorAttRita, rutorIBild, type Bladrad, type Ritblad } from './natet.ts';
 import { REPO, agentrad, agentradFler, ankare, kalla, krav, lage, lasAnkare, lasRutor } from './rutnat.ts';
@@ -31,7 +32,6 @@ const RUTA_M = 256;
 const STORST_ANTAL = 15000;
 /** Hur länge ett blads rutor gäller innan de hämtas igen, i millisekunder. */
 const RUTOR_GALLER = 60_000;
-const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 const FARG = {
   live: 'hsl(120, 24%, 35%)',
   godkand: 'hsl(170, 40%, 30%)',
@@ -454,19 +454,16 @@ export async function startaByggkarta(val: Val): Promise<void> {
     h.preventDefault();
     const namn = sokfalt.value.trim();
     if (namn.length < 2) return;
-    // OpenStreetMaps sökning, en fråga per tryck. Den används aldrig medan man skriver.
-    const adress = `${NOMINATIM}?${new URLSearchParams({ q: namn, format: 'jsonv2', limit: '1', countrycodes: 'se' })}`;
-    const r = await hamta(adress);
-    const traff = Array.isArray(r.data) && r.data[0] && typeof r.data[0] === 'object' ? (r.data[0] as { lat?: unknown; lon?: unknown }) : null;
-    const lat = traff && typeof traff.lat === 'string' ? Number(traff.lat) : NaN;
-    const lon = traff && typeof traff.lon === 'string' ? Number(traff.lon) : NaN;
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    // OpenStreetMaps sökning, samma som i kartans sökfält: en fråga per tryck, aldrig medan man skriver.
+    const r = await sokAdress(namn, 1);
+    const traff = r.traffar[0];
+    if (!traff) {
       sag(r.ok ? `Hittade ingen plats som heter ${namn.slice(0, 40)} i Sverige.` : 'Sökningen svarar inte just nu.');
       return;
     }
     sag('');
-    karta.jumpTo({ center: [lon, lat], zoom: 15 });
-    await oppna(lat, lon);
+    karta.jumpTo({ center: [traff.lon, traff.lat], zoom: 15 });
+    await oppna(traff.lat, traff.lon);
   });
 
   addEventListener('keydown', (h) => {

@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TOMT_FILTER } from '../filter.ts';
-import { forslagHtml, ingenAnslutningHtml, lagesrad, radHtml, svarHtml, utdrag } from './vy.ts';
+import { adresstraffarHtml, forslagHtml, ingenAdressHtml, ingenAnslutningHtml, lagesrad, radHtml, svarHtml, utdrag } from './vy.ts';
 
 const E = {
   typer: { bolag: 'Bolag', myndighet: 'Myndighet' },
@@ -217,4 +217,25 @@ test('ett svar om infrastruktur har AI-Infra först, också när kartan inte har
   const tomt = vy(svar({ sort: 'tomt', ...TOMT }), 'server', 'Jag behöver hyra GPU');
   assert.ok(tomt.kropp.includes('AI-Infra'));
   assert.ok(!allt(vy(svar())).includes('AI-Infra'));
+});
+
+test('en adress ger Gå till adressen först, och Fråga AI finns kvar', () => {
+  const h = forslagHtml('Österlenvägen 29', [], [], E, L);
+  assert.ok(h.includes('data-adress'));
+  assert.ok(h.indexOf('data-adress') < h.indexOf('data-fraga'));
+  assert.ok(h.includes('Gå till adressen'));
+  assert.ok(!forslagHtml('röst', [POST], [], E, L).includes('data-adress'));
+});
+
+test('träffarna på en adress: orten under, och gatan sägs när numret saknas', () => {
+  const h = adresstraffarHtml([
+    { lat: 1, lon: 2, namn: 'Österlenvägen', under: 'Sankt Olof, Simrishamns kommun', hus: false },
+    { lat: 3, lon: 4, namn: 'Drottninggatan <53>', under: 'Stockholms kommun', hus: true },
+  ]);
+  assert.ok(h.includes('data-adressval="0"') && h.includes('data-adressval="1"'));
+  assert.ok(h.includes('Sankt Olof, Simrishamns kommun · visar gatan'));
+  assert.ok(h.includes('Drottninggatan &lt;53&gt;'));
+  assert.ok(!h.includes('Stockholms kommun · visar gatan'));
+  assert.ok(ingenAdressHtml('x', false).includes('data-adress'));
+  assert.ok(ingenAdressHtml('<b>', true).includes('&lt;b&gt;'));
 });

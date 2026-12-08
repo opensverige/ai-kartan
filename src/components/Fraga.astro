@@ -55,7 +55,20 @@ import { SAJT } from '../lib/data';
   import { TOMT_FILTER, type Filter } from '../lib/filter';
   import { MAX_TECKEN, type Fragedata, type Svar } from '../lib/fraga/typer';
   import { HANDLING, ORG, REDO, kartgranssnitt, type Kartgranssnitt, type Kartrad } from '../lib/fraga/kartgranssnitt';
-  import { chipsHtml, esc, forslagHtml, ingenAnslutningHtml, svarHtml, type Lankar, type Svarsvy, type Vyetiketter } from '../lib/fraga/vy';
+  import {
+    adresstraffarHtml,
+    adressVantarHtml,
+    chipsHtml,
+    esc,
+    forslagHtml,
+    ingenAdressHtml,
+    ingenAnslutningHtml,
+    svarHtml,
+    type Lankar,
+    type Svarsvy,
+    type Vyetiketter,
+  } from '../lib/fraga/vy';
+  import { sokAdress, type Adresstraff } from '../lib/adress';
   import { skapaKlient } from '../lib/fraga/klient';
   import { skapaPalettlage } from '../lib/fraga/palettlage';
 
@@ -107,6 +120,9 @@ import { SAJT } from '../lib/data';
     const palett = skapaPalettlage<{ svar: Svar; vy: Svarsvy }>();
     let aktiv = -1;
     let flik: Flik = 'omraden';
+    /** Träffarna på den senast sökta adressen, och numret som säger om ett svar fortfarande gäller. */
+    let adresstraffar: Adresstraff[] = [];
+    let adressnummer = 0;
     let bladval: Filter[] = [];
 
     /* ---------- Data och klienten ---------- */
@@ -349,6 +365,38 @@ import { SAJT } from '../lib/data';
       }
     }
 
+    /**
+     * Söker adressen i fältet i OpenStreetMap. En fråga per val, aldrig medan man skriver. En enda
+     * träff flyger dit direkt. Flera, som samma gatunamn i olika orter, visas att välja bland.
+     */
+    async function sokAdressen(text: string): Promise<void> {
+      const q = text.trim();
+      if (!q) return;
+      const nr = ++adressnummer;
+      kropp.innerHTML = adressVantarHtml();
+      vidare.hidden = true;
+      vidare.replaceChildren();
+      nyLista(false);
+      besked.textContent = 'Söker adressen …';
+      const svar = await sokAdress(q, 5);
+      // Har man skrivit vidare eller stängt under tiden gäller svaret inte längre.
+      if (nr !== adressnummer || input.value.trim() !== q || !dialog.open) return;
+      adresstraffar = svar.traffar;
+      if (adresstraffar.length === 1) return gaTillAdress(adresstraffar[0]);
+      kropp.innerHTML = adresstraffar.length ? adresstraffarHtml(adresstraffar) : ingenAdressHtml(q, svar.ok);
+      besked.textContent = adresstraffar.length
+        ? `${adresstraffar.length} adresser. Välj en.`
+        : svar.ok
+          ? 'Hittade ingen adress.'
+          : 'Adressökningen svarar inte just nu.';
+      nyLista(adresstraffar.length > 0);
+    }
+
+    function gaTillAdress(t: Adresstraff): void {
+      stang();
+      byt('karta', (k) => k.visaAdress(t));
+    }
+
     /** Räknaren längst ner från 260 tecken. Den läses upp när läget byts, inte för varje tecken. */
     let sistaNot = '';
     function uppdateraNot(q: string): void {
@@ -366,6 +414,13 @@ import { SAJT } from '../lib/data';
     function valj(rad: HTMLElement): void {
       // Raden till AI-Infra är en länk. Enter öppnar den som ett klick.
       if (rad.hasAttribute('data-infrarad')) return rad.click();
+      if (rad.hasAttribute('data-adress')) return void sokAdressen(input.value);
+      const adressval = rad.dataset.adressval;
+      if (adressval !== undefined) {
+        const t = adresstraffar[Number(adressval)];
+        if (t) gaTillAdress(t);
+        return;
+      }
       if (rad.hasAttribute('data-fraga')) {
         if (rad.getAttribute('aria-disabled') !== 'true') void fraga(input.value);
         return;
@@ -451,6 +506,10 @@ import { SAJT } from '../lib/data';
       if (nyFlik === 'omraden' || nyFlik === 'typer' || nyFlik === 'lan') {
         flik = nyFlik;
         return ritaTom();
+      }
+      if (mal.closest('button[data-adress]')) {
+        void sokAdressen(input.value);
+        return input.focus();
       }
       if (mal.closest('[data-forsok]')) {
         void fraga(input.value);

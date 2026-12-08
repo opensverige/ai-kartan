@@ -7,6 +7,7 @@ import type { Filter } from '../filter.ts';
 import type { Handelser, Handling, Oppnadvia } from '../handelser.ts';
 import type { Skalpost } from './skal.ts';
 import type { Pixelkarta } from '../pixelkarta/pixelkarta.ts';
+import type { Adresstraff } from '../adress.ts';
 
 /** Organisationerna har kommit. `redo` på gränssnittet säger samma sak för den som lyssnar för sent. */
 export const REDO = 'aikartan:redo';
@@ -48,6 +49,11 @@ export interface Kartgranssnitt {
   aterstall(f: Filter): void;
   /** Kartytans storlek har ändrats. Kartan ritas om, och ramas in när `ramaIn` är sant. */
   passa(ramaIn: boolean): void;
+  /**
+   * Flyger till en sökt adress och sätter en ring där. Urvalet och sidans adress rörs inte, och
+   * adressen sparas ingenstans. Ringen försvinner när urvalet byts eller rensas.
+   */
+  visaAdress(t: Adresstraff): void;
 }
 
 export function kartgranssnitt(): Kartgranssnitt | null {

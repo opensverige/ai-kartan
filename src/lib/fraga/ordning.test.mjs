@@ -74,3 +74,15 @@ test('platsens vikt: exakt namn före kärnan', () => {
   assert.equal(platsvikt('Stockholms län', 'Stockholms län'), 2);
   assert.equal(platsvikt('Stockholm', 'Lund'), 0);
 });
+
+test('en gatuadress eller ett postnummer ger adressen först', () => {
+  assert.equal(forstaGrupp('Österlenvägen 29', ORG, PLATSER), 'adress');
+  assert.equal(forstaGrupp('Storgatan 3, Lund', ORG, PLATSER), 'adress');
+  assert.equal(forstaGrupp('272 31', ORG, PLATSER), 'adress');
+});
+
+test('en fråga om en adress är en fråga, och ett exakt namn vinner över adressen', () => {
+  assert.equal(forstaGrupp('Vad finns på Storgatan 5', ORG, PLATSER), 'ai');
+  assert.equal(forstaGrupp('Storgatan 5?', ORG, PLATSER), 'ai');
+  assert.equal(forstaGrupp('Studio 5', ['Studio 5'], PLATSER), 'org');
+});

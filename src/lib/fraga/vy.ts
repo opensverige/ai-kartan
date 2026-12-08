@@ -3,6 +3,7 @@
 // statuskod, inget "Error" och ingen röd ruta: varje läge har en lugn rad och en väg framåt
 // (specen 3.2–3.8). Rena funktioner, så att texterna går att pröva.
 
+import type { Adresstraff } from '../adress.ts';
 import { normalisera } from '../sok.ts';
 import type { Etiketter } from '../sokindex.ts';
 import { arInfrafraga } from './forfilter.ts';
@@ -135,7 +136,9 @@ function skalUnder(o: Radpost, skal: readonly string[]): string {
 /**
  * Medan man skriver: Fråga AI, organisationer och platser ur kartans egen sökning. Vilken grupp som
  * står först, och som Enter därför väljer, avgör ordning.ts. En plats som heter så står först, en
- * fråga ger Fråga AI först. Fråga AI finns alltid kvar, sist när något annat står först.
+ * fråga ger Fråga AI först. Ser texten ut som en adress står Gå till adressen först. Adressen söks
+ * först när man väljer raden, aldrig medan man skriver. Fråga AI finns alltid kvar, sist när
+ * något annat står först.
  */
 export function forslagHtml(q: string, org: readonly Radpost[], platser: readonly Platsrad[], e: Vyetiketter, l: Lankar): string {
   const fraga = q.trim();
@@ -176,9 +179,56 @@ export function forslagHtml(q: string, org: readonly Radpost[], platser: readonl
         `</div>`,
     );
   }
+  const adressdel =
+    grupp === 'adress'
+      ? [
+          `<div class="palett-rad" role="option" aria-selected="false" data-adress>` +
+            `<span class="palett-rad__ikon palett-rad__ikon--plats" aria-hidden="true">⌖</span>` +
+            `<span class="palett-rad__text"><span class="palett-rad__namn">Gå till adressen <span class="palett-rad__fraga">”${esc(fraga)}”</span></span>` +
+            `<span class="palett-rad__under">Söks i OpenStreetMap när du väljer raden</span></span>` +
+            `<kbd class="palett-rad__tangent" aria-hidden="true">↵</kbd></div>`,
+        ]
+      : [];
   const delar =
-    grupp === 'plats' ? [...platsdel, ...orgdel, ...ai] : grupp === 'org' ? [...orgdel, ...platsdel, ...ai] : [...ai, ...orgdel, ...platsdel];
+    grupp === 'plats'
+      ? [...platsdel, ...orgdel, ...ai]
+      : grupp === 'org'
+        ? [...orgdel, ...platsdel, ...ai]
+        : grupp === 'adress'
+          ? [...adressdel, ...orgdel, ...platsdel, ...ai]
+          : [...ai, ...orgdel, ...platsdel];
   return `<div class="palett-rader" id="palett-lista" role="listbox" aria-label="Förslag">${delar.join('')}</div>`;
+}
+
+/** Väntan medan adressen söks. */
+export function adressVantarHtml(): string {
+  return '<p class="palett__vantar"><span aria-hidden="true">⌖</span>Söker adressen …</p>';
+}
+
+/**
+ * Träffarna på en adress, en rad var. Samma gatunamn finns i flera orter, så orten står under.
+ * Saknas husnumret i OpenStreetMap säger raden att den visar gatan.
+ */
+export function adresstraffarHtml(traffar: readonly Adresstraff[]): string {
+  const rader = traffar
+    .map(
+      (t, i) =>
+        `<div class="palett-rad" role="option" aria-selected="false" data-adressval="${i}">` +
+        `<span class="palett-rad__ikon palett-rad__ikon--plats" aria-hidden="true">⌖</span>` +
+        `<span class="palett-rad__text"><span class="palett-rad__namn">${esc(t.namn)}</span>` +
+        `<span class="palett-rad__under">${esc([t.under, t.hus ? '' : 'visar gatan, numret finns inte i OpenStreetMap'].filter(Boolean).join(' · '))}</span></span></div>`,
+    )
+    .join('');
+  return (
+    `<div class="palett-rader" id="palett-lista" role="listbox" aria-label="Adresser">` +
+    `<div role="group" aria-label="Adresser"><p class="palett__rubrik" aria-hidden="true">Adresser i OpenStreetMap</p>${rader}</div></div>`
+  );
+}
+
+/** Ingen träff, eller ingen sökning alls. Båda har en väg vidare. */
+export function ingenAdressHtml(q: string, ok: boolean): string {
+  if (!ok) return '<p class="palett__text">Adressökningen svarar inte just nu.</p><button type="button" class="palett__knapp" data-adress>Försök igen →</button>';
+  return `<p class="palett__text">Hittade ingen adress som heter ”${esc(q.slice(0, 60))}” i Sverige. Kolla stavningen, eller skriv orten efter gatan.</p>`;
 }
 
 /** Raden överst när modellen inte svarade. null när den svarade eller inte behövdes. */

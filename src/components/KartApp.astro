@@ -343,6 +343,9 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
     const STORSTA_ZOOM = 14;
     /** En hel stad i bild. Dit backar Rensa från gatan. */
     const STADSZOOM = 11;
+    /** Zoomen för en sökt adress: huset, eller gatan när numret saknas i OpenStreetMap. */
+    const ADRESSZOOM_HUS = 16;
+    const ADRESSZOOM_GATA = 14.5;
     let zoomgolv = 2;
     const FACETTER: FacettNamn[] = ['erbjuder', 'typ', 'omrade', 'lan'];
     const stdRubrik = rubrik?.textContent ?? '';
@@ -765,6 +768,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
 
     function rensa(vad: string) {
       if (vad === 'alla') {
+        sattAdressring(null);
         for (const namn of ['erbjuder', 'typ', 'omrade']) sattVal(namn, []);
         if (sokFalt) sokFalt.value = '';
         sattPlats('', '', true);
@@ -2602,6 +2606,7 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
       handling,
       handelser,
       aterstall(f) {
+        sattAdressring(null);
         lamnaMedlemsvy();
         lasUrl(new URLSearchParams(filterTillSok(f)));
         rattaPlats();
@@ -2614,7 +2619,38 @@ const stapel = (storlek: number) => Math.round(((storlek - 0.5) / 0.5) ** 2 * 10
         karta.resize();
         if (ramaIn) passaKarta();
       },
+      visaAdress(t) {
+        if (!karta || !kartaKlar) return;
+        handling('karta');
+        sattAdressring(t);
+        const lugn = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Huset närmare än gatan: en gata utan nummer kan vara lång.
+        const zoom = t.hus ? ADRESSZOOM_HUS : ADRESSZOOM_GATA;
+        if (lugn) karta.jumpTo({ center: [t.lon, t.lat], zoom }, AV_KOD);
+        else karta.flyTo({ center: [t.lon, t.lat], zoom }, AV_KOD);
+      },
     };
+
+    /**
+     * Ringen på en sökt adress. Den är ihålig och mörk, så att ingen läser den som en organisation.
+     * Null tar bort den. Lagret läggs till först när någon söker en adress.
+     */
+    function sattAdressring(t: { lat: number; lon: number } | null): void {
+      if (!karta || !kartaKlar) return;
+      const data: GeoJSON.FeatureCollection = {
+        type: 'FeatureCollection',
+        features: t ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [t.lon, t.lat] } }] : [],
+      };
+      const kalla = karta.getSource('adress') as GeoJSONSource | undefined;
+      if (kalla) return void kalla.setData(data);
+      if (!t) return;
+      karta.addSource('adress', { type: 'geojson', data });
+      karta.addLayer({
+        id: 'adress-ring', type: 'circle', source: 'adress',
+        paint: { 'circle-radius': 13, 'circle-color': 'rgba(0, 0, 0, 0)', 'circle-stroke-width': 3, 'circle-stroke-color': BLACK },
+      });
+      karta.addLayer({ id: 'adress-mitt', type: 'circle', source: 'adress', paint: { 'circle-radius': 2.5, 'circle-color': BLACK } });
+    }
     (window as unknown as { aiKartan?: Kartgranssnitt }).aiKartan = granssnitt;
 
     /* ---------- Start ---------- */
