@@ -62,4 +62,5 @@ node scripts/andringar.mjs --skriv-ut   # se vad som ändrats
 | `scripts/lib/granskningskorning.mjs` | Körningen som läser pull requesten, skriver listan och sätter läget |
 | `scripts/lib/granskningsgit.mjs` | Räknar med git ut vad pull requesten skulle ändra i main om den slogs ihop nu |
 | `api/tips.ts`, `src/lib/tipsform.ts` | Formuläret på /lagg-till: gör ett tips till ett ärende via en GitHub-app, se `docs/tips-formular.md` |
+| `api/ratta.ts`, `src/lib/rattaform.ts` | Formuläret på /ratta: rättelse eller borttagning utan konto, samma app, se `docs/ratta-formular.md` |
 | `.github/workflows/` | Validering, granskning mot kriterierna, historik, färskhet, länkkoll, ärende till PR, Pages |

@@ -19,6 +19,7 @@ Kartor över svensk AI är ofta kurerade: man ansöker och en grupp väljer. Den
 
 → **Sajten:** [karta.opensverige.se](https://karta.opensverige.se)<br>
 → **Lägg till en organisation:** [formuläret på sajten](https://karta.opensverige.se/lagg-till), inget konto behövs · [via GitHub](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) · [kriterierna](kriterier.md)<br>
+→ **Rätta eller ta bort:** [formuläret på sajten](https://karta.opensverige.se/ratta), inget konto behövs · [via GitHub](https://github.com/opensverige/ai-kartan/issues/new/choose)<br>
 → **Diskutera:** [Discord](https://discord.gg/ZbV4qB34um)
 
 ## Principer
@@ -148,7 +149,7 @@ Enklast är [formuläret på sajten](https://karta.opensverige.se/lagg-till). De
 
 1. **Formulär.** [Lägg till en organisation](https://github.com/opensverige/ai-kartan/issues/new?template=1-lagg-till.yml) med tre fält: namn, webbplats och en länk till något ni byggt med AI. Vi skriver posten. Den som vill skriva allt själv använder [det långa formuläret](https://github.com/opensverige/ai-kartan/issues/new?template=ny-organisation.yml), som blir en pull request automatiskt.
 2. **Pull request.** Kopiera `data/MALL.yaml` till `data/organisationer/<id>.yaml` direkt i GitHubs webbgränssnitt. CI validerar.
-3. **Rättelse eller borttagning.** [Ärendemallar](https://github.com/opensverige/ai-kartan/issues/new/choose). Svar inom 14 dagar.
+3. **Rättelse eller borttagning.** [Ärendemallar](https://github.com/opensverige/ai-kartan/issues/new/choose), eller [formuläret på sajten](https://karta.opensverige.se/ratta) utan konto. Svar inom 14 dagar.
 
 Läs [CONTRIBUTING.md](CONTRIBUTING.md), [kriterier.md](kriterier.md) och [OpenSveriges manifest](https://github.com/opensverige/.github/blob/main/manifesto.md). AI-agenter som jobbar i repot läser [CLAUDE.md](CLAUDE.md).
 

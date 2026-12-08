@@ -26,6 +26,7 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
     data-kanda={JSON.stringify(kanda)}
     data-repo={SAJT.repo}
     data-orgbas={url('/organisation/')}
+    data-rattabas={url('/ratta')}
   >
     <section class="mina" id="tips-mina" hidden aria-labelledby="tips-mina-rubrik">
       <h2 class="kicker" id="tips-mina-rubrik">Tips du har skickat härifrån</h2>
@@ -175,7 +176,7 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
 
     <aside class="andra">
       <p class="kicker">Rätta eller ta bort</p>
-      <p>Formuläret tar bara emot nya organisationer. Rättelser och borttagningar går via Discord och GitHub, se <a href={url('/bidra')}>Bidra</a>.</p>
+      <p>Är något fel i en post, eller ska den bort? Det har ett eget formulär, också utan konto: <a href={url('/ratta')}>Rätta eller ta bort</a>.</p>
     </aside>
   </div>
 </Sida>
@@ -184,6 +185,8 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
   .tips {
     --fel: 4 62% 40%;
     display: grid;
+    /* minmax(0, 1fr): annars gör den långa ärendelänken på tacksidan kolumnen bredare än en mobilskärm. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   .tips :global(.ik) {
@@ -702,6 +705,7 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
   const form = document.getElementById('tips-form') as HTMLFormElement;
   const repo = rot.dataset.repo ?? 'https://github.com/opensverige/ai-kartan';
   const orgbas = rot.dataset.orgbas ?? '/organisation/';
+  const rattabas = rot.dataset.rattabas ?? '/ratta';
   let kanda: Kand[] = [];
   try {
     kanda = JSON.parse(rot.dataset.kanda ?? '[]') as Kand[];
@@ -799,7 +803,10 @@ const githubUrl = `${SAJT.repo}/issues/new?template=1-lagg-till.yml`;
     const lank = document.createElement('a');
     lank.href = `${orgbas}${kand.id}`;
     lank.textContent = 'Se posten';
-    text.append(lank, '. Är något fel där? Längst ned på sidan finns Rätta. Gäller tipset en annan organisation går det bra att skicka ändå.');
+    const ratta = document.createElement('a');
+    ratta.href = `${rattabas}?id=${encodeURIComponent(kand.id)}`;
+    ratta.textContent = 'rätta posten';
+    text.append(lank, '. Är något fel där? Du kan ', ratta, ' utan konto. Gäller tipset en annan organisation går det bra att skicka ändå.');
     ruta.append(rubrik, text);
     ruta.hidden = false;
   }
