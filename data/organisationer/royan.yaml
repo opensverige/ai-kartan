@@ -1,0 +1,113 @@
+id: royan
+
+name:
+  value: Royan
+  status: claimed
+  source_url: https://royan.se/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+legal_name:
+  value: Royan AB
+  status: confirmed
+  source_url: https://www.allabolag.se/5595736975
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595736975
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+org_number:
+  value: "559573-6975"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595736975
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+website: https://royan.se
+
+description:
+  value: Bygger AI-agenter, RAG-system och finjusterade språkmodeller samt appar. Publicerar Pomelu, en öppen mobilapp för den självhostade agenten Hermes Agent.
+  status: claimed
+  source_url: https://royan.se/pomelu/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+offers:
+  value: [produkt, utveckling, oppen_kallkod]
+  status: claimed
+  source_url: https://royan.se/pomelu/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://royan.se/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+kommun:
+  value: "0182"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595736975
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Kommunsäte Nacka enligt allabolag. Samma ort anges på den egna webbplatsen.
+
+coordinates:
+  value: { lat: 59.3138418, lng: 18.1948708 }
+  status: claimed
+  source_url: https://royan.se/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: "Besöksadress enligt webbplatsen, geokodad med OpenStreetMap Nominatim (ODbL)."
+
+founded:
+  value: 2026
+  status: confirmed
+  source_url: https://www.allabolag.se/5595736975
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Registreringsdatum 2026-02-24 enligt allabolag.
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595736975
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Status aktiv enligt allabolag.
+
+evidence:
+  - url: https://royan.se/pomelu/
+    kind: produkt
+    title: Pomelu, mobilapp för Hermes Agent
+    status: claimed
+    verified_at: 2026-12-03
+    verified_by: agent
+  - url: https://github.com/ateymoori/pomelu
+    kind: repo
+    title: Öppen källkod för Pomelu (Apache 2.0)
+    status: claimed
+    verified_at: 2026-12-03
+    verified_by: agent
+
+self_submitted: true
+record_created_at: 2026-12-03
+record_updated_at: 2026-12-03

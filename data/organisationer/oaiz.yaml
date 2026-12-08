@@ -1,0 +1,116 @@
+id: oaiz
+
+name:
+  value: OAIZ
+  status: claimed
+  source_url: https://oaiz.io/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+legal_name:
+  value: oaiz AB
+  status: confirmed
+  source_url: https://www.allabolag.se/5595318642
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595318642
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+org_number:
+  value: "559531-8642"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595318642
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+
+website: https://oaiz.io
+
+description:
+  value: Bygger en plattform där ett arbetsflöde beskrivs i vanlig text och blir en agentisk automation som kopplar ihop befintliga verktyg och körs löpande.
+  status: claimed
+  source_url: https://oaiz.io/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+offers:
+  value: [produkt]
+  status: claimed
+  source_url: https://oaiz.io/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://oaiz.io/
+  source_type: own_site
+  verified_at: 2026-12-03
+  verified_by: agent
+
+kommun:
+  value: "1280"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595318642
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Kommunsäte Malmö enligt allabolag.
+
+coordinates:
+  value: { lat: 55.565, lng: 13.0186 }
+  status: claimed
+  source_url: https://github.com/opensverige/ai-kartan/blob/main/data/geo/kommuner.json
+  source_type: infra_dataset
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Ingen besöksadress på den egna webbplatsen. Registeradressen är c/o och används inte. Kommunens mittpunkt enligt kartans geo-data.
+
+founded:
+  value: 2025
+  status: confirmed
+  source_url: https://www.allabolag.se/5595318642
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Registreringsdatum 2025-05-22 enligt allabolag.
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595318642
+  source_type: third_party
+  verified_at: 2026-12-03
+  verified_by: agent
+  note: Status aktiv enligt allabolag.
+
+evidence:
+  - url: https://oaiz.io/
+    kind: produkt
+    title: Plattform för agentiska arbetsflöden
+    status: claimed
+    verified_at: 2026-12-03
+    verified_by: agent
+  - url: https://oaiz.io/customer-stories/controla-cybersecurity
+    kind: case
+    title: Kundcase om arbetsflöden hos Controla Cybersecurity
+    status: claimed
+    verified_at: 2026-12-03
+    verified_by: agent
+
+links:
+  linkedin: https://se.linkedin.com/company/oaiz
+
+self_submitted: true
+record_created_at: 2026-12-03
+record_updated_at: 2026-12-03
