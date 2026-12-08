@@ -6,15 +6,17 @@
 // Ordningen, där första regeln som passar vinner:
 //   1. Exakt namnet på en organisation: organisationen.
 //   2. Exakt namnet på en kommun eller ett län, med eller utan "kommun" och "län": platsen.
-//   3. Det ser ut som en fråga: Fråga AI.
-//   4. Början av en plats, minst tre tecken: platsen.
-//   5. Början av ett ord i en organisations namn: organisationen.
-//   6. Annars: Fråga AI, som förut.
+//   3. En gatuadress eller ett postnummer, som inte börjar som en fråga: adressen.
+//   4. Det ser ut som en fråga: Fråga AI.
+//   5. Början av en plats, minst tre tecken: platsen.
+//   6. Början av ett ord i en organisations namn: organisationen.
+//   7. Annars: Fråga AI, som förut.
 
+import { arAdress } from '../adress.ts';
 import { normalisera } from '../sok.ts';
 import { arInfrafraga } from './forfilter.ts';
 
-export type Forst = 'plats' | 'org' | 'ai';
+export type Forst = 'plats' | 'org' | 'adress' | 'ai';
 
 /** Ord som börjar en fråga eller en uppmaning, normaliserade. */
 const FRAGEORD: ReadonlySet<string> = new Set([
@@ -80,6 +82,7 @@ export function forstaGrupp(q: string, orgnamn: readonly string[], platsnamn: re
   if (!nq) return 'ai';
   if (orgnamn.some((n) => ren(n) === nq)) return 'org';
   if (platsnamn.some((n) => arPlatsnamn(q, n))) return 'plats';
+  if (arAdress(q)) return 'adress';
   if (arFraga(q)) return 'ai';
   if (nq.length >= PLATS_MIN && platsnamn.some((n) => ren(n).startsWith(nq))) return 'plats';
   if (orgnamn.some((n) => ordBorjar(n, nq))) return 'org';

@@ -18,6 +18,7 @@ import { url, SAJT } from '../lib/data';
     <li>På kartsidan och i listan räknas också fem händelser, för att veta om kartan används och inte bara öppnas: att kartan har ritats, det första du gör, att en organisation öppnas, ett klick på en länk ut och ett klick på Lägg till. Med en händelse följer ett enda grovt värde ur en fast lista, till exempel hur länge kartan dröjde, i grova steg, eller om du började på kartan, i listan eller i sökrutan. Vad du söker på, vilka filter du väljer och vilken organisation du öppnar följer aldrig med. I övrigt sparas samma uppgifter som för en sidvisning.</li>
     <li>Typsnitt serveras från vår egen domän.</li>
     <li>Kartbilden hämtas från <a href="https://openfreemap.org/privacy" rel="noopener">OpenFreeMap</a>. När kartan laddas ser deras servrar din IP-adress, som vid vilken bildhämtning som helst. Vill du undvika det finns samma urval som <a href={url('/organisationer')}>lista utan karta</a>.</li>
+    <li>Söker du på en adress på kartan, eller på en ort där man ritar, går texten från din webbläsare till <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMaps</a> sökning Nominatim. De ser då din IP-adress och att frågan kom från kartan. Frågan skickas först när du väljer, inte medan du skriver. Vi sparar inte det du sökte på.</li>
     <li>Länkar till GitHub och Discord leder till tjänster med egna villkor.</li>
   </ul>
 
