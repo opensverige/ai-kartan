@@ -421,6 +421,22 @@
       "typ": {},
       "erbjuder": {},
       "lan": {}
+    },
+    "2026-12-08": {
+      "fragor": 6,
+      "modellen_svarade": 5,
+      "svar": {
+        "opensverige": 1,
+        "bred": 4,
+        "tomt": 1
+      },
+      "modellfel": {
+        "tidsgrans": 1
+      },
+      "omrade": {},
+      "typ": {},
+      "erbjuder": {},
+      "lan": {}
     }
   },
   "luckor": [
