@@ -437,6 +437,21 @@
       "typ": {},
       "erbjuder": {},
       "lan": {}
+    },
+    "2026-12-10": {
+      "fragor": 2,
+      "modellen_svarade": 2,
+      "svar": {
+        "bred": 1,
+        "tomt": 1
+      },
+      "modellfel": {},
+      "omrade": {},
+      "typ": {},
+      "erbjuder": {},
+      "lan": {
+        "ovrigt": 1
+      }
     }
   },
   "luckor": [
