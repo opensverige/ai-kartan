@@ -490,6 +490,20 @@
       "typ": {},
       "erbjuder": {},
       "lan": {}
+    },
+    "2026-12-19": {
+      "fragor": 1,
+      "modellen_svarade": 1,
+      "svar": {
+        "traffar": 1
+      },
+      "modellfel": {},
+      "omrade": {
+        "ovrigt": 1
+      },
+      "typ": {},
+      "erbjuder": {},
+      "lan": {}
     }
   },
   "luckor": [
