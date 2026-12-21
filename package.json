@@ -27,12 +27,12 @@
     "delalank": "node scripts/delalank.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "astro": "^7.4.14",
+    "astro": "^7.5.2",
     "fontkitten": "^1.0.3",
-    "maplibre-gl": "^6.20.0",
+    "maplibre-gl": "^6.22.0",
     "openseadragon": "^6.1.1",
     "sharp": "^0.35.6",
     "yaml": "^2.9.1"
