@@ -520,6 +520,27 @@
       "lan": {
         "ovrigt": 2
       }
+    },
+    "2026-12-21": {
+      "fragor": 12,
+      "modellen_svarade": 12,
+      "svar": {
+        "ranking": 1,
+        "traffar": 5,
+        "tomt": 5,
+        "bred": 1
+      },
+      "modellfel": {},
+      "omrade": {
+        "ovrigt": 1
+      },
+      "typ": {
+        "ovrigt": 3
+      },
+      "erbjuder": {
+        "ovrigt": 2
+      },
+      "lan": {}
     }
   },
   "luckor": [
