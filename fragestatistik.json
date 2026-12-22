@@ -541,6 +541,18 @@
         "ovrigt": 2
       },
       "lan": {}
+    },
+    "2026-12-22": {
+      "fragor": 1,
+      "modellen_svarade": 1,
+      "svar": {
+        "tomt": 1
+      },
+      "modellfel": {},
+      "omrade": {},
+      "typ": {},
+      "erbjuder": {},
+      "lan": {}
     }
   },
   "luckor": [
