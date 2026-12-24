@@ -553,6 +553,21 @@
       "typ": {},
       "erbjuder": {},
       "lan": {}
+    },
+    "2026-12-23": {
+      "fragor": 2,
+      "modellen_svarade": 2,
+      "svar": {
+        "tomt": 1,
+        "traffar": 1
+      },
+      "modellfel": {},
+      "omrade": {
+        "ovrigt": 1
+      },
+      "typ": {},
+      "erbjuder": {},
+      "lan": {}
     }
   },
   "luckor": [
