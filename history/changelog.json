@@ -1,8 +1,172 @@
 {
-  "generated_at": "2026-11-22T00:44:19Z",
-  "antal": 587,
-  "senaste_andring": "2026-11-22",
+  "generated_at": "2026-12-25T19:22:14Z",
+  "antal": 599,
+  "senaste_andring": "2026-12-25",
   "rader": [
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "social-climate-tech",
+      "namn": "Social Climate Tech",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://socialclimate.tech"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "island-ml",
+      "namn": "Island",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://island.ml"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "grunden-ai",
+      "namn": "grunden.ai",
+      "falt": "founded",
+      "andring": "ny uppgift",
+      "gammalt": null,
+      "nytt": 2021,
+      "status": "confirmed",
+      "kalla": "https://www.allabolag.se/5593419129"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "grunden-ai",
+      "namn": "grunden.ai",
+      "falt": "coordinates",
+      "andring": "ny uppgift",
+      "gammalt": null,
+      "nytt": {
+        "lat": 59.38059,
+        "lng": 18.02794
+      },
+      "status": "claimed",
+      "kalla": "https://grunden.ai/contact/"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "grunden-ai",
+      "namn": "grunden.ai",
+      "falt": "legal_name",
+      "andring": "ny uppgift",
+      "gammalt": null,
+      "nytt": "Grunden AI AB",
+      "status": "confirmed",
+      "kalla": "https://www.allabolag.se/5593419129"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "grunden-ai",
+      "namn": "grunden.ai",
+      "falt": "evidence",
+      "andring": "ändrad",
+      "gammalt": [
+        "https://grunden.ai/docs",
+        "https://infra.opensverige.se/leverantor/grunden-ai"
+      ],
+      "nytt": [
+        "https://grunden.ai/docs",
+        "https://grunden.ai/sv/",
+        "https://infra.opensverige.se/leverantor/grunden-ai"
+      ],
+      "status": null,
+      "gammal_status": null,
+      "kalla": null
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "grunden-ai",
+      "namn": "grunden.ai",
+      "falt": "kommun",
+      "andring": "ny status",
+      "gammalt": "0180",
+      "nytt": "0180",
+      "status": "confirmed",
+      "gammal_status": "claimed",
+      "kalla": "https://www.allabolag.se/5593419129"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "grunden-ai",
+      "namn": "grunden.ai",
+      "falt": "org_number",
+      "andring": "ny status",
+      "gammalt": "559341-9129",
+      "nytt": "559341-9129",
+      "status": "confirmed",
+      "gammal_status": "claimed",
+      "kalla": "https://www.allabolag.se/5593419129"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "elva-group",
+      "namn": "Elva Group",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://elva-group.com"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "cc4820a610",
+      "id": "beebyte",
+      "namn": "beebyte",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://www.beebyte.se"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "225a7f240f",
+      "id": "bitnomad",
+      "namn": "BitNomad",
+      "falt": "offers",
+      "andring": "ändrad",
+      "gammalt": [
+        "utveckling"
+      ],
+      "nytt": [
+        "utveckling",
+        "oppen_kallkod"
+      ],
+      "status": "claimed",
+      "gammal_status": "claimed",
+      "kalla": "https://bitnomad.se"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "225a7f240f",
+      "id": "bitnomad",
+      "namn": "BitNomad",
+      "falt": "description",
+      "andring": "ändrad",
+      "gammalt": "Konsultbolag inom systemutveckling som bygger AI-lösningar som automatiserar arbetsflöden och integreras med befintliga system. Utvecklar Tralala, en självhostad kanban där AI-agenter arbetar via API, och publicerar publika AI-skills som låter kodassistenter granska arkitektur, affärsidé och risker.",
+      "nytt": "Konsultbolag som bygger AI-agenter och automatiserade arbetsflöden. Utvecklar Tralala, en självhostad kanban där människor och AI-agenter arbetar via MCP och A2A utan cloud, samt Skills, öppna AI-skills som låter en kodassistent granska arkitektur, affärsmodell, konkurrenter och risker.",
+      "status": "claimed",
+      "gammal_status": "claimed",
+      "kalla": "https://bitnomad.se"
+    },
     {
       "datum": "2026-11-22",
       "commit": "c4db6501ec",

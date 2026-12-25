@@ -1,0 +1,111 @@
+id: social-climate-tech
+
+name:
+  value: Social Climate Tech
+  status: claimed
+  source_url: https://socialclimate.tech/aboutus
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #160 på GitHub."
+
+legal_name:
+  value: SOCIAL CLIMATE TECH
+  status: confirmed
+  source_url: https://www.allabolag.se/8025540256
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsen anger inget organisationsnummer. Numret kommer från tipset. Registrets namn och ort (Glimåkra) stämmer med webbplatsens."
+
+type:
+  value: community
+  status: confirmed
+  source_url: https://www.allabolag.se/8025540256
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Ideell förening."
+
+org_number:
+  value: "802554-0256"
+  status: confirmed
+  source_url: https://www.allabolag.se/8025540256
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://socialclimate.tech
+
+description:
+  value: "Ideell förening i Glimåkra som utvecklar programvara och håller kurser. Bygger FenrirGuard, ett skrivbordsprogram som analyserar e-post med en lokal språkmodell via Ollama eller en molnbaserad AI-tjänst och skickar rapporter."
+  status: claimed
+  source_url: https://socialclimate.tech/fenrirguard/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [produkt, utbildning]
+  status: claimed
+  source_url: https://socialclimate.tech/aboutus
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Koden till FenrirGuard är publik men saknar licensfil. Webbplatsens villkor för koden tillåter inte kommersiell användning utan avtal, så den räknas inte som öppen källkod."
+
+areas:
+  value: [agenter_automation, sprakteknik]
+  status: claimed
+  source_url: https://socialclimate.tech/fenrirguard/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "1256"
+  status: confirmed
+  source_url: https://www.allabolag.se/8025540256
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Östra Göinge. Posten saknar nål: registrets adress är c/o och webbplatsen anger bara orten."
+
+founded:
+  value: 2025
+  status: confirmed
+  source_url: https://www.allabolag.se/8025540256
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2025-11-07."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/8025540256
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Registrerad."
+
+evidence:
+  - url: https://github.com/tottaz/sct-fenrirguard
+    kind: repo
+    title: "FenrirGuard: program som granskar e-post med AI, källkod"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Produktsidan på socialclimate.tech länkar till kodförrådet."
+  - url: https://socialclimate.tech/fenrirguard/
+    kind: produkt
+    title: "FenrirGuard: AI-baserad e-postassistent som kan köras lokalt"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+
+links:
+  linkedin: https://www.linkedin.com/company/social-climate-tech/
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25

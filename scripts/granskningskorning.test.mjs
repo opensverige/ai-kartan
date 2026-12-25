@@ -147,14 +147,12 @@ const listan = (v) => v.kommentarer.find((k) => k.user?.login === BOT.login && S
 const lagen = (v) => v.anrop.filter((a) => a.startsWith('POST') && a.includes('/statuses/')).length;
 const sist = (v) => v.statusar.at(-1);
 const skrivningar = (v) => v.anrop.filter((a) => !a.startsWith('GET ') && !a.startsWith('GIT '));
-const bockad = (kropp, villkor = () => true) => kropp.split('\n').map((rad) => (rad.startsWith('- [ ] ') && villkor(rad) ? rad.replace('- [ ] ', '- [x] ') : rad)).join('\n');
-const bocka = (v, villkor) => v.redigera(listan(v), (b) => bockad(b, villkor));
+/** Listans egna punkter, som rader i kommentaren. */
+const punktrader = (kropp) => kropp.split('\n').filter((r) => /^- .* <!-- g:[^ ]+ -->$/.test(r));
 const RATT = { granskare: 'write' };
-/** En pull request med en ny organisation, där listan är skriven och allt är avbockat men inte intygat. */
-async function avbockad(extra = {}) {
+/** En pull request med en ny organisation, där listan är skriven men inte intygad. */
+async function medLista(extra = {}) {
   const g = github({ huvud: [README, org('exempel')], ratt: RATT, ...extra });
-  await kor(grund(g));
-  bocka(g.v);
   await kor(grund(g));
   return g;
 }
@@ -162,24 +160,19 @@ async function avbockad(extra = {}) {
 test('en ny organisation får en lista och ett gult läge', async () => {
   const g = github({ huvud: [README, org('exempel')] });
   await kor(grund(g));
-  assert.equal(listan(g.v).body.split('\n').filter((r) => r.startsWith('- [ ] ')).length, ANTAL_NY);
+  assert.equal(punktrader(listan(g.v).body).length, ANTAL_NY);
+  assert.doesNotMatch(listan(g.v).body, /^- \[[ xX]\]/m);
   assert.deepEqual([sist(g.v).state, sist(g.v).context, sist(g.v).sha], ['pending', KONTEXT, g.v.forsta]);
-  assert.match(sist(g.v).description, new RegExp(`0 av ${ANTAL_NY}`));
-});
-
-test('avbockat utan intyg är gult, och säger vad som återstår', async () => {
-  const g = await avbockad();
-  assert.equal(sist(g.v).state, 'pending');
-  assert.match(sist(g.v).description, /\/granskad/);
+  assert.match(sist(g.v).description, new RegExp(`^${ANTAL_NY} punkter att gå igenom.*/granskad`));
 });
 
 test('när en människa med skrivrätt har intygat blir läget grönt', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   const fore = skrivningar(g.v).length;
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
-  assert.match(sist(g.v).description, /intygade av granskare/);
+  assert.match(sist(g.v).description, /intygad av granskare/);
   // Listan skrivs inte om när den redan stämmer. Annars skulle intyget sluta gälla.
   assert.deepEqual(skrivningar(g.v).slice(fore), [`POST /repos/${REPO}/statuses/${g.v.forsta}`]);
   // Ett läge som redan står skrivs inte en gång till. GitHub tar bara emot tusen lägen per commit.
@@ -187,9 +180,9 @@ test('när en människa med skrivrätt har intygat blir läget grönt', async ()
   assert.equal(skrivningar(g.v).slice(fore).length, 1);
 });
 
-test('en bot som kryssar i rutorna får inte kontrollen grön', async () => {
-  // Rutorna är ikryssade, av vem som helst. Utan en människas intyg räcker det inte.
-  const g = await avbockad();
+test('en bot får inte kontrollen grön', async () => {
+  // Utan en människas intyg blir den aldrig grön, hur många gånger den än räknas om.
+  const g = await medLista();
   for (let n = 0; n < 3; n++) await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
   // Inte heller om boten själv skriver ordet.
@@ -200,7 +193,7 @@ test('en bot som kryssar i rutorna får inte kontrollen grön', async () => {
 });
 
 test('ett intyg från någon utan skrivrätt räknas inte', async () => {
-  const g = await avbockad({ ratt: { ...RATT, lasare: 'read' } });
+  const g = await medLista({ ratt: { ...RATT, lasare: 'read' } });
   g.v.kommentera('lasare', '/granskad');
   g.v.kommentera('okand', '/granskad');
   await kor(grund(g));
@@ -210,7 +203,7 @@ test('ett intyg från någon utan skrivrätt räknas inte', async () => {
 test('en redigerad kommentar är inget intyg', async () => {
   // Den som får skriva i repot kan ändra andras kommentarer. En kommentar som en människa skrev
   // om något annat får därför inte kunna göras om till ett intyg i efterhand.
-  const g = await avbockad();
+  const g = await medLista();
   const k = g.v.kommentera('granskare', 'Ser bra ut hittills.');
   g.v.redigera(k, () => '/granskad');
   await kor(grund(g));
@@ -218,15 +211,12 @@ test('en redigerad kommentar är inget intyg', async () => {
 });
 
 test('ett intyg gäller listan som den såg ut, inte ändringar efteråt', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
-  // Någon bockar ur en ruta och i den igen. Listan är ändrad efter intyget.
-  g.v.redigera(listan(g.v), (b) => b.replace('- [x] ', '- [ ] '));
-  await kor(grund(g));
-  assert.match(sist(g.v).description, new RegExp(`${ANTAL_NY - 1} av ${ANTAL_NY}`));
-  bocka(g.v);
+  // Någon redigerar listan och ställer tillbaka den. Texten är densamma, men ändrad efter intyget.
+  g.v.redigera(listan(g.v), (b) => b);
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
   assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
@@ -236,35 +226,33 @@ test('ett intyg gäller listan som den såg ut, inte ändringar efteråt', async
   assert.equal(sist(g.v).state, 'success');
 });
 
-test('ett intyg som skrevs före avbockningen gäller inte', async () => {
+test('ett intyg som skrevs innan listan fanns gäller inte', async () => {
   const g = github({ huvud: [README, org('exempel')], ratt: RATT });
-  await kor(grund(g));
   g.v.kommentera('granskare', '/granskad');
-  await kor(grund(g));
-  assert.match(sist(g.v).description, new RegExp(`0 av ${ANTAL_NY}`));
-  bocka(g.v);
-  await kor(grund(g));
-  assert.equal(sist(g.v).state, 'pending');
+  for (let n = 0; n < 2; n++) {
+    await kor(grund(g));
+    assert.equal(sist(g.v).state, 'pending');
+    assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
+  }
 });
 
-test('nytt innehåll i filen nollställer bockarna och intyget', async () => {
-  const g = await avbockad();
+test('nytt innehåll i filen gör att intyget slutar gälla', async () => {
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
   g.v.push([README, org('exempel', { text: yaml('exempel', 'https://annan.example') })]);
   await kor(grund(g));
   assert.deepEqual([sist(g.v).state, sist(g.v).sha], ['pending', g.v.huvud]);
-  assert.match(sist(g.v).description, new RegExp(`0 av ${ANTAL_NY}`));
+  assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
   assert.match(listan(g.v).body, /annan\.example/);
-  // Det gamla intyget räcker inte, ens när rutorna är ikryssade igen.
-  bocka(g.v);
+  // Det gamla intyget räcker inte nästa gång heller.
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
 });
 
-test('en commit som inte rör filen behåller både bockar och intyg', async () => {
-  const g = await avbockad();
+test('en commit som inte rör filen behåller intyget', async () => {
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   const kropp = listan(g.v).body;
@@ -275,16 +263,16 @@ test('en commit som inte rör filen behåller både bockar och intyg', async () 
 });
 
 test('skrivs listan om gäller inget äldre intyg, redan i samma körning', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
-  // En ny commit ändrar en regelfil. Organisationens fil är orörd, så bockarna står kvar, men
+  // En ny commit ändrar en regelfil. Organisationens fil är orörd, men
   // listan får en ny rad och är alltså inte längre den som intygades.
   g.v.push([README, org('exempel'), { namn: 'kriterier.md', text: 'nya kriterier' }]);
   await kor(grund(g));
   assert.match(listan(g.v).body, /ändrar också regelfiler/);
-  assert.equal(listan(g.v).body.split('\n').filter((r) => r.startsWith('- [x] ')).length, ANTAL_NY);
+  assert.equal(punktrader(listan(g.v).body).length, ANTAL_NY);
   assert.deepEqual([sist(g.v).state, sist(g.v).sha], ['pending', g.v.huvud]);
   assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
   // Samma svar nästa gång: läget får inte växla mellan två körningar utan att något har hänt.
@@ -319,7 +307,7 @@ test('en symbolisk länk i mappen gör kontrollen röd', async () => {
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'failure');
   assert.match(listan(g.v).body, /inte en vanlig fil/);
-  assert.equal(listan(g.v).body.includes('- [ ] '), false);
+  assert.equal(punktrader(listan(g.v).body).length, 0);
 });
 
 test('en fil med otillåtet namn i mappen gör kontrollen röd, inte grön', async () => {
@@ -334,7 +322,7 @@ test('en fil med otillåtet namn i mappen gör kontrollen röd, inte grön', asy
   assert.deepEqual([sist(g.v).state, sist(g.v).description], ['success', 'Inga organisationer ändras']);
 });
 
-test('en för stor fil gör kontrollen röd i stället för att ge en lista att bocka av', async () => {
+test('en för stor fil gör kontrollen röd i stället för att ge en lista att intyga', async () => {
   const g = github({ huvud: [README, org('exempel', { text: `id: exempel\n# ${'x'.repeat(300_000)}\n` })], ratt: RATT });
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'failure');
@@ -360,7 +348,7 @@ test('ett byte av id listar både den nya posten och den som försvinner', async
   // Filnamnet är id:t, och id:t står också i filen. Ett byte är därför alltid en ny fil och en borttagen.
   const g = github({ bas: [README, org('berget-ai')], huvud: [README, org('berget')] });
   await kor(grund(g));
-  assert.match(sist(g.v).description, new RegExp(`0 av ${ANTAL_NY + 1}`));
+  assert.match(sist(g.v).description, new RegExp(`^${ANTAL_NY + 1} punkter`));
   assert.match(listan(g.v).body, /`berget-ai` · tas bort/);
   assert.match(listan(g.v).body, /`berget` · ny/);
   assert.match(listan(g.v).body, /kvar under ett nytt id/);
@@ -369,14 +357,24 @@ test('ett byte av id listar både den nya posten och den som försvinner', async
 test('en fil som flyttas ut ur mappen räknas som borttagen', async () => {
   const g = github({ bas: [README, org('berget-ai')], huvud: [README, { namn: 'docs/arkiv/berget-ai.yaml', text: yaml('berget-ai') }] });
   await kor(grund(g));
-  assert.match(sist(g.v).description, /0 av 1/);
+  assert.match(sist(g.v).description, /^1 punkt att/);
   assert.match(listan(g.v).body, /`berget-ai` · tas bort/);
 });
 
-test('en ändrad organisation får den korta listan, och bocken gäller just den ändringen', async () => {
+test('en lista från tiden med kryssrutor skrivs om, och ett äldre intyg gäller inte', async () => {
+  const g = await medLista();
+  g.v.redigera(listan(g.v), (b) => b.split('\n').map((r) => (r.startsWith('- ') ? r.replace('- ', '- [x] ') : r)).join('\n'));
+  g.v.kommentera('granskare', '/granskad');
+  await kor(grund(g));
+  assert.equal(sist(g.v).state, 'pending');
+  assert.equal(punktrader(listan(g.v).body).length, ANTAL_NY);
+  assert.doesNotMatch(listan(g.v).body, /^- \[[ xX]\]/m);
+});
+
+test('en ändrad organisation får den korta listan', async () => {
   const g = github({ bas: [README, org('exempel')], huvud: [README, org('exempel', { text: yaml('exempel', 'https://ny.example') })], ratt: RATT });
   await kor(grund(g));
-  assert.match(sist(g.v).description, new RegExp(`0 av ${PUNKTER.andrad.length}`));
+  assert.match(sist(g.v).description, new RegExp(`^${PUNKTER.andrad.length} punkter`));
   assert.match(listan(g.v).body, /`exempel` · ändrad/);
 });
 
@@ -404,7 +402,7 @@ test('går ett anrop fel blir läget fel i stället för grönt, och listan rör
 });
 
 test('går rätten inte att slå upp räknas intyget inte, och läget blir fel', async () => {
-  const g = await avbockad({ vid: (metod, stig) => (stig.includes('/collaborators/') ? 502 : null) });
+  const g = await medLista({ vid: (metod, stig) => (stig.includes('/collaborators/') ? 502 : null) });
   const kropp = listan(g.v).body;
   g.v.kommentera('granskare', '/granskad');
   await assert.rejects(kor(grund(g)), /502/);
@@ -420,7 +418,7 @@ test('en commit som inte finns i förrådet stoppar kontrollen', async () => {
 });
 
 test('tusentals kommentarer stoppar inte kontrollen, och ett intyg långt ner hittas', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   for (let i = 0; i < 1200; i++) g.v.kommentera('nagon', 'brus');
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
@@ -428,19 +426,19 @@ test('tusentals kommentarer stoppar inte kontrollen, och ett intyg långt ner hi
 });
 
 test('en kommentar som bara ser ut som listan räknas inte', async () => {
-  const g = github({ huvud: [README, org('exempel')], kommentarer: [{ login: 'nagon', body: `${MARKOR}\n- [x] allt klart` }], ratt: RATT });
+  const g = github({ huvud: [README, org('exempel')], kommentarer: [{ login: 'nagon', body: `${MARKOR}\n- allt klart` }], ratt: RATT });
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
   assert.equal(g.v.kommentarer.length, 2);
 });
 
 test('rader som någon har tagit bort ur listan kommer tillbaka, och intyget slutar gälla', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   // En app med skrivrätt tar bort fyra punkter ur listan efter intyget.
   g.v.redigera(listan(g.v), (b) => b.split('\n').filter((r) => !/:(k2|k3|kalla|pu) -->/.test(r)).join('\n'));
   await kor(grund(g));
-  assert.equal(listan(g.v).body.split('\n').filter((r) => /^- \[[ x]\] /.test(r)).length, ANTAL_NY);
+  assert.equal(punktrader(listan(g.v).body).length, ANTAL_NY);
   assert.equal(sist(g.v).state, 'pending');
 });
 
@@ -463,7 +461,7 @@ test('ändras regelfiler står det i läget, med och utan organisationer', async
 });
 
 test('en lista som redan stämmer skrivs inte om, och ett grönt läge läser listan en gång till', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   const fore = g.v.anrop.length;
@@ -527,7 +525,7 @@ test('när anropsbudgeten är slut väntar körningen, om det går över inom ri
 test('en app som skriver i en människas namn intygar inte', async () => {
   // En AI-agent kan vara kopplad till en människas konto och skriva kommentarer i hennes namn.
   // GitHub märker ut sådana kommentarer, och de räknas inte.
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad', { viaApp: { slug: 'hjalpsam-agent', name: 'Hjälpsam agent' } });
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
@@ -537,30 +535,30 @@ test('en app som skriver i en människas namn intygar inte', async () => {
 });
 
 test('"/granskad inte än" intygar ingenting', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad inte än, väntar på svar om belägget');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
 });
 
-test('det någon bockar ur medan körningen arbetar skrivs inte över', async () => {
-  // Körningen läser listan, räknar, och skriver om den. Bockar granskaren ur en punkt däremellan
-  // får den inte komma tillbaka ikryssad.
-  const g = await avbockad();
+test('ändras listan medan körningen skriver om den räknas allt om', async () => {
+  const g = await medLista();
   g.v.push([README, org('exempel'), { namn: 'kriterier.md', text: 'nya kriterier' }]);
   let gjort = false;
   const vid = (metod, stig, v) => {
-    // Precis före skrivningen läser körningen kommentaren en gång till. Då har granskaren hunnit bocka ur.
+    // Precis före skrivningen läser körningen kommentaren en gång till. Då har någon hunnit ändra den.
     if (!gjort && metod === 'GET' && /\/issues\/comments\/\d+$/.test(stig)) {
       gjort = true;
-      v.redigera(listan(v), (b) => b.replace('- [x] ', '- [ ] '));
+      v.redigera(listan(v), (b) => b.replace('`Exempel AB`', '`Ett helt annat bolag`'));
     }
     return null;
   };
+  const fore = skrivningar(g.v).length;
   await kor(grund({ ...g, api: (m, s, k) => (vid(m, s.split('?')[0], g.v), g.api(m, s, k)) }));
   assert.equal(gjort, true);
-  assert.equal(listan(g.v).body.split('\n').filter((r) => r.startsWith('- [x] ')).length, ANTAL_NY - 1);
-  assert.match(sist(g.v).description, new RegExp(`${ANTAL_NY - 1} av ${ANTAL_NY}`));
+  assert.equal(skrivningar(g.v).slice(fore).filter((a) => a.startsWith('PATCH')).length, 1);
+  assert.match(listan(g.v).body, /Namn enligt filen: `Exempel AB`/);
+  assert.equal(sist(g.v).state, 'pending');
 });
 
 test('main räknas från sin senaste commit, inte från den pull requesten öppnades mot', async () => {
@@ -634,8 +632,8 @@ test('en gren med många vanliga commits granskas som vanligt', async () => {
   assert.match(listan(g.v).body, /ny\.example/);
 });
 
-test('en commit i main som inte rör organisationen ändrar varken bockar eller intyg', async () => {
-  const g = await avbockad();
+test('en commit i main som inte rör organisationen ändrar varken listan eller intyget', async () => {
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
@@ -653,7 +651,6 @@ test('ändrar main samma organisation efter intyget måste grenen ta in main inn
   const egen = post('Nytt namn AB', 'https://exempel.se');
   const g = github({ bas: [README, org('exempel', { text: post('Exempel AB', 'https://exempel.se') })], huvud: [README, org('exempel', { text: egen })], ratt: RATT });
   await kor(grund(g));
-  bocka(g.v);
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
@@ -666,11 +663,11 @@ test('ändrar main samma organisation efter intyget måste grenen ta in main inn
   assert.match(sist(g.v).description, /Main har också ändrat/);
   assert.ok(sist(g.v).description.length <= 140);
   assert.equal(listan(g.v).body, kropp);
-  // När grenen har tagit in main är filen i grenen den som går in. Då visas den, och bockarna börjar om.
+  // När grenen har tagit in main är filen i grenen den som går in. Då visas den, och intyget börjar om.
   g.v.push([README, org('exempel', { text: post('Nytt namn AB', 'https://annan.example') })], [g.v.huvud, g.v.bas]);
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
-  assert.match(sist(g.v).description, new RegExp(`0 av ${PUNKTER.andrad.length}`));
+  assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
   assert.match(listan(g.v).body, /Nytt namn AB/);
   assert.match(listan(g.v).body, /annan\.example/);
 });
@@ -793,7 +790,7 @@ test('byts mappen mot en länk blir kontrollen röd och säger varför', async (
   assert.equal(sist(g.v).state, 'failure');
   assert.match(sist(g.v).description, /mapp/i);
   assert.match(listan(g.v).body, /vanlig mapp/);
-  assert.equal(listan(g.v).body.includes('- [ ] '), false);
+  assert.equal(punktrader(listan(g.v).body).length, 0);
 });
 
 test('git läser trädet som det är, även med ovanliga filnamn', async () => {
@@ -815,12 +812,11 @@ test('git läser trädet som det är, även med ovanliga filnamn', async () => {
   await assert.rejects(f.git.slaIhop(c, 'main'));
 });
 
-test('en borttagning som är avbockad gäller filen som den såg ut, inte en som main har ändrat sedan dess', async () => {
+test('ett intyg på en borttagning gäller filen som den såg ut, inte en som main har ändrat sedan dess', async () => {
   // Granskaren intygar att posten ska bort. Sedan uppdateras posten i main, och grenen görs om
   // ovanpå main. Det som nu tas bort är en annan fil än den som intygades.
   const g = github({ bas: [README, org('gammal')], huvud: [README], ratt: RATT });
   await kor(grund(g));
-  bocka(g.v);
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
@@ -828,7 +824,7 @@ test('en borttagning som är avbockad gäller filen som den såg ut, inte en som
   g.v.push([README], [g.v.bas]);
   await kor(grund(g));
   assert.deepEqual([sist(g.v).state, sist(g.v).sha], ['pending', g.v.huvud]);
-  assert.match(sist(g.v).description, /0 av 1/);
+  assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
 });
 
 test('ändrar någon i listans text skrivs den om, och ett intyg på den ändrade listan gäller inte', async () => {
@@ -836,24 +832,23 @@ test('ändrar någon i listans text skrivs den om, och ett intyg på den ändrad
   // läser, eller gömma en organisation, och sedan låta en människa intyga det.
   for (const andra of [
     (b) => b.replace('`Exempel AB`', '`Ett helt annat bolag`'),
-    (b) => b.replace('### `exempel`', '<!--\n### `exempel`').split('\n').map((r) => (r.startsWith('- [') ? `<!--\n${r}` : r)).join('\n'),
+    (b) => b.replace('### `exempel`', '<!--\n### `exempel`').split('\n').map((r) => (r.startsWith('- ') ? `<!--\n${r}` : r)).join('\n'),
   ]) {
-    const g = await avbockad();
+    const g = await medLista();
     g.v.redigera(listan(g.v), andra);
     g.v.kommentera('granskare', '/granskad');
     await kor(grund(g));
     assert.equal(sist(g.v).state, 'pending');
     assert.match(listan(g.v).body, /Namn enligt filen: `Exempel AB`/);
     assert.equal(listan(g.v).body.includes('<!--\n'), false);
-    // Bockarna står kvar: det är texten som har rättats, inte granskningen som har gjorts om.
-    assert.equal(listan(g.v).body.split('\n').filter((r) => r.startsWith('- [x] ')).length, ANTAL_NY);
+    assert.equal(punktrader(listan(g.v).body).length, ANTAL_NY);
   }
 });
 
 test('radslut som en webbläsare har lagt till gör inte listan till en annan lista', async () => {
   const g = github({ huvud: [README, org('exempel')], ratt: RATT });
   await kor(grund(g));
-  g.v.redigera(listan(g.v), (b) => bockad(b).split('\n').join('\r\n'));
+  g.v.redigera(listan(g.v), (b) => b.split('\n').join('\r\n'));
   g.v.kommentera('granskare', '/granskad');
   const fore = skrivningar(g.v).length;
   await kor(grund(g));
@@ -862,7 +857,7 @@ test('radslut som en webbläsare har lagt till gör inte listan till en annan li
 });
 
 test('när listan skrivs om sätts läget först, så att ett gammalt grönt inte står kvar om skrivningen faller', async () => {
-  const g = await avbockad();
+  const g = await medLista();
   g.v.kommentera('granskare', '/granskad');
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'success');
@@ -873,14 +868,14 @@ test('när listan skrivs om sätts läget först, så att ett gammalt grönt int
   assert.equal(sist(g.v).state, 'pending');
 });
 
-test('bockas en punkt ur medan körningen arbetar blir läget inte grönt', async () => {
+test('ändras listan medan körningen arbetar blir läget inte grönt', async () => {
   let gjort = false;
-  const g = await avbockad({
+  const g = await medLista({
     vid: (metod, stig, v) => {
-      // Granskaren ångrar sig efter att körningen har läst listan men innan läget är skrivet.
+      // Någon ändrar listan efter att körningen har läst den men innan läget är skrivet.
       if (!gjort && stig.includes('/collaborators/')) {
         gjort = true;
-        v.redigera(listan(v), (b) => b.replace('- [x] ', '- [ ] '));
+        v.redigera(listan(v), (b) => b.replace('`Exempel AB`', '`Ett helt annat bolag`'));
       }
       return null;
     },
@@ -889,14 +884,13 @@ test('bockas en punkt ur medan körningen arbetar blir läget inte grönt', asyn
   await kor(grund(g));
   assert.equal(gjort, true);
   assert.equal(sist(g.v).state, 'pending');
-  assert.match(sist(g.v).description, new RegExp(`${ANTAL_NY - 1} av ${ANTAL_NY}`));
+  assert.match(sist(g.v).description, /ändrats eller dolts efter intyget/);
 });
 
 test('ett gammalt /granskad från någon utan skrivrätt gör inte att läget talar om ett intyg', async () => {
   const g = github({ huvud: [README, org('exempel')], ratt: RATT });
   g.v.kommentera('utomstaende', '/granskad');
   await kor(grund(g));
-  bocka(g.v);
   await kor(grund(g));
   assert.equal(sist(g.v).state, 'pending');
   assert.match(sist(g.v).description, /Skriv \/granskad i en kommentar för att intyga/);

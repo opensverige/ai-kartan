@@ -2,6 +2,10 @@
 
 Kodens och funktionernas historik. Dataändringar loggas separat och automatiskt i `history/changelog.json` och på sajten under Ändringar. Samma rader som här finns maskinläsbart i `history/bygglogg.json`.
 
+## 2026-12-25
+
+- Granskningen mot kriterierna har inga kryssrutor längre. Listan visar samma punkter som förut, men den som granskar skriver bara `/granskad` när källorna är öppnade och punkterna genomgångna. Intyget gäller alla organisationer i pull requesten och slutar gälla när en fil eller listan ändras. Bara en människa med skrivrätt kan intyga, som förut. Listor som redan finns skrivs om en gång, och de pull requesterna behöver ett nytt `/granskad`.
+
 ## 2026-12-07
 
 - Vägarna in syns överallt där man kan lägga till en organisation. Discord står först, eftersom #infra-intag går snabbast. Sedan formuläret, för den som inte har något konto. Sist GitHub, för ärenden och pull requests, också med förbättringar av kartan. Samma vägar i samma ordning står på Bidra, överst på Lägg till, under listan på kartan, på platssidorna och i sidfoten. Discord länkas via inbjudan, eftersom kanallänken bara fungerar för den som redan är med. I telefon syns Lägg till som en ikon i sidhuvudet och överst i menyn. Om säger inte längre att alla vägar kräver konto. Vägarna ligger i `src/components/VagarIn.astro`.

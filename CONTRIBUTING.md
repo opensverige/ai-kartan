@@ -76,22 +76,21 @@ Varje pull request som rör en fil i `data/organisationer/` får en kommentar me
 Så granskar du:
 
 1. Öppna källorna och pröva varje punkt.
-2. Bocka av punkterna genom att klicka i rutorna.
-3. Skriv `/granskad` ensamt på första raden i en ny kommentar. Det är ditt intyg, och först då blir läget grönt. Under raden får du skriva vad du vill.
+2. Skriv `/granskad` ensamt på första raden i en ny kommentar. Det är ditt intyg, och först då blir läget grönt. Under raden får du skriva vad du vill.
 
 Det här gäller:
 
 - Bara en människa med skrivrätt i repot kan intyga. Kommentaren ska vara ny och skriven av dig själv: en kommentar som har redigerats, som har dolts eller som en app har skrivit i ditt namn räknas inte.
 - Listan under varje organisation är ett utdrag ur filen. Anteckningar och en del fält visas inte där. Läs hela filen i pull requesten innan du intygar.
-- En bock gäller filen som den såg ut när du bockade. Ändras filen nollställs organisationens punkter, och intyget gäller inte längre.
+- Intyget gäller hela listan, alltså alla organisationer i pull requesten, som filerna såg ut när du skrev det. Ändras någon av filerna gäller intyget inte längre.
 - Listan visar det som går in i `main` om pull requesten slås ihop nu. När `main` får en ny commit blir ett grönt läge gult och räknas om av sig självt inom någon minut.
 - Läget blir rött när det inte går att säga säkert vad som går in. Läget säger vilket av tre skäl det är:
   - Grenen krockar med `main`. Gör om grenen ovanpå `main` (rebase). En konflikt i en organisation som löses med en sammanslagning ger nästa röda läge i listan här.
-  - `main` har ändrat samma organisation som grenen. Ta in `main` i grenen (Update branch, eller `git merge main`). Då är filen i grenen den som går in, punkterna börjar om och ett nytt intyg behövs.
+  - `main` har ändrat samma organisation som grenen. Ta in `main` i grenen (Update branch, eller `git merge main`). Då är filen i grenen den som går in, och ett nytt intyg behövs.
   - Grenens commits ger ett annat resultat en och en än tillsammans. Det spelar roll för Rebase and merge, som för in varje commit för sig. Slå ihop grenens commits till en.
-- Ändras listan efter ditt intyg, till exempel för att någon bockar ur en punkt, behövs ett nytt `/granskad`. Ändrar någon i listans text skrivs den tillbaka som den ska vara, och även då behövs ett nytt intyg. Dölj varken listan eller intyget: en dold kommentar räknas som ändrad.
+- Ändras listan efter ditt intyg behövs ett nytt `/granskad`. Ändrar någon i listans text skrivs den tillbaka som den ska vara, och även då behövs ett nytt intyg. Dölj varken listan eller intyget: en dold kommentar räknas som ändrad.
 - Läget sitter på pull requestens senaste commit. Två pull requests med samma senaste commit delar därför läge och skriver över varandras. Stäng dubbletten och kör om flödet på den riktiga.
-- AI får hjälpa dig att kontrollera att ett belägg visar det som påstås, men listan och intyget är dina. En bot kan kryssa i en ruta, och därför räcker inte rutorna: det är din kommentar som räknas. En agent som arbetar inloggad som du går inte att skilja från dig. Den regeln vilar därför på dig.
+- AI får hjälpa dig att kontrollera att ett belägg visar det som påstås, men intyget är ditt. En agent som arbetar inloggad som du går inte att skilja från dig. Den regeln vilar därför på dig.
 - Listan gäller organisationer. Ändringar av kriterier, schema, validering och flöden granskas inte av den, även när läget är grönt. Listan och läget säger till när sådana filer ändras.
 - Sista punkten i kriterier.md, att `npm run validera` är grön, prövas av kontrollen Schema, regler och länkar, jobbet i flödet Validera data och bygg.
 - Högst 30 organisationer per pull request. Fler än så delas upp.
@@ -99,7 +98,7 @@ Det här gäller:
 
 ### Granskningen är tvingande
 
-Läget heter Granskning mot kriterierna och är sedan 2026-11-04 en obligatorisk kontroll för `main`, i regeln under Settings → Rules, tillsammans med Schema, regler och länkar. Ingen pull request med en organisation går att merga innan listan är avbockad och intygad, inte heller för den som äger repot. Regeln kräver också pull request för alla ändringar och att grenen är uppdaterad mot `main` före merge, och den stoppar force push.
+Läget heter Granskning mot kriterierna och är sedan 2026-11-04 en obligatorisk kontroll för `main`, i regeln under Settings → Rules, tillsammans med Schema, regler och länkar. Ingen pull request med en organisation går att merga innan listan är intygad, inte heller för den som äger repot. Regeln kräver också pull request för alla ändringar och att grenen är uppdaterad mot `main` före merge, och den stoppar force push.
 
 Så är regeln byggd, för den som ska återskapa eller ändra den:
 

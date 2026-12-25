@@ -1,0 +1,107 @@
+id: island-ml
+
+name:
+  value: Island
+  status: claimed
+  source_url: https://island.ml/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #173 på GitHub."
+
+legal_name:
+  value: Island ML AB
+  status: confirmed
+  source_url: https://www.allabolag.se/5595426825
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens användningspolicy anger Island ML AB, utan organisationsnummer. Numret kommer från tipset och stämmer med registrets namn."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595426825
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559542-6825"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595426825
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://island.ml
+
+description:
+  value: "Tränar egna språkmodeller på de nordiska språken och engelska, avsedda för arbetsflöden som sortering, dataextraktion och sammanfattning. Den första modellen är öppen för en grupp betatestare via API."
+  status: claimed
+  source_url: https://island.ml/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [produkt, utveckling]
+  status: claimed
+  source_url: https://island.ml/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [sprakteknik, agenter_automation]
+  status: claimed
+  source_url: https://island.ml/model
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "0180"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595426825
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Stockholm. Posten saknar nål: webbplatsen anger ingen adress, och registrets adress ligger i en annan kommun och ser ut att vara en bostad."
+
+founded:
+  value: 2025
+  status: confirmed
+  source_url: https://www.allabolag.se/5595426825
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2025-09-01."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595426825
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://swedenaifactory.se/client-stories/2026/11/how-island-ml-is-building-a-nordic-language-model-from-the-ground-up/
+    kind: case
+    title: "Sweden AI Factory: Island ML förtränar nordiska språkmodeller från grunden"
+    status: confirmed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Sweden AI Factory har gett bolaget tillgång till beräkningskraft och anger omkring 27 000 GPU-timmar på Arrhenius."
+  - url: https://island.ml/model
+    kind: produkt
+    title: "Språkmodell för arbetsflöden, tränad främst på de nordiska språken och engelska"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25
