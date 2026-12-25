@@ -1,0 +1,101 @@
+id: enrooted
+
+name:
+  value: "enrooted"
+  status: claimed
+  source_url: https://www.enrooted.ai
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #191 på GitHub."
+
+legal_name:
+  value: "Enrooted AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595960740
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens sidfot anger samma organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595960740
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559596-0740"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595960740
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://www.enrooted.ai
+
+description:
+  value: "Erbjuder en AI-plattform för drift på kundens egna servrar eller i moln, med modellväxel, sökning i egna dokument (RAG) och stöd för AI-agenter. Håller också kurser och workshops."
+  status: claimed
+  source_url: https://www.enrooted.ai/tjanster/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [produkt, utveckling, utbildning]
+  status: claimed
+  source_url: https://www.enrooted.ai/tjanster/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://www.enrooted.ai/ai-stack/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "0180"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595960740
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Stockholm. Webbplatsen anger orten men ingen gatuadress, och det framgår inte om registrets adress är ett kontor eller en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2026
+  status: confirmed
+  source_url: https://www.allabolag.se/5595960740
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2026-07-31."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595960740
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://www.enrooted.ai/ai-stack/
+    kind: produkt
+    title: "enrooted AI-Stack: modellväxel, RAG och applikationslager för agenter"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Bolagets egen beskrivning av plattformen. Sidan visar ingen demo, kod eller namngiven kund."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25

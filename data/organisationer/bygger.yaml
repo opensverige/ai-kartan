@@ -1,0 +1,108 @@
+id: bygger
+
+name:
+  value: "Bygger"
+  status: claimed
+  source_url: https://bygger.ai
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #189 på GitHub."
+
+legal_name:
+  value: "BYGGER 01 AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5590226568
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens villkor anger BYGGER 01 AB som avtalspart men inget organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5590226568
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559022-6568"
+  status: confirmed
+  source_url: https://www.allabolag.se/5590226568
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://bygger.ai
+
+description:
+  value: "Utvecklar en tjänst med AI-agenter för små bolag och startups. Agenterna sköter bland annat e-post, mötesanteckningar, budget och kundregister."
+  status: claimed
+  source_url: https://bygger.ai/solutions
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [produkt]
+  status: claimed
+  source_url: https://bygger.ai/solutions
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://bygger.ai/solutions
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "1784"
+  status: confirmed
+  source_url: https://www.allabolag.se/5590226568
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Arvika. Webbplatsen anger ingen adress och registrets adress ser ut att vara en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2015
+  status: confirmed
+  source_url: https://www.allabolag.se/5590226568
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2015-08-12."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5590226568
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://bygger.ai/solutions
+    kind: produkt
+    title: "Bygger: AI-agenter för drift av små bolag"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Bolagets egen produktsida. Tjänsten kräver konto."
+  - url: https://bygger.ai/labs/pitch-deck-roast
+    kind: demo
+    title: "AI Pitch Deck Roast: AI-granskning av en uppladdad presentation"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Sidan har ett formulär för uppladdning utan konto. Granskningen är inte provkörd."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25
