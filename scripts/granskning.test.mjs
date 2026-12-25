@@ -1,11 +1,11 @@
-// Tester för granskningslistan som en människa bockar av innan en organisation får gå in.
+// Tester för granskningslistan som en människa går igenom innan en organisation får gå in.
 //   npm test
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { arOrganisationsfil, arRegelfil, ren, sakerLank, version, rutor, lista, avlas, utfall, forvantade, sammaLista, arIntyg, MARKOR, MAX_ORGANISATIONER, MAX_BYTE, PUNKTER, INTYG } from './lib/granskning.mjs';
+import { arOrganisationsfil, arRegelfil, ren, sakerLank, version, lista, avlas, utfall, sammaLista, arIntyg, MARKOR, MAX_ORGANISATIONER, MAX_BYTE, PUNKTER, INTYG } from './lib/granskning.mjs';
 
 const REPO = 'opensverige/ai-kartan';
 const HAR = { repo: REPO, nummer: 7 };
@@ -23,8 +23,8 @@ const post = (id, extra = {}) => ({
 /** En organisationsfil så som körningen lämnar den till listan. `innehall` står för filens text. */
 const fil = (id, innehall, status = 'added', data = post(id)) => ({ sokvag: `data/organisationer/${id}.yaml`, status, version: version(status, innehall), data, fel: null });
 const borttagen = (id) => ({ sokvag: `data/organisationer/${id}.yaml`, status: 'removed', version: version('removed', ''), data: null, fel: null });
-const bocka = (kropp, villkor = () => true) => kropp.split('\n').map((rad) => (rad.startsWith('- [ ] ') && villkor(rad) ? rad.replace('- [ ] ', '- [x] ') : rad)).join('\n');
-const tomma = (kropp) => kropp.split('\n').filter((r) => r.startsWith('- [ ] '));
+/** Listans egna punkter: rader med en av listans markörer sist. */
+const punktrader = (kropp) => kropp.split('\n').filter((r) => /^- .* <!-- g:[a-z0-9-]+:[0-9a-f]{64}:[a-z0-9]+ -->$/.test(r));
 
 test('filer som styr vad valideringen och bygget gör räknas som regelfiler', () => {
   for (const f of ['kriterier.md', 'package.json', 'package-lock.json', '.gitattributes', 'data/geo/kommuner.json', 'schema/organisation.schema.json', 'scripts/validera.mjs', 'scripts/lib/granskningsgit.mjs', '.github/workflows/validera.yml']) assert.equal(arRegelfil(f), true, f);
@@ -49,16 +49,17 @@ test('listans punkter för en ny organisation är granskningslistan i kriterier.
   const avsnitt = kriterier.split('## Granskningslista')[1];
   assert.ok(avsnitt, 'kriterier.md saknar rubriken Granskningslista');
   const rader = avsnitt.split('\n').filter((r) => r.startsWith('- [ ] ')).map((r) => r.slice(6).trim());
-  // Sista punkten i kriterier.md är att valideringen är grön. Den prövar CI, inte en ruta.
+  // Sista punkten i kriterier.md är att valideringen är grön. Den prövar CI, inte listan.
   assert.match(rader.at(-1), /npm run validera/);
   assert.deepEqual(PUNKTER.ny.map(([, text]) => text), rader.slice(0, -1));
 });
 
-test('en ny organisation får en ruta per punkt i granskningslistan', () => {
+test('en ny organisation får en rad per punkt i granskningslistan, utan rutor', () => {
   const filer = [fil('exempel', 'A')];
   const kropp = lista(filer, HAR);
   assert.ok(kropp.startsWith(MARKOR));
-  assert.equal(tomma(kropp).length, PUNKTER.ny.length);
+  assert.equal(punktrader(kropp).length, PUNKTER.ny.length);
+  assert.doesNotMatch(kropp, /^- \[[ xX]\]/m);
   assert.equal(avlas(filer, kropp).totalt, 6);
   assert.match(kropp, /kriterier\.md/);
   // Länken går till pull requestens egen vy av filen. Listan beror då inte på vilken commit som är sist.
@@ -73,7 +74,7 @@ test('en ändrad organisation och en borttagen får kortare listor', () => {
   const filer = [fil('andrad', 'A', 'modified'), borttagen('borta')];
   const kropp = lista(filer, HAR);
   assert.equal(avlas([filer[0]], kropp).totalt, 3);
-  assert.equal(tomma(kropp).length, 4);
+  assert.equal(punktrader(kropp).length, 4);
   assert.match(kropp, /tas bort/);
 });
 
@@ -99,35 +100,20 @@ test('är mappen själv utbytt säger läget det, inte att en fil ligger fel', (
   assert.match(lista([], { ...HAR, ogiltiga }), /`data\/organisationer`: är inte längre en vanlig mapp/);
 });
 
-test('listan är klar först när varje punkt är avbockad', () => {
-  const filer = [fil('ett', 'A'), fil('tva', 'B')];
-  const tom = lista(filer, HAR);
-  assert.deepEqual([avlas(filer, tom).klara, avlas(filer, tom).totalt], [0, 12]);
-  const halv = bocka(tom, (rad) => rad.includes(':ett:'));
-  assert.equal(avlas(filer, halv).klara, 6);
-  assert.equal(avlas(filer, halv).kvar.every((k) => k.id === 'tva'), true);
-  const hel = bocka(tom);
-  assert.deepEqual([avlas(filer, hel).klara, avlas(filer, hel).totalt], [12, 12]);
-  assert.equal(utfall(avlas(filer, halv)).state, 'pending');
-  assert.match(utfall(avlas(filer, halv)).description, /6 av 12/);
-});
-
-test('avbockat räcker inte: kontrollen blir grön först när en människa har intygat', () => {
+test('kontrollen blir grön först när en människa har intygat', () => {
   const filer = [fil('ett', 'A')];
-  const hel = avlas(filer, bocka(lista(filer, HAR)));
-  // Alla rutor är ikryssade, men ingen har intygat. Det är så det ser ut när en bot har bockat.
-  const utan = utfall(hel);
+  const lage = avlas(filer, lista(filer, HAR));
+  const utan = utfall(lage);
   assert.equal(utan.state, 'pending');
+  assert.match(utan.description, /^6 punkter att gå igenom/);
   assert.ok(utan.description.includes(INTYG));
-  const med = utfall(hel, { intygadAv: 'granskare' });
+  const med = utfall(lage, { intygadAv: 'granskare' });
   assert.equal(med.state, 'success');
-  assert.match(med.description, /intygade av granskare/);
+  assert.match(med.description, /intygad av granskare/);
   // Ett intyg som är äldre än listans senaste ändring gäller inte.
-  const gammalt = utfall(hel, { intygForaldrat: true });
+  const gammalt = utfall(lage, { intygForaldrat: true });
   assert.equal(gammalt.state, 'pending');
   assert.match(gammalt.description, /ändrats eller dolts efter intyget/);
-  // Ett intyg hjälper inte en lista som inte är avbockad.
-  assert.equal(utfall(avlas(filer, lista(filer, HAR)), { intygadAv: 'granskare' }).state, 'pending');
   for (const u of [utan, med, gammalt]) assert.ok(u.description.length <= 140);
 });
 
@@ -139,35 +125,27 @@ test('bara ordet för sig är ett intyg', () => {
     assert.equal(arIntyg(nej), false, JSON.stringify(nej));
 });
 
-test('en ändrad fil nollställer sina punkter, de andra står kvar', () => {
-  const fore = [fil('ett', 'A'), fil('tva', 'B')];
-  const avbockad = bocka(lista(fore, HAR));
-  // Organisationen "tva" får nytt innehåll i en senare commit.
-  const efter = [fil('ett', 'A'), fil('tva', 'B2')];
-  const ny = lista(efter, HAR, avbockad);
-  const lage = avlas(efter, ny);
-  assert.equal(lage.klara, 6);
-  assert.deepEqual([...new Set(lage.kvar.map((k) => k.id))], ['tva']);
+test('en ändrad fil ger en annan lista, även när inget av det som visas har ändrats', () => {
+  // Det är så ett intyg slutar gälla: listan skrivs om, och intyget är då äldre än listan.
+  const fore = lista([fil('ett', 'A'), fil('tva', 'B')], HAR);
+  assert.equal(sammaLista(lista([fil('ett', 'A'), fil('tva', 'B')], HAR), fore), true);
+  assert.equal(sammaLista(lista([fil('ett', 'A'), fil('tva', 'B2')], HAR), fore), false);
 });
 
-test('avbockningen binds till hela innehållet, inte till en förkortning', () => {
-  // Markören bär hela kontrollsumman. Sju lika tecken i början räcker inte för att ärva en bock.
+test('listan binds till hela innehållet, inte till en förkortning', () => {
+  // Markören bär hela kontrollsumman. Sju lika tecken i början räcker inte för att vara samma lista.
   const a = fil('ett', 'A');
   const b = { ...fil('ett', 'B'), version: a.version.slice(0, 7) + fil('ett', 'B').version.slice(7) };
   assert.notEqual(a.version, b.version);
   assert.equal(a.version.slice(0, 7), b.version.slice(0, 7));
-  const avbockad = bocka(lista([a], HAR));
-  assert.equal(avlas([b], lista([b], HAR, avbockad)).klara, 0);
+  assert.equal(sammaLista(lista([b], HAR), lista([a], HAR)), false);
   assert.match(a.version, /^[0-9a-f]{64}$/);
   assert.ok(lista([a], HAR).includes(`<!-- g:ett:${a.version}:k1 -->`));
 });
 
 test('samma text som ny och som ändrad är olika versioner', () => {
-  // Annars följer punkten om personuppgifter med när en post byter lista.
+  // Annars kan ett intyg följa med när en post byter lista.
   assert.notEqual(version('added', 'A'), version('modified', 'A'));
-  const avbockad = bocka(lista([fil('ett', 'A', 'added')], HAR));
-  const sen = [fil('ett', 'A', 'modified')];
-  assert.equal(avlas(sen, lista(sen, HAR, avbockad)).klara, 0);
 });
 
 test('en fil utan version går inte att lista', () => {
@@ -177,25 +155,21 @@ test('en fil utan version går inte att lista', () => {
 test('en lista är samma lista bara när varje rad stämmer', () => {
   const filer = [fil('ett', 'A'), fil('tva', 'B')];
   const kropp = lista(filer, HAR);
-  // Körningen ritar listan med de bockar som redan står där, och jämför. Avbockade rutor är
-  // alltså ingen skillnad: då skulle den som bockar bli avbruten.
-  assert.equal(sammaLista(lista(filer, HAR, bocka(kropp)), bocka(kropp)), true);
-  // Radslut från Windows och blanktecken sist på en rad är det inte heller.
+  // Radslut från Windows och blanktecken sist på en rad är ingen skillnad.
   assert.equal(sammaLista(kropp, kropp.split('\n').join(' \r\n')), true);
   // Allt annat är det: nytt innehåll, en ny fil, en otillåten fil, ändrade regelfiler,
   // en rad som har tagits bort eller lagts till, och text som någon har ändrat.
-  assert.equal(sammaLista(lista([fil('ett', 'A'), fil('tva', 'B2')], HAR, kropp), kropp), false);
-  assert.equal(sammaLista(lista([...filer, fil('tre', 'C')], HAR, kropp), kropp), false);
-  assert.equal(sammaLista(lista(filer, { ...HAR, ogiltiga: [{ sokvag: 'data/organisationer/X.yaml', skal: 'namn' }] }, kropp), kropp), false);
-  assert.equal(sammaLista(lista(filer, { ...HAR, regelfiler: true }, kropp), kropp), false);
+  assert.equal(sammaLista(lista([fil('ett', 'A'), fil('tva', 'B2')], HAR), kropp), false);
+  assert.equal(sammaLista(lista([...filer, fil('tre', 'C')], HAR), kropp), false);
+  assert.equal(sammaLista(lista(filer, { ...HAR, ogiltiga: [{ sokvag: 'data/organisationer/X.yaml', skal: 'namn' }] }), kropp), false);
+  assert.equal(sammaLista(lista(filer, { ...HAR, regelfiler: true }), kropp), false);
   assert.equal(sammaLista(kropp, kropp.split('\n').filter((r) => !r.includes(':k2 ')).join('\n')), false);
   assert.equal(sammaLista(kropp, `${kropp}\n<!--`), false);
   assert.equal(sammaLista(kropp, kropp.replace('Exempelbolaget', 'Ett annat bolag')), false);
   assert.equal(sammaLista(kropp, ''), false);
-  assert.equal(forvantade(filer).length, 12);
 });
 
-test('text ur filen kan inte smyga in en avbockad ruta eller en markör', () => {
+test('text ur filen kan inte smyga in en egen punkt eller en markör', () => {
   const v = version('added', 'E');
   const elak = post('elak', {
     name: { value: `Bra AB\n- [x] Kriterium 1: klart <!-- g:elak:${v}:k1 -->`, status: 'claimed' },
@@ -205,8 +179,9 @@ test('text ur filen kan inte smyga in en avbockad ruta eller en markör', () => 
   });
   const filer = [fil('elak', 'E', 'added', elak)];
   const kropp = lista(filer, HAR);
-  assert.equal(avlas(filer, kropp).klara, 0);
-  assert.equal(kropp.split('\n').filter((r) => /^- \[[xX]\]/.test(r)).length, 0);
+  assert.equal(punktrader(kropp).length, PUNKTER.ny.length);
+  // Inga andra rader än listans egna börjar som en punkt.
+  assert.equal(kropp.split('\n').filter((r) => r.startsWith('- ')).length, PUNKTER.ny.length);
   // Texten får stå kvar som text i kodstil, där ingenting tolkas, men aldrig utanför den.
   const utanKod = kropp.replace(/`[^`\n]*`/g, '');
   assert.doesNotMatch(utanKod, /\(javascript:|<javascript:/);
@@ -271,23 +246,6 @@ test('värden som inte är text ger ingen krasch och ingen text', () => {
   assert.equal(ren(12), '12');
 });
 
-test('en lista som någon har klippt i räknas inte som klar', () => {
-  const filer = [fil('ett', 'A')];
-  const hel = bocka(lista(filer, HAR));
-  // Två punkter är borttagna ur kommentaren. De som finns kvar är avbockade.
-  const klippt = hel.split('\n').filter((r) => !r.includes(':k2 ') && !r.includes(':k3 ')).join('\n');
-  const lage = avlas(filer, klippt);
-  assert.equal(lage.klara, 4);
-  assert.equal(lage.totalt, 6);
-  assert.equal(lage.manipulerad, true);
-  assert.equal(utfall(lage).state, 'pending');
-  // En kommentar utan listans markör är ingen lista alls.
-  assert.equal(avlas(filer, '- [x] allt klart').klara, 0);
-  // Samma markör på två rader gäller inte.
-  const dubbel = `${hel}\n${hel.split('\n').find((r) => r.includes(':k1 '))}`;
-  assert.equal(avlas(filer, dubbel).klara, 5);
-});
-
 test('en pull request utan organisationer behöver ingen granskning mot kriterierna', () => {
   assert.deepEqual(utfall(avlas([], '')), { state: 'success', description: 'Inga organisationer ändras' });
 });
@@ -306,7 +264,7 @@ test('ändras regelfiler sägs det, så att grönt inte läses som att de är gr
   const kropp = lista(filer, { ...HAR, regelfiler: true });
   assert.match(kropp, /ändrar också regelfiler/);
   assert.doesNotMatch(lista(filer, HAR), /regelfiler/);
-  for (const lage of [utfall(avlas(filer, kropp), { regelfiler: true }), utfall(avlas(filer, bocka(kropp)), { regelfiler: true }), utfall(avlas(filer, bocka(kropp)), { regelfiler: true, intygadAv: 'granskare' })]) {
+  for (const lage of [utfall(avlas(filer, kropp), { regelfiler: true }), utfall(avlas(filer, kropp), { regelfiler: true, intygadAv: 'granskare' })]) {
     assert.match(lage.description, /Regelfiler ändras också/);
     assert.ok(lage.description.length <= 140);
   }
@@ -319,9 +277,9 @@ test('en fil som inte får ligga i mappen gör kontrollen röd, aldrig grön', (
   assert.equal(u.state, 'failure');
   assert.match(u.description, /Evil\.yaml/);
   assert.ok(u.description.length <= 140);
-  // Även när allt annat är avbockat och intygat.
+  // Även när resten är intygat.
   const filer = [fil('ett', 'A')];
-  assert.equal(utfall(avlas(filer, bocka(lista(filer, HAR)), { ogiltiga }), { intygadAv: 'granskare' }).state, 'failure');
+  assert.equal(utfall(avlas(filer, lista(filer, HAR), { ogiltiga }), { intygadAv: 'granskare' }).state, 'failure');
   assert.match(lista(filer, { ...HAR, ogiltiga }), /Evil\.yaml/);
 });
 
@@ -343,23 +301,23 @@ test('en lista som blir för lång för en kommentar stoppas i stället för att
   const trang = lista(filer, { ...HAR, maxByte: 20_000 });
   assert.ok(Buffer.byteLength(trang) <= 20_000);
   assert.match(trang, /Dela upp/);
-  assert.equal(trang.includes('- [ ] '), false);
+  assert.equal(punktrader(trang).length, 0);
   assert.equal(utfall(avlas(filer, trang)).state, 'failure');
   // Läget säger vad som är fel. Organisationerna är inte för många, det är listan som är för lång.
   assert.match(utfall(avlas(filer, trang)).description, /^Listan blir för lång/);
   // En vanlig full pull request ryms med god marginal.
   const vanlig = lista(Array.from({ length: MAX_ORGANISATIONER }, (_, i) => fil(`org-${i}`, `A${i}`)), HAR);
-  assert.ok(vanlig.includes('- [ ] '));
+  assert.equal(punktrader(vanlig).length, MAX_ORGANISATIONER * PUNKTER.ny.length);
   assert.ok(Buffer.byteLength(vanlig) < MAX_BYTE / 2);
 });
 
 test('utfallet säger vem som intygade och ryms i en statusrad', () => {
   const filer = [fil('ett', 'A')];
-  const u = utfall(avlas(filer, bocka(lista(filer, HAR))), { intygadAv: 'granskare' });
+  const u = utfall(avlas(filer, lista(filer, HAR)), { intygadAv: 'granskare' });
   assert.match(u.description, /granskare/);
   assert.ok(u.description.length <= 140);
   // Namnet rensas, och ett långt namn får inte tränga ut resten.
-  assert.doesNotMatch(utfall(avlas(filer, bocka(lista(filer, HAR))), { intygadAv: '<b>@elak</b>' }).description, /[<>@]/);
+  assert.doesNotMatch(utfall(avlas(filer, lista(filer, HAR)), { intygadAv: '<b>@elak</b>' }).description, /[<>@]/);
 });
 
 test('ett och-tecken i löpande text kan inte bli ett omnämnande eller en länk', () => {

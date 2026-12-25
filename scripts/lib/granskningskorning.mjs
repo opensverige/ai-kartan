@@ -14,11 +14,9 @@
 //     har flyttat sig sedan grenen skapades. Läget sätts på den commit som slogs ihop i uträkningen.
 //     Går det inte att säga säkert vad som går in blir läget rött: vid en konflikt, när grenens
 //     commits ger något annat en och en än tillsammans, och när main har ändrat samma organisation.
-//   - Vilka punkter som är avbockade står i flödets egen kommentar.
 //   - Att en människa har gått igenom listan intygas i en egen kommentar, skriven av någon med
-//     skrivrätt, aldrig redigerad och nyare än listans senaste ändring. En bot kan kryssa i en
-//     ruta, men den kan inte skriva en kommentar i en människas namn utan att GitHub märker ut
-//     kommentaren som skriven genom en app, och sådana räknas inte.
+//     skrivrätt, aldrig redigerad och nyare än listans senaste ändring. En kommentar som en app
+//     skriver i en människas namn märks ut av GitHub, och sådana räknas inte.
 //
 // Går något fel blir läget "error", aldrig grönt, och listan rörs inte.
 
@@ -272,23 +270,22 @@ export async function kor({ api, git, repo, nummer, torrt = false, korning = nul
       let kropp = egen?.body ?? '';
       // Listan ritas varje gång och jämförs med den som står där, rad för rad. Den som kan
       // redigera kommentaren kan då inte byta ut eller gömma det granskaren läser. Listan skrivs
-      // bara om när den skiljer sig: annars skulle den som bockar bli avbruten, och ett intyg
-      // skulle sluta gälla utan att något har ändrats.
+      // bara om när den skiljer sig: annars skulle ett intyg sluta gälla utan att något har ändrats.
       if (filer.length > 0 || ogiltiga.length > 0 || egen) {
         if (filer.length <= MAX_ORGANISATIONER) for (const fil of filer) await lasFil(git, fil);
-        const ratt = lista(filer, { repo, nummer, ...lage }, kropp);
+        const ratt = lista(filer, { repo, nummer, ...lage });
         if (!sammaLista(ratt, kropp)) kropp = ratt;
       }
       const skrivs = kropp !== (egen?.body ?? '');
       const avlast = avlas(filer, kropp, { ogiltiga });
 
-      // Ett intyg behövs först när allt är avbockat. Skrivs listan om nu gäller inget äldre intyg.
+      // Skrivs listan om nu gäller inget äldre intyg.
       let intyg = { intygadAv: '', intygForaldrat: false };
-      if (avlast.totalt > 0 && avlast.klara === avlast.totalt && !avlast.forManga && !ogiltiga.length) {
+      if (avlast.totalt > 0 && !ogiltiga.length) {
         intyg = await hittaIntyg(api, repo, kommentarer, skrivs || !egen ? Infinity : Date.parse(egen.updated_at));
       }
       const resultat = utfall(avlast, { ...intyg, regelfiler });
-      logg(`${filer.length} organisationsfiler · ${avlast.klara} av ${avlast.totalt} punkter avbockade · ${resultat.state}: ${resultat.description}`);
+      logg(`${filer.length} organisationsfiler · ${avlast.totalt} punkter · ${resultat.state}: ${resultat.description}`);
       if (torrt) return { resultat, kommentar: kropp, lage: avlast };
 
       if (!(await oforandrad())) {
@@ -310,7 +307,7 @@ export async function kor({ api, git, repo, nummer, torrt = false, korning = nul
         lank = (await api('POST', `/repos/${repo}/issues/${nummer}/comments`, { body: kropp })).html_url ?? lank;
       } else if (egen && resultat.state === 'success') {
         // Grönt bygger på listan som den lästes i början av körningen. Den läses en gång till,
-        // så att en punkt som bockats ur under tiden inte blir grön.
+        // så att en lista som ändrats under tiden inte blir grön.
         const nu = await api('GET', `/repos/${repo}/issues/comments/${egen.id}`);
         if (nu.body !== egen.body || nu.updated_at !== egen.updated_at) {
           omIgen('Listan');

@@ -1,8 +1,8 @@
 # Ser till att kriterierna gås igenom av en människa innan en organisation går in på kartan.
 #
 # Varje pull request som rör en fil i data/organisationer får en kommentar med kriterierna per
-# organisation. Läget "Granskning mot kriterierna" är gult tills varje punkt är avbockad och en
-# människa med skrivrätt har skrivit /granskad i en egen kommentar. Görs läget tvingande för
+# organisation. Läget "Granskning mot kriterierna" är gult tills en människa med skrivrätt har
+# gått igenom punkterna och skrivit /granskad i en egen kommentar. Görs läget tvingande för
 # main går pull requesten inte att merga innan dess.
 #
 # Säkerhet:
@@ -11,17 +11,16 @@
 #     dem checkas ut eller körs.
 #   - Inget ur pull requesten eller kommentarerna sätts in i ett skalkommando.
 #   - Körningen minns ingenting. Varje gång räknar den ut läget på nytt: vilka organisationer som
-#     ändras, vad som är avbockat i flödets egen kommentar, och vem som har intygat. Vilken
+#     ändras, om flödets egen kommentar stämmer, och vem som har intygat. Vilken
 #     händelse som startade körningen spelar ingen roll, så en körning som uteblir eller hoppas
 #     över kan inte ge grönt.
 #   - Vilka organisationer som ändras är skillnaden mellan main som den är nu och det main blir
 #     om pull requesten slås ihop nu. Sammanslagningen räknas ut med git. När main får en ny
 #     commit görs därför gröna lägen gula och räknas om för varje öppen pull request, se jobbet
 #     efter-main.
-#   - En bock gäller filens version. Ändras filen nollställs bocken.
-#   - Rutorna kan kryssas i av vem som helst med skrivrätt, även en bot. Därför krävs intyget:
-#     en kommentar som ingen har redigerat, skriven av en människa med skrivrätt efter listans
-#     senaste ändring.
+#   - Listan bär filens version. Ändras filen ändras listan, och intyget slutar gälla.
+#   - Intyget är en kommentar som ingen har redigerat, skriven av en människa med skrivrätt efter
+#     listans senaste ändring.
 #
 # Flödet heter något annat än läget med flit. Den gröna bocken för själva körningen ska inte
 # gå att förväxla med läget, som är det som ska göras tvingande.
