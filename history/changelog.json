@@ -1,8 +1,56 @@
 {
-  "generated_at": "2026-12-25T19:24:19Z",
-  "antal": 602,
+  "generated_at": "2026-12-25T19:25:51Z",
+  "antal": 606,
   "senaste_andring": "2026-12-25",
   "rader": [
+    {
+      "datum": "2026-12-25",
+      "commit": "ac106784c4",
+      "id": "vector-point",
+      "namn": "Vector Point",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://vectorpoint.se"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "ac106784c4",
+      "id": "shiftic",
+      "namn": "Shiftic",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://www.shiftic.com"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "ac106784c4",
+      "id": "nordsym",
+      "namn": "NordSym",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://nordsym.se"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "ac106784c4",
+      "id": "code-mnky",
+      "namn": "Code Mnky",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://codemonkeyconsulting.se"
+    },
     {
       "datum": "2026-12-25",
       "commit": "9a18b7cf83",
