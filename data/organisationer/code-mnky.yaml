@@ -1,0 +1,101 @@
+id: code-mnky
+
+name:
+  value: "Code Mnky"
+  status: claimed
+  source_url: https://codemonkeyconsulting.se
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #180 på GitHub."
+
+legal_name:
+  value: "Code Mnky Consulting AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5590254271
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsen anger bolagsnamnet Code Mnky Consulting AB men inget organisationsnummer. Namnet, orten Hässleholm och startåret 2015 stämmer med registret."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5590254271
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559025-4271"
+  status: confirmed
+  source_url: https://www.allabolag.se/5590254271
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://codemonkeyconsulting.se
+
+description:
+  value: "Konsultbolag inom backend, arkitektur och AI. Har byggt backend och integration mot språkmodeller för Telavox AI Assist, som transkriberar och sammanfattar telefonsamtal."
+  status: claimed
+  source_url: https://codemonkeyconsulting.se/work/telavox-ai-assist/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [utveckling]
+  status: claimed
+  source_url: https://codemonkeyconsulting.se/services/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [sprakteknik]
+  status: claimed
+  source_url: https://codemonkeyconsulting.se/work/telavox-ai-assist/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "1293"
+  status: confirmed
+  source_url: https://www.allabolag.se/5590254271
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Hässleholm. Webbplatsen anger orten men ingen adress, och registrets adress ser ut att vara en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2015
+  status: confirmed
+  source_url: https://www.allabolag.se/5590254271
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2015-09-04."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5590254271
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://codemonkeyconsulting.se/work/telavox-ai-assist/
+    kind: case
+    title: "Backend för Telavox AI Assist: transkribering och sammanfattning av samtal"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Bolagets egen beskrivning av ett konsultuppdrag åt Telavox sedan november 2025."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25

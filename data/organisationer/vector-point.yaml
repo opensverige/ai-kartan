@@ -1,0 +1,109 @@
+id: vector-point
+
+name:
+  value: "Vector Point"
+  status: claimed
+  source_url: https://vectorpoint.se
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #183 på GitHub."
+
+legal_name:
+  value: "Vector Point AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595892000
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens sidfot anger samma organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595892000
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559589-2000"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595892000
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://vectorpoint.se
+
+description:
+  value: "Konsultbolag som bygger AI-agenter för support, sökning i interna dokument och AI-miljöer åt företag. Publicerar testfall och kod för att pröva när en supportagent ska lämna över till en människa."
+  status: claimed
+  source_url: https://vectorpoint.se/ai-agenter/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [utveckling]
+  status: claimed
+  source_url: https://vectorpoint.se/tjanster/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Testkoden ligger publikt på GitHub men saknar licens, så den räknas inte som öppen källkod."
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://vectorpoint.se/ai-agenter/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "1384"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595892000
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Kungsbacka. Webbplatsen anger ingen gatuadress och registrets adress är en c/o-adress, så posten har ingen exakt position."
+
+founded:
+  value: 2026
+  status: confirmed
+  source_url: https://www.allabolag.se/5595892000
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2026-06-08."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595892000
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://github.com/asoftersin/Vectorpoint/tree/main/ai-agenter/test
+    kind: repo
+    title: "Tolv svenska testfall för supportagenter, med kod som kör dem mot en lokal språkmodell"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "README beskriver en körning med Gemma 4 i Ollama där 7 av 12 beslut blev rätt. Ärendena är påhittade."
+  - url: https://vectorpoint.se/ai-testning/
+    kind: demo
+    title: "AI-agent som testar en webbutik i webbläsaren och rapporterar fel"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Bolagets eget arbetsprov med en påhittad butik och Gemma 4, fem körningar."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25
