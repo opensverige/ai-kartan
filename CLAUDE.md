@@ -17,7 +17,7 @@ Tech Embassy – Sveriges öppna AI-karta. En statisk Astro-sajt byggd från `da
 7. **Ändra aldrig status på begäran** av en organisation. Läs bevis, uppdatera källa och datum.
 8. **Inga hemligheter i repot.** Inga nycklar, tokens eller `.env`-filer.
 9. **Kör `npm run validera`** innan du är klar. Grön validering är ett krav, inte ett mål.
-10. **Bocka aldrig av granskningslistan, och intyga den aldrig.** Kommentaren Granskning mot kriterierna på en pull request är människans. Redigera den aldrig, skriv aldrig `/granskad`, och merga aldrig en pull request som rör en organisation innan en människa har bockat av och intygat den.
+10. **Intyga aldrig granskningslistan.** Kommentaren Granskning mot kriterierna på en pull request är människans. Redigera den aldrig, skriv aldrig `/granskad`, och merga aldrig en pull request som rör en organisation innan en människa har gått igenom och intygat den.
 
 ## Arbetsflöde
 
@@ -58,7 +58,7 @@ node scripts/andringar.mjs --skriv-ut   # se vad som ändrats
 | `src/lib/data.ts` | Laddar allt en gång per bygge |
 | `src/components/KartApp.astro` | Karta, filter och lista (MapLibre, OpenFreeMap) |
 | `src/pages/organisation/[id].astro` | Permalänk per organisation |
-| `scripts/lib/granskning.mjs` | Granskningslistan som en människa bockar av på varje pull request med organisationer |
+| `scripts/lib/granskning.mjs` | Granskningslistan som en människa går igenom på varje pull request med organisationer |
 | `scripts/lib/granskningskorning.mjs` | Körningen som läser pull requesten, skriver listan och sätter läget |
 | `scripts/lib/granskningsgit.mjs` | Räknar med git ut vad pull requesten skulle ändra i main om den slogs ihop nu |
 | `api/tips.ts`, `src/lib/tipsform.ts` | Formuläret på /lagg-till: gör ett tips till ett ärende via en GitHub-app, se `docs/tips-formular.md` |

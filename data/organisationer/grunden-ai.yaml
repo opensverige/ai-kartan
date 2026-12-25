@@ -7,6 +7,14 @@ name:
   source_type: own_site
   verified_at: 2026-10-04
   verified_by: manual
+legal_name:
+  value: Grunden AI AB
+  status: confirmed
+  source_url: https://www.allabolag.se/5593419129
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens integritetspolicy anger samma namn och organisationsnummer."
 type:
   value: infrastruktur
   status: claimed
@@ -16,13 +24,13 @@ type:
   verified_by: manual
   note: "Kategori på infra: inference_api."
 org_number:
-  value: 559341-9129
-  status: claimed
-  source_url: https://grunden.ai
-  source_type: own_site
-  verified_at: 2026-08-06
-  verified_by: manual
-  note: Via infra.opensverige.se.
+  value: "559341-9129"
+  status: confirmed
+  source_url: https://www.allabolag.se/5593419129
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens integritetspolicy anger samma nummer."
 website: https://grunden.ai
 description:
   value: Driver inferens-API för språkmodeller på egen infrastruktur i Sverige.
@@ -51,12 +59,28 @@ areas:
   verified_by: manual
 kommun:
   value: "0180"
+  status: confirmed
+  source_url: https://www.allabolag.se/5593419129
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Stockholm. Kontoret ligger i en annan kommun (Solna), se position."
+coordinates:
+  value: { lat: 59.38059, lng: 18.02794 }
   status: claimed
-  source_url: https://grunden.ai
+  source_url: https://grunden.ai/contact/
   source_type: own_site
-  verified_at: 2026-10-04
-  verified_by: manual
-  note: Ort enligt infra.opensverige.se (Stockholm). Kontrollera mot register.
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Adress enligt webbplatsen. Geokodad med OpenStreetMap Nominatim (ODbL)."
+founded:
+  value: 2021
+  status: confirmed
+  source_url: https://www.allabolag.se/5593419129
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2021-10-21."
 active:
   value: true
   status: claimed
@@ -77,7 +101,13 @@ evidence:
     status: confirmed
     verified_at: 2026-10-04
     verified_by: manual
+  - url: https://grunden.ai/sv/
+    kind: produkt
+    title: "Grunden Cowork: AI-assistent för organisationer som körs på bolagets GPU:er i Sverige"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
 links:
   infra_id: grunden-ai
 record_created_at: 2026-10-04
-record_updated_at: 2026-10-04
+record_updated_at: 2026-12-25
