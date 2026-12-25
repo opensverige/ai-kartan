@@ -1,8 +1,39 @@
 {
-  "generated_at": "2026-11-22T00:44:19Z",
-  "antal": 587,
-  "senaste_andring": "2026-11-22",
+  "generated_at": "2026-12-25T18:41:48Z",
+  "antal": 589,
+  "senaste_andring": "2026-12-25",
   "rader": [
+    {
+      "datum": "2026-12-25",
+      "commit": "225a7f240f",
+      "id": "bitnomad",
+      "namn": "BitNomad",
+      "falt": "offers",
+      "andring": "ändrad",
+      "gammalt": [
+        "utveckling"
+      ],
+      "nytt": [
+        "utveckling",
+        "oppen_kallkod"
+      ],
+      "status": "claimed",
+      "gammal_status": "claimed",
+      "kalla": "https://bitnomad.se"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "225a7f240f",
+      "id": "bitnomad",
+      "namn": "BitNomad",
+      "falt": "description",
+      "andring": "ändrad",
+      "gammalt": "Konsultbolag inom systemutveckling som bygger AI-lösningar som automatiserar arbetsflöden och integreras med befintliga system. Utvecklar Tralala, en självhostad kanban där AI-agenter arbetar via API, och publicerar publika AI-skills som låter kodassistenter granska arkitektur, affärsidé och risker.",
+      "nytt": "Konsultbolag som bygger AI-agenter och automatiserade arbetsflöden. Utvecklar Tralala, en självhostad kanban där människor och AI-agenter arbetar via MCP och A2A utan cloud, samt Skills, öppna AI-skills som låter en kodassistent granska arkitektur, affärsmodell, konkurrenter och risker.",
+      "status": "claimed",
+      "gammal_status": "claimed",
+      "kalla": "https://bitnomad.se"
+    },
     {
       "datum": "2026-11-22",
       "commit": "c4db6501ec",
