@@ -19,13 +19,49 @@ Kriterierna står i [kriterier.md](kriterier.md). Tre stycken, inga andra.
 
 ## Från tips till post
 
-För granskare. Ett ärende med etiketten `tips` innehåller namn, webbplats och en länk, och ibland besöksadress och organisationsnummer. Ärenden från formuläret på sajten står på GitHub-appen och slutar med raden Skickat via formuläret. Den som tipsade har kanske inget konto: hen läser ärendet men kan inte svara, så fråga inget som väntar på svar. Resten skriver vi:
+För granskare. Ett ärende med etiketten `tips` innehåller namn, webbplats och en länk, och ibland besöksadress och organisationsnummer. Ärenden från formuläret på sajten står på GitHub-appen och slutar med raden Skickat via formuläret. Den som tipsade har kanske inget konto: hen läser ärendet men kan inte svara, så fråga inget som väntar på svar. Resten skriver vi.
+
+### Automatisk bearbetning (tips-bot)
+
+Tips-boten kör automatiskt vid nya och ändrade tips-ärenden:
+
+1. **Undersöker** webbplatsen och belägget med en LLM (OpenAI eller Anthropic)
+2. **Verifierar** att kriterierna uppfylls: svensk koppling, byggt något med AI, finns på riktigt
+3. **Skapar antingen:**
+   - Ett YAML-utkast och öppnar en PR med etiketten `utkast-bot`, **eller**
+   - En kommentar som förklarar vad som saknas och sätter etiketten `väntar-belägg`
+
+Boten kräver `OPENAI_API_KEY` eller `ANTHROPIC_API_KEY` i repo secrets. Saknas nyckeln kommenterar boten det i ärendet och väntar på mänsklig granskning.
+
+**Viktigt:** Boten öppnar bara utkast. En människa måste alltid granska mot kriterierna innan merge. Boten bockar aldrig av granskningslistan och skriver aldrig `/granskad`.
+
+### Bot-granskningsdata
+
+Varje PR från boten innehåller en maskinläsbar checklista i PR-beskrivningen:
+- Ärendenummer
+- Varje kriterium med källan som användes och vald status
+- Osäkerheter boten hade
+
+Detta är för sekundär granskning (t.ex. Grok Bot) och mänsklig transparens.
+
+### Manuell bearbetning (reserv)
+
+Om boten inte kan hantera ett tips, eller för öppna tips innan boten fanns:
 
 1. Läs webbplatsen och belägget. Uppfylls inte ett kriterium stängs ärendet med etiketten `kriterium-1`, `kriterium-2` eller `kriterium-3` och en mening om varför.
 2. Kopiera [data/MALL.yaml](data/MALL.yaml) till `data/organisationer/<id>.yaml` och fyll i. Det som står på organisationens egen webbplats blir `claimed` med `own_site`. Det som går att slå upp i ett register blir `confirmed`.
-3. En AI-agent får göra utkastet, märkt `verified_by: agent`. Tips om enskilda firmor läggs inte in än. Boten svarar att det kommer, och ärendet får ligga kvar.
+3. Märk `verified_by: agent` om en AI-agent gjorde utkastet, `verified_by: manual` om en människa gjorde det. Tips om enskilda firmor läggs inte in än.
 4. Öppna en pull request med `Closes #<ärendets nummer>` i beskrivningen, så stängs ärendet när posten är inne.
 5. Ge tipsaren erkännande. Lägg raden `Co-authored-by: <användarnamn> <<id>+<användarnamn>@users.noreply.github.com>` sist i commit-meddelandet, så syns de som bidragsgivare på repot. Id-numret står på `https://api.github.com/users/<användarnamn>`. Gör inte det för en enskild firma: namnet skulle ligga kvar i historiken även om posten tas bort.
+
+### Bearbeta öppna tips manuellt med boten
+
+För att köra boten på ett befintligt tips-ärende:
+1. Gå till Actions → Tips-bot → Run workflow
+2. Ange ärendenumret
+3. Boten undersöker och öppnar PR eller kommenterar
+
+Detta är användbart för att bearbeta backloggen av öppna tips.
 
 ## Statusdisciplinen
 
@@ -68,6 +104,14 @@ npm run build
 - Ingen databas, inga nycklar, inga hemligheter. Allt byggs från repot.
 - Håll sajten statisk, utan kakor och utan spårning av enskilda. Besök räknas anonymt, se integritetssidan. Lägg inte till fler skript som räknar eller följer besökare, och anropa aldrig räkningens `identify`, `group` eller `enableCookie`: de gör räkningen till ett sparat id.
 - Commit-meddelanden: `data: lägg till Exempelbolaget`, `fix(karta): …`, `docs: …`.
+
+### Hemligheter för CI
+
+Tips-boten (`tips-bot.yml`) kräver en LLM API-nyckel i repo secrets:
+- `OPENAI_API_KEY` (för GPT-4o), **eller**
+- `ANTHROPIC_API_KEY` (för Claude 3.5 Sonnet)
+
+Båda stöds. Boten väljer automatiskt baserat på vilken nyckel som finns. Saknas båda kommenterar boten det i ärendet och väntar på mänsklig granskning.
 
 ## För den som granskar
 

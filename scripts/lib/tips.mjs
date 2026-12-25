@@ -106,23 +106,26 @@ export function bedomTips(kropp, organisationer) {
   };
 }
 
+/** Vad som togs bort ur ärendet och varför. Används av tips.yml och tips-bot. */
+export function rensningstext(resultat) {
+  const delar = [];
+  if (resultat.nummerBort) {
+    delar.push('Ett nummer som såg ut som ett personnummer har tagits bort ur ärendet. För en enskild firma är organisationsnumret ett personnummer och ska aldrig skrivas här.');
+  }
+  if (resultat.adressBort) {
+    delar.push('Adressen har tagits bort ur ärendet. För en enskild firma är adressen oftast ett hem, och ärendet är öppet för alla.');
+  }
+  delar.push('Till den som granskar: radera även den tidigare versionen ur ärendets redigeringshistorik.');
+  return delar.join(' ');
+}
+
 /**
  * Svaret som boten skriver i ärendet. Det upprepar aldrig det tipsaren skrev:
  * texten ligger i ett publikt ärende och ska inte kunna användas för att nämna folk eller sprida länkar.
  */
 export function skrivSvar(resultat, { sajt, repo, andrad = false }) {
   const stycken = [];
-  if (resultat.rensadKropp) {
-    const delar = [];
-    if (resultat.nummerBort) {
-      delar.push('Ett nummer som såg ut som ett personnummer har tagits bort ur ärendet. För en enskild firma är organisationsnumret ett personnummer och ska aldrig skrivas här.');
-    }
-    if (resultat.adressBort) {
-      delar.push('Adressen har tagits bort ur ärendet. För en enskild firma är adressen oftast ett hem, och ärendet är öppet för alla.');
-    }
-    delar.push('Till den som granskar: radera även den tidigare versionen ur ärendets redigeringshistorik.');
-    stycken.push(delar.join(' '));
-  }
+  if (resultat.rensadKropp) stycken.push(rensningstext(resultat));
   if (resultat.fel.length) {
     stycken.push(
       `${andrad ? 'Tack, ärendet är uppdaterat.' : 'Tack!'} ${resultat.fel.length === 1 ? 'En sak behöver' : 'Några saker behöver'} rättas innan vi kan gå vidare:`,
