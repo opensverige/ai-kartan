@@ -2,6 +2,11 @@
 
 Kodens och funktionernas historik. Dataändringar loggas separat och automatiskt i `history/changelog.json` och på sajten under Ändringar. Samma rader som här finns maskinläsbart i `history/bygglogg.json`.
 
+## 2026-12-25
+
+- En plats utöver sätet får en egen prick och räknas på orten först när ett belägg visar AI-arbete just där. Belägget får fältet `platser` med kommunkoderna det gäller, och samma belägg kan gälla flera platser när länken visar det. Valideringen stoppar en kod som inte står i organisationens platser. En plats med belägg ritas som en kontur i kommunens rutnät och är med i kommunens och länets antal, filter, sökning och frågor. En plats utan belägg står som raden Har också kontor här på kommun- och länssidan, räknas inte, får ingen prick och skapar ingen ny sida. En organisation räknas en gång i totalen. Organisationssidan visar vid varje belägg vilka orter det gäller. Exporterna har kvar en punkt och en rad per organisation, och `data.geojson` säger per plats om den har belägg. Regeln står på Metod under Fler platser än sätet. Beslutet togs i ärende #75.
+- En organisation kan ha platser utöver sätet. Det nya fältet `platser` är en lista där varje plats är en uppgift med källa, datum och status, som alla andra fält, och anger bara en kommunkod. Egen webbplats ger egen uppgift, och ett register som listar arbetsställen kan ge bekräftad. Valideringen stoppar en kod som inte finns, sätets egen kommun och samma kommun två gånger. Platserna listas på organisationens sida. Kartan, kommun- och länssidorna och filtren visar än så länge bara sätet. Metoden, Personuppgifter, schemat och mallen säger den nya regeln. Knowit är första posten med platser. Förslaget kom i ärende #75.
+
 ## 2026-12-07
 
 - Vägarna in syns överallt där man kan lägga till en organisation. Discord står först, eftersom #infra-intag går snabbast. Sedan formuläret, för den som inte har något konto. Sist GitHub, för ärenden och pull requests, också med förbättringar av kartan. Samma vägar i samma ordning står på Bidra, överst på Lägg till, under listan på kartan, på platssidorna och i sidfoten. Discord länkas via inbjudan, eftersom kanallänken bara fungerar för den som redan är med. I telefon syns Lägg till som en ikon i sidhuvudet och överst i menyn. Om säger inte längre att alla vägar kräver konto. Vägarna ligger i `src/components/VagarIn.astro`.
