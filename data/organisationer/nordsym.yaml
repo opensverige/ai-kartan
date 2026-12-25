@@ -1,0 +1,108 @@
+id: nordsym
+
+name:
+  value: "NordSym"
+  status: claimed
+  source_url: https://nordsym.se
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #184 på GitHub."
+
+legal_name:
+  value: "NordSym AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595355768
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens integritetstext anger samma organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595355768
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559535-5768"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595355768
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://nordsym.se
+
+description:
+  value: "Bygger AI-agenter som arbetar i företags befintliga system. Har byggt chattassistenten på den egna webbplatsen och beskriver hur den väljer underlag till språkmodellen."
+  status: claimed
+  source_url: https://nordsym.se/teknik/agentens-underlag
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [utveckling]
+  status: claimed
+  source_url: https://nordsym.se/losningar
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://nordsym.se/losningar
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "0880"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595355768
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Kalmar. Webbplatsen skriver att bolaget finns i Stockholm men anger ingen adress. Registrets adress ligger i Stockholm och ser ut att vara en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2025
+  status: confirmed
+  source_url: https://www.allabolag.se/5595355768
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2025-06-24."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595355768
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://nordsym.se/teknik/agentens-underlag
+    kind: publikation
+    title: "Hur chattassistenten väljer underlag till modellen, med test av 72 ämnesbyten per språk"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Beskriver ett fel i den egna chatten, rättningen och testet på svenska och engelska."
+  - url: https://nordsym.se/?chat=1
+    kind: demo
+    title: "Chattassistenten på NordSyms webbplats"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Integritetstexten säger att meddelandena skickas till OpenAI för att ta fram svar."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25

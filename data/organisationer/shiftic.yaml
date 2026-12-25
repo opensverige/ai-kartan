@@ -1,0 +1,117 @@
+id: shiftic
+
+name:
+  value: "Shiftic"
+  status: claimed
+  source_url: https://www.shiftic.com
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #185 på GitHub."
+
+legal_name:
+  value: "Shiftic AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5594512666
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens sidfot anger samma organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5594512666
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559451-2666"
+  status: confirmed
+  source_url: https://www.allabolag.se/5594512666
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://www.shiftic.com
+
+description:
+  value: "Utvecklar en AI-baserad arbetsyta för att planera, driva och mäta förändringsarbete i organisationer. Tjänsten bedömer planer mot en modell som bygger på beteendeforskning."
+  status: claimed
+  source_url: https://www.shiftic.com/science
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [produkt]
+  status: claimed
+  source_url: https://www.shiftic.com/pricing
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [generell]
+  status: claimed
+  source_url: https://www.shiftic.com/science
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "0180"
+  status: confirmed
+  source_url: https://www.allabolag.se/5594512666
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Stockholm. Kontoret ligger i en annan kommun, Malmö, se position."
+
+coordinates:
+  value: { lat: 55.57839, lng: 12.93818 }
+  status: claimed
+  source_url: https://www.shiftic.com/about
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Adress enligt webbplatsens sidfot, geokodad med OpenStreetMap Nominatim (ODbL). Registret har samma adress."
+
+founded:
+  value: 2023
+  status: confirmed
+  source_url: https://www.allabolag.se/5594512666
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2023-10-06. Webbplatsen skriver grundat 2024, och att bolaget tidigare hette Tilda."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5594512666
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://www.shiftic.com/science
+    kind: produkt
+    title: "Shiftic: arbetsyta för förändringsarbete med samtals-AI och Behavior Shift Score"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Sidan beskriver hur samtals-AI kombineras med en poängmodell som är framtagen med RISE."
+  - url: https://app.shiftic.com
+    kind: produkt
+    title: "Shiftics app"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Kräver inloggning. Sidan visar bara inloggningen."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25
