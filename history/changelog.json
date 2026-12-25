@@ -1,8 +1,44 @@
 {
-  "generated_at": "2026-12-25T19:22:14Z",
-  "antal": 599,
+  "generated_at": "2026-12-25T19:24:19Z",
+  "antal": 602,
   "senaste_andring": "2026-12-25",
   "rader": [
+    {
+      "datum": "2026-12-25",
+      "commit": "9a18b7cf83",
+      "id": "system-verification",
+      "namn": "System Verification",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://systemverification.com"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "9a18b7cf83",
+      "id": "mda-consulting",
+      "namn": "MDA Consulting",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://mdac.se"
+    },
+    {
+      "datum": "2026-12-25",
+      "commit": "9a18b7cf83",
+      "id": "eteya",
+      "namn": "Eteya",
+      "falt": "hela posten",
+      "andring": "tillagd",
+      "gammalt": null,
+      "nytt": null,
+      "status": null,
+      "kalla": "https://eteya.ai/sv"
+    },
     {
       "datum": "2026-12-25",
       "commit": "cc4820a610",
