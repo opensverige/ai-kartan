@@ -17,13 +17,13 @@ const nyFilUrl = `${SAJT.repo}/new/main/data/organisationer`;
   stig="/bidra"
 >
   <h2 id="vagar">Så når du oss</h2>
-  <VagarIn form="kort" snart />
+  <VagarIn form="kort" />
 
   <h2 id="formular">Det här behöver vi</h2>
   <ul class="uppgifter">
     <li><strong>Lägga till.</strong> Namn, webbplats och en länk till något ni byggt med AI. Adress och organisationsnummer hjälper, men är valfria. Vi skriver posten.</li>
-    <li id="ratta"><strong>Rätta.</strong> Vad som är fel, och en länk som visar det.</li>
-    <li id="ta-bort"><strong>Ta bort.</strong> Vilken organisation det gäller. Nedlagd, dubblett eller vill inte vara med räcker som skäl.</li>
+    <li id="ratta"><strong>Rätta.</strong> Vad som är fel, och en länk som visar det. Utan konto i <a href={url('/ratta')}>formuläret</a>.</li>
+    <li id="ta-bort"><strong>Ta bort.</strong> Vilken organisation det gäller. Nedlagd, dubblett eller vill inte vara med räcker som skäl. Utan konto i <a href={url('/ratta?lage=bort')}>formuläret</a>.</li>
   </ul>
   <p>Vi svarar inom 14 dagar. Enskilda firmor kommer snart.</p>
 

@@ -2,7 +2,8 @@
 // Vägarna in till kartan, i samma ordning överallt: Discord går snabbast, formuläret kräver inget
 // konto, och på GitHub tas ärenden och pull requests emot. Kanallänken till #infra-intag fungerar
 // bara för den som redan är med på servern. Därför går Discord alltid också att nå via inbjudan.
-// Formuläret tar bara emot tillägg. Rättelser och borttagningar går via Discord och GitHub.
+// Formulären på sajten kräver inget konto: Lägg till för nya organisationer, och Rätta eller ta bort
+// för poster som redan finns.
 import { SAJT, url } from '../lib/data';
 import { ikon, logga } from '../lib/ikoner';
 
@@ -13,13 +14,11 @@ interface Props {
   fraga?: string;
   /** Sidan är själv formuläret. Då pekar formulärvägen nedåt i stället för till /lagg-till. */
   harFormular?: boolean;
-  /** Visar också vägen som inte finns än, e-post. Bara på Bidra. */
-  snart?: boolean;
   /** Radformen i en ruta, överst på en sida. */
   ruta?: boolean;
   class?: string;
 }
-const { form = 'rad', fraga = 'Saknas någon?', harFormular = false, snart = false, ruta = false, class: klass } = Astro.props;
+const { form = 'rad', fraga = 'Saknas någon?', harFormular = false, ruta = false, class: klass } = Astro.props;
 
 const arendeUrl = `${SAJT.repo}/issues/new/choose`;
 const rattaUrl = `${SAJT.repo}/issues/new?template=rattelse.yml`;
@@ -27,6 +26,7 @@ const bortUrl = `${SAJT.repo}/issues/new?template=borttagning.yml`;
 // Hur en pull request går till, för data och för kod.
 const prUrl = `${SAJT.repo}/blob/main/CONTRIBUTING.md`;
 const formularUrl = url('/lagg-till');
+const rattaFormularUrl = url('/ratta');
 const kanal = `#${SAJT.discordKanal.namn}`;
 ---
 
@@ -41,12 +41,15 @@ const kanal = `#${SAJT.discordKanal.namn}`;
     <li class="kort vag" id="formular-vag">
       <p class="kicker">Inget konto</p>
       <h3 class="vag__namn"><Fragment set:html={ikon('plus', 20)} />Formulär</h3>
-      <p>Tre fält här på sajten. Du får en länk och följer ärendet där.</p>
-      {harFormular ? (
-        <p class="meta">Formuläret står nedanför.</p>
-      ) : (
-        <a class="knapp knapp--ghost knapp--liten" href={formularUrl}>Lägg till en organisation</a>
-      )}
+      <p>Lägg till, rätta eller ta bort här på sajten. Du får en länk och följer ärendet där.</p>
+      <p class="vag__knappar">
+        {harFormular ? (
+          <span class="meta">Lägg till står nedanför.</span>
+        ) : (
+          <a class="knapp knapp--ghost knapp--liten" href={formularUrl}>Lägg till</a>
+        )}
+        <a class="knapp knapp--ghost knapp--liten" href={rattaFormularUrl}>Rätta eller ta bort</a>
+      </p>
     </li>
     <li class="kort vag" id="github">
       <p class="kicker">För förbättringar</p>
@@ -54,13 +57,6 @@ const kanal = `#${SAJT.discordKanal.namn}`;
       <p>Ett öppet ärende för att lägga till, <a href={rattaUrl} rel="noopener">rätta</a> eller <a href={bortUrl} rel="noopener">ta bort</a>. Eller förbättra kartan med en <a href={prUrl} rel="noopener">pull request</a>.</p>
       <a class="knapp knapp--ghost knapp--liten" href={arendeUrl} rel="noopener">Öppna ett ärende<Fragment set:html={ikon('ut', 14)} /></a>
     </li>
-    {snart && (
-      <li class="kort kort--mjuk vag vag--snart">
-        <p class="kicker">Kommer snart</p>
-        <h3 class="vag__namn"><Fragment set:html={ikon('brev', 20)} />E-post</h3>
-        <p>Rätta och ta bort utan konto.</p>
-      </li>
-    )}
   </ul>
 ) : (
   <p class:list={['vagarin', { 'vagarin--ruta': ruta }, klass]}>
@@ -96,15 +92,18 @@ const kanal = `#${SAJT.discordKanal.namn}`;
     align-items: center;
     gap: 8px;
   }
-  .vag .knapp {
+  .vag .knapp,
+  .vag .vag__knappar {
     margin-top: auto;
   }
-  .vag--snart {
-    border-style: dashed;
-    color: hsl(var(--ink-mute));
+  .vag .vag__knappar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
   }
-  .vag--snart h3 {
-    color: hsl(var(--ink-mute));
+  .vag__knappar .knapp {
+    margin-top: 0;
   }
   .vagarin {
     margin: 0;

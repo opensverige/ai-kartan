@@ -7,7 +7,8 @@
   "git": { "deploymentEnabled": { "statistik": false } },
   "functions": {
     "api/fraga.ts": { "maxDuration": 15, "includeFiles": "{src/lib/**/*.ts,scripts/lib/marknadsord.mjs}" },
-    "api/tips.ts": { "maxDuration": 20, "includeFiles": "src/lib/**/*.ts" }
+    "api/tips.ts": { "maxDuration": 20, "includeFiles": "src/lib/**/*.ts" },
+    "api/ratta.ts": { "maxDuration": 20, "includeFiles": "{src/lib/**/*.ts,data/organisationer/*.yaml}" }
   },
   "redirects": [
     {
@@ -37,14 +38,14 @@
       ]
     },
     {
-      "source": "/api/((?!fraga$|tips$).*)",
+      "source": "/api/((?!fraga$|tips$|ratta$).*)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]
     },
     {
-      "source": "/api/(fraga|tips)",
+      "source": "/api/(fraga|tips|ratta)",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     },
     {

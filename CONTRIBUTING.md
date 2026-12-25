@@ -19,7 +19,7 @@ Kriterierna står i [kriterier.md](kriterier.md). Tre stycken, inga andra.
 
 ## Från tips till post
 
-För granskare. Ett ärende med etiketten `tips` innehåller namn, webbplats och en länk, och ibland besöksadress och organisationsnummer. Ärenden från formuläret på sajten står på GitHub-appen och slutar med raden Skickat via formuläret. Den som tipsade har kanske inget konto: hen läser ärendet men kan inte svara, så fråga inget som väntar på svar. Resten skriver vi:
+För granskare. Ett ärende med etiketten `tips` innehåller namn, webbplats och en länk, och ibland besöksadress och organisationsnummer. Ärenden från formuläret på sajten står på GitHub-appen och slutar med raden Skickat via formuläret. Den som tipsade har kanske inget konto: hen läser ärendet men kan inte svara, så fråga inget som väntar på svar. Samma gäller rättelser och borttagningar som slutar med raden Skickat utan konto. Resten skriver vi:
 
 1. Läs webbplatsen och belägget. Uppfylls inte ett kriterium stängs ärendet med etiketten `kriterium-1`, `kriterium-2` eller `kriterium-3` och en mening om varför.
 2. Kopiera [data/MALL.yaml](data/MALL.yaml) till `data/organisationer/<id>.yaml` och fyll i. Det som står på organisationens egen webbplats blir `claimed` med `own_site`. Det som går att slå upp i ett register blir `confirmed`.
@@ -45,6 +45,8 @@ Källtypen styr vilken status som är möjlig. `own_site`, `own_docs`, `press` o
 - Positionen är en exakt adress där den finns, annars kommunens mittpunkt. Adressen är organisationens egen från webbplatsen, annars den registrerade postadressen. Bara koordinaten sparas, aldrig gatuadressen. Reglerna står på sajten under Metod, Plats.
 
 ## Rätta och ta bort
+
+Utan konto: [formuläret på sajten](https://karta.opensverige.se/ratta). Det blir samma ärende som mallarna nedan, och den som skickar följer det via en länk, se [docs/ratta-formular.md](docs/ratta-formular.md).
 
 - [Rättelse](https://github.com/opensverige/ai-kartan/issues/new?template=rattelse.yml) med källa. Svar inom 14 dagar.
 - [Borttagning](https://github.com/opensverige/ai-kartan/issues/new?template=borttagning.yml). Nedlagda organisationer markeras först `active: false`. Personuppgifter tas bort på begäran av personen, utan diskussion.

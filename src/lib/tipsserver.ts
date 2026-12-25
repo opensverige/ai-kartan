@@ -1,9 +1,10 @@
-// Tar emot formuläret "Lägg till en organisation" och skapar ett ärende. Formuläret är öppet för
-// vem som helst, och ärendet blir publikt, så allt prövas här igen: ursprung, storlek, fälten,
-// en fälla för robotar och tak per adress och per dygn. Kopplingen till GitHub och Vercel ligger
-// i api/tips.ts. Tester: tipsserver.test.mjs.
+// Tar emot formulären på sajten och skapar ett ärende. Formulären är öppna för vem som helst, och
+// ärendet blir publikt, så allt prövas här igen: ursprung, storlek, fälten, en fälla för robotar och
+// tak per adress och per dygn. skapaFormularhanterare gör det som är lika för alla formulär.
+// skapaTipshanterare är "Lägg till en organisation", och rattaserver.ts är "Rätta eller ta bort".
+// Kopplingen till GitHub och Vercel ligger i api/tips.ts och api/ratta.ts. Tester: tipsserver.test.mjs.
 
-import { arendetext, arendetitel, rensa, valideraAlla, type Faltfel, type Tipsfalt } from './tipsform.ts';
+import { arendetext, arendetitel, rensa, valideraAlla, type Tipsfalt } from './tipsform.ts';
 import type { Arende } from './githubapp.ts';
 
 export const MAX_KROPP = 4096;
@@ -14,6 +15,31 @@ export const PER_ADRESS = 5;
 export const STANDARD_DAGSTAK = 40;
 
 export type Utfall = 'skapat' | 'ogiltigt' | 'stoppat' | 'for-manga' | 'for-manga-idag' | 'stangt' | 'github' | 'ursprung' | 'format';
+
+/** Ärendet som ett formulär vill skapa. */
+export interface Nytt {
+  titel: string;
+  text: string;
+  etiketter: string[];
+}
+
+/** Fälten prövade: ett fel per fält, eller ärendet. */
+export type Provning = { fel: Partial<Record<string, string>> } | { arende: Nytt };
+
+export interface Formulardelar {
+  ursprung: readonly string[];
+  /** Läser fälten ur anropet och prövar dem. */
+  prova: (falt: unknown) => Promise<Provning>;
+  /** Skapar ärendet. Null när appen inte är uppsatt: då är formuläret stängt. */
+  skapa: ((nytt: Nytt) => Promise<Arende>) | null;
+  /** Ärenden från formuläret sedan dygnets början. */
+  antalIdag: (() => Promise<number>) | null;
+  dagstak: number;
+  /** Största anrop i byte. Standard är MAX_KROPP. */
+  maxKropp?: number;
+  nu: () => number;
+  logga: (rad: { utfall: Utfall; ms: number }) => void;
+}
 
 export interface Tipsdelar {
   ursprung: readonly string[];
@@ -30,7 +56,7 @@ export interface Tipssvar {
   nummer?: number;
   url?: string;
   fel?: Utfall;
-  falt?: Faltfel;
+  falt?: Partial<Record<string, string>>;
 }
 
 function json(status: number, kropp: Tipssvar): Response {
@@ -60,7 +86,7 @@ function avsandare(req: Request): string {
   return (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'okand';
 }
 
-export function skapaTipshanterare(d: Tipsdelar): (req: Request) => Promise<Response> {
+export function skapaFormularhanterare(d: Formulardelar): (req: Request) => Promise<Response> {
   // Tidpunkter per adress, den senaste timmen. Rensas vid varje anrop, sparas aldrig.
   const senaste = new Map<string, number[]>();
 
@@ -75,9 +101,10 @@ export function skapaTipshanterare(d: Tipsdelar): (req: Request) => Promise<Resp
     const ursprung = req.headers.get('origin');
     if (!ursprung || !d.ursprung.includes(ursprung)) return svara(403, { fel: 'ursprung' }, 'ursprung');
     if (!(req.headers.get('content-type') ?? '').includes('application/json')) return svara(415, { fel: 'format' }, 'format');
-    if (Number(req.headers.get('content-length') ?? 0) > MAX_KROPP) return svara(413, { fel: 'format' }, 'format');
+    const max = d.maxKropp ?? MAX_KROPP;
+    if (Number(req.headers.get('content-length') ?? 0) > max) return svara(413, { fel: 'format' }, 'format');
     const radata = await req.text();
-    if (new TextEncoder().encode(radata).length > MAX_KROPP) return svara(413, { fel: 'format' }, 'format');
+    if (new TextEncoder().encode(radata).length > max) return svara(413, { fel: 'format' }, 'format');
 
     let kropp: Record<string, unknown>;
     try {
@@ -90,9 +117,8 @@ export function skapaTipshanterare(d: Tipsdelar): (req: Request) => Promise<Resp
     // Fällan: ett fält som människor inte ser, och en lägsta tid. Robotar fyller i allt, och fort.
     if (text(kropp.hp) || typeof kropp.ms !== 'number' || kropp.ms < MINSTA_MS) return svara(400, { fel: 'stoppat' }, 'stoppat');
 
-    const falt = lasFalt(kropp.falt);
-    const fel = valideraAlla(falt);
-    if (Object.keys(fel).length) return svara(422, { fel: 'ogiltigt', falt: fel }, 'ogiltigt');
+    const provning = await d.prova(kropp.falt);
+    if ('fel' in provning) return svara(422, { fel: 'ogiltigt', falt: provning.fel }, 'ogiltigt');
 
     const nu = d.nu();
     for (const [adress, tider] of senaste) {
@@ -115,9 +141,8 @@ export function skapaTipshanterare(d: Tipsdelar): (req: Request) => Promise<Resp
     }
 
     senaste.set(adress, [...tider, nu]);
-    const rensad = rensa(falt);
     try {
-      const arende = await d.skapa(arendetitel(rensad), arendetext(rensad));
+      const arende = await d.skapa(provning.arende);
       return svara(201, { nummer: arende.nummer, url: arende.url }, 'skapat');
     } catch {
       return svara(502, { fel: 'github' }, 'github');
@@ -125,8 +150,24 @@ export function skapaTipshanterare(d: Tipsdelar): (req: Request) => Promise<Resp
   };
 }
 
+/** Formuläret "Lägg till en organisation". Etiketten sätts i api/tips.ts. */
+export function skapaTipshanterare(d: Tipsdelar): (req: Request) => Promise<Response> {
+  const { skapa } = d;
+  return skapaFormularhanterare({
+    ...d,
+    prova: async (v) => {
+      const falt = lasFalt(v);
+      const fel = valideraAlla(falt);
+      if (Object.keys(fel).length) return { fel };
+      const rensad = rensa(falt);
+      return { arende: { titel: arendetitel(rensad), text: arendetext(rensad), etiketter: ['tips'] } };
+    },
+    skapa: skapa ? (nytt) => skapa(nytt.titel, nytt.text) : null,
+  });
+}
+
 /** Taket per dygn ur miljön. Ett ogiltigt värde ger standard. */
-export function lasDagstak(varde: string | undefined): number {
+export function lasDagstak(varde: string | undefined, standard: number = STANDARD_DAGSTAK): number {
   const tal = Number(varde);
-  return Number.isInteger(tal) && tal > 0 ? tal : STANDARD_DAGSTAK;
+  return Number.isInteger(tal) && tal > 0 ? tal : standard;
 }

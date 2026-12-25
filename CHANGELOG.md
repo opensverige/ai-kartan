@@ -4,6 +4,8 @@ Kodens och funktionernas historik. Dataändringar loggas separat och automatiskt
 
 ## 2026-12-07
 
+- Rätta eller ta bort utan konto. Sidan Rätta eller ta bort tar emot en rättelse eller en begäran om borttagning från den som inte har GitHub eller Discord. Organisationssidan öppnar den med posten vald. En rättelse säger vilket fält, vad som ska stå och en källa. En borttagning säger varför. Det blir ett öppet ärende med samma rubriker, val och etiketter som mallarna på GitHub, och tacksidan ger länken till det. Ärendets rubrik får namnet ur kartans data. Personnummer, e-postadresser och telefonnummer stoppas i all fritext, eftersom inget flöde svarar i de ärendena. Formuläret har ett eget tak per dygn, 20 ärenden, så att många tips aldrig stoppar en borttagning. Organisationssidan, Bidra, Lägg till och Personuppgifter säger nu att det går utan konto. Reglerna ligger i `src/lib/rattaform.ts`, beskrivningen i `docs/ratta-formular.md`.
+- Tacksidan på Lägg till blev bredare än skärmen på en smal mobil, eftersom länken till ärendet inte fick krympa. Nu får den plats.
 - Vägarna in syns överallt där man kan lägga till en organisation. Discord står först, eftersom #infra-intag går snabbast. Sedan formuläret, för den som inte har något konto. Sist GitHub, för ärenden och pull requests, också med förbättringar av kartan. Samma vägar i samma ordning står på Bidra, överst på Lägg till, under listan på kartan, på platssidorna och i sidfoten. Discord länkas via inbjudan, eftersom kanallänken bara fungerar för den som redan är med. I telefon syns Lägg till som en ikon i sidhuvudet och överst i menyn. Om säger inte längre att alla vägar kräver konto. Vägarna ligger i `src/components/VagarIn.astro`.
 
 ## 2026-12-05
