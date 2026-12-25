@@ -1,16 +1,15 @@
 // Granskningslistan: det en människa går igenom innan en organisation får gå in på kartan.
 //
 // Varje pull request som rör en fil i data/organisationer får en kommentar med kriterierna
-// per organisation. Kontrollen blir grön först när varje punkt är avbockad och en människa med
-// skrivrätt har intygat det i en egen kommentar. Kriterierna själva står i kriterier.md.
+// per organisation. Kontrollen blir grön först när en människa med skrivrätt har gått igenom
+// punkterna och intygat det i en egen kommentar. Kriterierna själva står i kriterier.md.
 // Den här filen bestämmer hur listan ser ut och hur den läses av. Körningen som använder den är
 // scripts/lib/granskningskorning.mjs.
 //
 // Allt som kommer ur en pull request är opålitligt: filnamn, namn, länkar och rubriker.
-// En punkt känns därför igen på en dold markör som bara den här koden skriver, och text ur
-// filerna rensas så att den inte kan bilda en egen rad, en egen markör, en länk eller ett
-// omnämnande. Markören bär en kontrollsumma av filens version. En bock gäller alltså exakt
-// den version som visades när den sattes, och ingen annan.
+// Text ur filerna rensas därför så att den inte kan bilda en egen rad, en egen markör, en länk
+// eller ett omnämnande. Varje punkt bär en dold markör med en kontrollsumma av filens version.
+// Ändras filen ändras alltså listan, och ett intyg gäller bara den lista som visades.
 
 import { createHash } from 'node:crypto';
 
@@ -30,7 +29,7 @@ export const INTYG = '/granskad';
 const DELA = '<!-- granskning-dela-upp -->';
 
 // Punkterna för en ny organisation är granskningslistan i kriterier.md, ord för ord. Ett test
-// jämför dem. Sista punkten där, att valideringen är grön, prövas av CI och är ingen ruta här.
+// jämför dem. Sista punkten där, att valideringen är grön, prövas av CI och är ingen punkt här.
 const NY = [
   ['k1', 'Kriterium 1: svensk registrering framgår av källa (register, egen sida eller oberoende sida som speglar register).'],
   ['k2', 'Kriterium 2: minst ett belägg som visar något byggt med AI, inte bara användning.'],
@@ -158,8 +157,8 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
 /**
  * Kontrollsumman som markören bär. Den räknas på status och på filens version (hela blob-id:t
- * hos git, för en ändrad fil även versionen den ändras från). En bock gäller då bara den
- * version som visades, och bara den lista (ny, ändrad eller borttagen) den sattes i.
+ * hos git, för en ändrad fil även versionen den ändras från). Ett intyg gäller då bara den
+ * version som visades, och bara den lista (ny, ändrad eller borttagen) den visades i.
  */
 export function version(status, innehall) {
   return sha256(`${status}\n${innehall}`);
@@ -170,17 +169,6 @@ function markor(fil, nyckel) {
   return `<!-- g:${idFor(fil)}:${fil.version}:${nyckel} -->`;
 }
 
-/** Vilka punkter som finns i en kommentar och om de är avbockade. Bara rader med vår markör räknas. */
-export function rutor(kropp) {
-  const ut = new Map();
-  for (const rad of String(kropp ?? '').split('\n')) {
-    const m = rad.match(/^- \[( |x|X)\] [^\n]* (<!-- g:[a-z0-9-]+:[0-9a-f]{64}:[a-z0-9]+ -->)\s*$/);
-    // Samma markör två gånger betyder att någon har klippt och klistrat. Då gäller den inte.
-    if (m) ut.set(m[2], ut.has(m[2]) ? null : m[1] !== ' ');
-  }
-  return ut;
-}
-
 const forMangaFiler = (filer) => filer.length > MAX_ORGANISATIONER;
 
 /**
@@ -189,15 +177,9 @@ const forMangaFiler = (filer) => filer.length > MAX_ORGANISATIONER;
  */
 const harRad = (kropp, rad) => String(kropp ?? '').split('\n').some((r) => r.trim() === rad);
 
-/** Markörerna som ska finnas i listan, i den ordning de står. */
-export function forvantade(filer) {
-  if (forMangaFiler(filer)) return [];
-  return filer.flatMap((fil) => punkterFor(fil).map(([nyckel]) => markor(fil, nyckel)));
-}
-
 /**
  * Sant om två listor är samma lista. Radslut och blanktecken sist på en rad får skilja: en
- * webbläsare kan ha ändrat dem när någon bockade i en ruta.
+ * webbläsare kan ha ändrat dem när någon redigerade kommentaren.
  */
 export function sammaLista(a, b) {
   const jamn = (text) => String(text ?? '').split('\n').map((rad) => rad.trimEnd()).join('\n').trimEnd();
@@ -248,15 +230,14 @@ const REGELRAD = '**Pull requesten ändrar också regelfiler**: kriterier, schem
 /**
  * Kommentaren för en pull request. `filer` är organisationsfilerna som ändras, med `sokvag`,
  * `status` (added, modified eller removed), `version` (se `version`), `data` (filens innehåll,
- * eller null). En punkt som var avbockad i `tidigare` står kvar avbockad om filen är oförändrad.
+ * eller null).
  */
-export function lista(filer, { repo, nummer = null, ogiltiga = [], regelfiler = false, maxByte = MAX_BYTE }, tidigare = '') {
+export function lista(filer, { repo, nummer = null, ogiltiga = [], regelfiler = false, maxByte = MAX_BYTE }) {
   const huvud = [MARKOR, `## ${KONTEXT}`, ''];
   const delaUpp = (text) => [...huvud, text, '', DELA].join('\n');
   if (forMangaFiler(filer)) {
     return delaUpp(`Den här pull requesten rör ${filer.length} organisationer. Det är fler än en människa kan granska ordentligt på en gång. Dela upp den i delar om högst ${MAX_ORGANISATIONER}.`);
   }
-  const avbockade = rutor(tidigare);
   const ut = [...huvud];
   if (ogiltiga.length) {
     ut.push('**Det här får inte ligga i `data/organisationer`.** Kontrollen är röd tills det är borta eller rättat.', '');
@@ -268,7 +249,7 @@ export function lista(filer, { repo, nummer = null, ogiltiga = [], regelfiler = 
     ut.push(
       `Den här pull requesten rör ${filer.length} ${filer.length === 1 ? 'organisation' : 'organisationer'}. [Kriterierna](https://github.com/${repo}/blob/main/kriterier.md) gäller, inga andra. Ett avslag skrivs som en kommentar med hänvisning till kriteriet.`,
       '',
-      `**Så blir kontrollen grön:** öppna källorna, bocka av varje punkt, och skriv sedan \`${INTYG}\` ensamt på första raden i en ny kommentar. Bara en människa med skrivrätt i repot kan intyga. AI får hjälpa till att kontrollera att ett belägg visar det som påstås, men bockar aldrig av listan och intygar aldrig. Att \`npm run validera\` är grön prövas av en egen kontroll.`,
+      `**Så blir kontrollen grön:** öppna källorna, gå igenom varje punkt, och skriv sedan \`${INTYG}\` ensamt på första raden i en ny kommentar. Bara en människa med skrivrätt i repot kan intyga. AI får hjälpa till att kontrollera att ett belägg visar det som påstås, men intygar aldrig. Att \`npm run validera\` är grön prövas av en egen kontroll.`,
     );
     if (regelfiler) ut.push('', REGELRAD);
   }
@@ -283,11 +264,10 @@ export function lista(filer, { repo, nummer = null, ogiltiga = [], regelfiler = 
       ut.push(`${vy}Det här står i filen. Ingen maskin har öppnat källorna åt dig.`, '', ...underlag(fil), '');
     }
     for (const [nyckel, text] of punkterFor(fil)) {
-      const m = markor(fil, nyckel);
-      ut.push(`- [${avbockade.get(m) ? 'x' : ' '}] ${text} ${m}`);
+      ut.push(`- ${text} ${markor(fil, nyckel)}`);
     }
   }
-  if (filer.length) ut.push('', `_Punkterna för en organisation nollställs när dess fil ändras. Ändras eller döljs listan efter att någon har skrivit \`${INTYG}\` behövs ett nytt intyg._`);
+  if (filer.length) ut.push('', `_Ändras en organisations fil, eller ändras eller döljs listan, efter att någon har skrivit \`${INTYG}\` behövs ett nytt intyg._`);
   if (!filer.length && !ogiltiga.length) ut.push('Den här pull requesten ändrar inte längre någon organisation.');
   const text = ut.join('\n');
   if (Buffer.byteLength(text) > maxByte) {
@@ -296,23 +276,12 @@ export function lista(filer, { repo, nummer = null, ogiltiga = [], regelfiler = 
   return text;
 }
 
-/** Läser av en kommentar mot de punkter som ska finnas. Punkter som saknas räknas som inte avbockade. */
+/** Hur många punkter listan har, och om något hindrar att den går att intyga. */
 export function avlas(filer, kropp, { ogiltiga = [] } = {}) {
   const delad = harRad(kropp, DELA);
   const forManga = forMangaFiler(filer) || delad;
-  const finns = String(kropp ?? '').startsWith(MARKOR) ? rutor(kropp) : new Map();
-  const kvar = [];
-  let totalt = 0;
-  let saknas = 0;
-  for (const fil of forManga ? [] : filer) {
-    for (const [nyckel] of punkterFor(fil)) {
-      totalt += 1;
-      const lage = finns.get(markor(fil, nyckel));
-      if (lage === undefined || lage === null) saknas += 1;
-      if (!lage) kvar.push({ id: idFor(fil), nyckel });
-    }
-  }
-  return { totalt, klara: totalt - kvar.length, kvar, manipulerad: saknas > 0, forManga, forLang: delad && !forMangaFiler(filer), ogiltiga };
+  const totalt = forManga ? 0 : filer.reduce((n, fil) => n + punkterFor(fil).length, 0);
+  return { totalt, forManga, forLang: delad && !forMangaFiler(filer), ogiltiga };
 }
 
 /**
@@ -339,10 +308,9 @@ export function utfall(lage, { intygadAv = '', intygForaldrat = false, regelfile
   if (lage.forManga) return { state: 'failure', description: `För många organisationer i en pull request. Dela upp den i delar om högst ${MAX_ORGANISATIONER}.` };
   if (lage.totalt === 0) return { state: 'success', description: regelfiler ? 'Inga organisationer ändras. Regelfiler ändras, och de granskas inte här.' : 'Inga organisationer ändras' };
   const regler = regelfiler ? ' Regelfiler ändras också.' : '';
-  if (lage.klara < lage.totalt) return { state: 'pending', description: rad(`${lage.klara} av ${lage.totalt} punkter avbockade.${regler}`) };
   const av = rensa(intygadAv, 39);
   if (!av) {
-    return { state: 'pending', description: rad(intygForaldrat ? `Listan har ändrats eller dolts efter intyget. Skriv ${INTYG} i en ny kommentar.${regler}` : `Alla ${lage.totalt} punkter avbockade. Skriv ${INTYG} i en kommentar för att intyga.${regler}`) };
+    return { state: 'pending', description: rad(intygForaldrat ? `Listan har ändrats eller dolts efter intyget. Skriv ${INTYG} i en ny kommentar.${regler}` : `${lage.totalt} ${lage.totalt === 1 ? 'punkt' : 'punkter'} att gå igenom. Skriv ${INTYG} i en kommentar för att intyga.${regler}`) };
   }
-  return { state: 'success', description: rad(`Alla ${lage.totalt} punkter avbockade och intygade av ${av}.${regler}`) };
+  return { state: 'success', description: rad(`Granskad och intygad av ${av}.${regler}`) };
 }
