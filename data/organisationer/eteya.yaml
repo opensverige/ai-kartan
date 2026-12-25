@@ -1,0 +1,117 @@
+id: eteya
+
+name:
+  value: "Eteya"
+  status: claimed
+  source_url: https://eteya.ai/sv
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #179 på GitHub."
+
+legal_name:
+  value: "Eteya Consulting AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595527390
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsens kontaktsida anger samma organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595527390
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559552-7390"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595527390
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://eteya.ai/sv
+
+description:
+  value: "Bygger AI-agenter, automationer och egna system åt företag, till exempel ett lagersystem åt en pizzeria och en assistent för inkorg och kalender åt en grossist."
+  status: claimed
+  source_url: https://eteya.ai/sv/tjanster
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [produkt, utveckling]
+  status: claimed
+  source_url: https://eteya.ai/sv/om-oss
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Sidan beskriver utveckling av AI-verktyg åt företag. Den egna produkten är Eteya Review Assistant, se belägg."
+
+areas:
+  value: [agenter_automation]
+  status: claimed
+  source_url: https://eteya.ai/sv/tjanster
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "1883"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595527390
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Karlskoga."
+
+coordinates:
+  value: { lat: 59.33117, lng: 14.56823 }
+  status: claimed
+  source_url: https://eteya.ai/sv/kontakt
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Adress enligt webbplatsens kontaktsida, samma som i registret. Nålen står mitt på gatan, eftersom husnumret saknas i OpenStreetMap (Nominatim, ODbL)."
+
+founded:
+  value: 2025
+  status: confirmed
+  source_url: https://www.allabolag.se/5595527390
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2025-11-04."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595527390
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://review.eteya.ai/sv/
+    kind: produkt
+    title: "Eteya Review Assistant: AI som skriver förslag på svar på Google-recensioner"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Används enligt sidan av företag som är kunder hos Eteya."
+  - url: https://eteya.ai/sv/kundcase/sannegarden
+    kind: case
+    title: "AI-agent för lager och inköp åt Pizzeria Sannegården"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25

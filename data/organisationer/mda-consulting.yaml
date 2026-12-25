@@ -1,0 +1,101 @@
+id: mda-consulting
+
+name:
+  value: "MDA Consulting"
+  status: claimed
+  source_url: https://mdac.se
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Tips i ärende #177 på GitHub."
+
+legal_name:
+  value: "MDA Consulting AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5591510051
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Webbplatsen anger bolagsnamnet MDA Consulting AB men inget organisationsnummer. Namnet, verksamheten inom anläggning och startåret 2018 stämmer med registret."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5591510051
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559151-0051"
+  status: confirmed
+  source_url: https://www.allabolag.se/5591510051
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+
+website: https://mdac.se
+
+description:
+  value: "Konsultbolag inom bygg och anläggning som också bygger AI-lösningar. Har byggt assistenter som granskar ritningar och leveranser mot CAD-manualer, och en generator för dagboksposter."
+  status: claimed
+  source_url: https://mdac.se/ai-konsult/bygg-och-anlaggning/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+offers:
+  value: [utveckling, utbildning]
+  status: claimed
+  source_url: https://mdac.se/ai-konsult/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+areas:
+  value: [fastighet_bygg, agenter_automation]
+  status: claimed
+  source_url: https://mdac.se/ai-konsult/bygg-och-anlaggning/
+  source_type: own_site
+  verified_at: 2026-12-25
+  verified_by: agent
+
+kommun:
+  value: "0127"
+  status: confirmed
+  source_url: https://www.allabolag.se/5591510051
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Botkyrka. Webbplatsen skriver säte i Stockholm. Webbplatsen anger ingen adress och registrets adress ser ut att vara en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2018
+  status: confirmed
+  source_url: https://www.allabolag.se/5591510051
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2018-03-01."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5591510051
+  source_type: third_party
+  verified_at: 2026-12-25
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://mdac.se/ai-konsult/bygg-och-anlaggning/
+    kind: case
+    title: "AI-assistent som granskar ritningsleveranser mot en kommuns CAD-manual, och en dagboksgenerator"
+    status: claimed
+    verified_at: 2026-12-25
+    verified_by: agent
+    note: "Kunderna är inte namngivna."
+
+record_created_at: 2026-12-25
+record_updated_at: 2026-12-25
