@@ -1,0 +1,111 @@
+id: athlas
+
+name:
+  value: "Athlas"
+  status: claimed
+  source_url: https://athlas.io
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Tips i ärende #195 på GitHub, med namnet AthlasIO."
+
+legal_name:
+  value: "AthlasIO Holding AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5594834367
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Webbplatsens sidfot anger samma organisationsnummer."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5594834367
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559483-4367"
+  status: confirmed
+  source_url: https://www.allabolag.se/5594834367
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+
+website: https://athlas.io
+
+description:
+  value: "Bygger BlackBox, en AI-server som står hos kunden, och programvaran KairosOS med chatt, dokumentsökning och agenter på lokala språkmodeller. Utvecklar också appar och AI-lösningar på uppdrag."
+  status: claimed
+  source_url: https://blackbox.athlas.io/about
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+
+offers:
+  value: [produkt, utveckling]
+  status: claimed
+  source_url: https://athlas.io/sv
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+
+areas:
+  value: [agenter_automation, generell]
+  status: claimed
+  source_url: https://blackbox.athlas.io
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+
+kommun:
+  value: "0580"
+  status: confirmed
+  source_url: https://www.allabolag.se/5594834367
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Linköping. Webbplatsen anger orten men ingen gatuadress. Registrets adress ligger i Mantorp och ser ut att vara en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2024
+  status: confirmed
+  source_url: https://www.allabolag.se/5594834367
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2024-05-15."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5594834367
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://blackbox.athlas.io
+    kind: produkt
+    title: "BlackBox: AI-server med KairosOS för lokal drift"
+    status: claimed
+    verified_at: 2026-12-26
+    verified_by: agent
+    note: "Bolagets egen beskrivning av produkten."
+  - url: https://athlas.io/sv/projects/11
+    kind: produkt
+    title: "Gnomon: frågor till certifieringsstandarder med hänvisning till källdokumentet"
+    status: claimed
+    verified_at: 2026-12-26
+    verified_by: agent
+    note: "Bolagets egen projektsida."
+
+links:
+  github: https://github.com/AthlasSoftware
+
+record_created_at: 2026-12-26
+record_updated_at: 2026-12-26

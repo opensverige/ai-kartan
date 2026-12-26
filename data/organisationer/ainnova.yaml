@@ -1,0 +1,101 @@
+id: ainnova
+
+name:
+  value: "AiNNOVA"
+  status: claimed
+  source_url: https://ainnova.se
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Tips i ärende #193 på GitHub."
+
+legal_name:
+  value: "AInnova AB"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595074278
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Webbplatsens sidfot anger samma organisationsnummer och skriver namnet AiNNOVA AB."
+
+type:
+  value: bolag
+  status: confirmed
+  source_url: https://www.allabolag.se/5595074278
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Bolagsform enligt allabolag.se: Aktiebolag."
+
+org_number:
+  value: "559507-4278"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595074278
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+
+website: https://ainnova.se
+
+description:
+  value: "Bygger webbplatser och AI-lösningar åt företag och håller föreläsningar och workshops om AI. Har en egen AI-chatt på webbplatsen."
+  status: claimed
+  source_url: https://ainnova.se
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+
+offers:
+  value: [utveckling, utbildning]
+  status: claimed
+  source_url: https://ainnova.se
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+
+areas:
+  value: [generell, utbildning]
+  status: claimed
+  source_url: https://ainnova.se
+  source_type: own_site
+  verified_at: 2026-12-26
+  verified_by: agent
+
+kommun:
+  value: "1780"
+  status: confirmed
+  source_url: https://www.allabolag.se/5595074278
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Kommunsäte enligt allabolag.se: Karlstad. Adressen på webbplatsen gick inte att geokoda och ser även ut att vara en bostad, så posten har ingen exakt position."
+
+founded:
+  value: 2024
+  status: confirmed
+  source_url: https://www.allabolag.se/5595074278
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Registreringsdatum enligt allabolag.se: 2024-11-28."
+
+active:
+  value: true
+  status: confirmed
+  source_url: https://www.allabolag.se/5595074278
+  source_type: third_party
+  verified_at: 2026-12-26
+  verified_by: agent
+  note: "Status enligt allabolag.se: Aktiv."
+
+evidence:
+  - url: https://ainnova.se/ventilera
+    kind: demo
+    title: "AI-chatt på AiNNOVAs webbplats"
+    status: claimed
+    verified_at: 2026-12-26
+    verified_by: agent
+    note: "Sidan anger att meddelandena behandlas av Google Gemini och att frågor och svar sparas."
+
+record_created_at: 2026-12-26
+record_updated_at: 2026-12-26
